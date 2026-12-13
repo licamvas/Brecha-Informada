@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Costo de la Ciberseguridad: Prevención vs. Pagar un Ransomware | Brecha Informada</title>
+  <meta
+    name="description"
+    content="Análisis económico y estadístico con fuentes verificables (IBM, Sophos, Cybereason, Veeam y Leyes Chilenas): ¿Qué cuesta más, invertir en infraestructura preventiva o pagar un rescate de ransomware?"
+  />
+  <link rel="canonical" href="https://brechainformada.com/costo-ciberseguridad.html" />
+
+  <!-- Open Graph / LinkedIn / WhatsApp -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://brechainformada.com/costo-ciberseguridad.html" />
+  <meta property="og:site_name" content="Brecha Informada" />
+  <meta property="og:locale" content="es_CL" />
+  <meta property="og:title" content="El Costo de la Ciberseguridad: ¿Invertir en Prevención o Pagar el Rescate? | Brecha Informada" />
+  <meta property="og:description" content="Gráficos, montos reales, calculadora interactiva y fuentes verificables (IBM, Sophos, Cybereason, Veeam) sobre el costo financiero del ransomware frente a la inversión preventiva." />
+  <meta property="og:image" content="https://brechainformada.com/assets/logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="El Costo de la Ciberseguridad: Prevención vs. Ransomware | Brecha Informada" />
+  <meta name="twitter:description" content="Datos verificables de IBM, Sophos y Cybereason sobre el costo real de pagar un rescate frente a proteger la infraestructura." />
+  <meta name="twitter:image" content="https://brechainformada.com/assets/logo.png" />
+
+  <!-- Fuentes: Space Grotesk + Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+
+  <!-- Barra de Navegación Superior -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="./index.html" class="brand">
+        <img src="./assets/logo.png" alt="Logo Brecha Informada" class="brand-mini-logo" />
+        <div class="brand-text-wrap">
+          <span class="brand-name">Brecha Informada</span>
+          <span class="brand-status">
+            <span class="status-dot"></span>
+            La información es poder
+          </span>
+        </div>
+      </a>
+
+      <nav aria-label="Navegación principal">
+        <ul class="nav-menu">
+          <li>
+            <a href="./index.html" class="nav-link">
+              <span class="nav-link-code">01.</span> Enfoque
+            </a>
+          </li>
+          <li class="nav-item-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger">
+              <span class="nav-link-code">02.</span> Sobre mí <span class="dropdown-caret">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu">
+              <li>
+                <a href="./sobre-mi.html" class="dropdown-link">
+                  <span class="dropdown-link-code">PERFIL &amp; TRAYECTORIA</span>
+                  <span class="dropdown-link-title">Carta de Presentación</span>
+                  <span class="dropdown-link-sub">Lic. Camilo Vásquez · Formación y experiencia</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./ensayos.html" class="dropdown-link">
+                  <span class="dropdown-link-code">PUBLICACIONES</span>
+                  <span class="dropdown-link-title">Artículos y Ensayos</span>
+                  <span class="dropdown-link-sub">Análisis en LinkedIn Pulse y columnas de opinión</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger">
+              <span class="nav-link-code">03.</span> Normativas <span class="dropdown-caret">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu">
+              <li>
+                <a href="./iso-27001.html" class="dropdown-link">
+                  <span class="dropdown-link-code">ESTÁNDAR INTERNACIONAL</span>
+                  <span class="dropdown-link-title">ISO 27.001:2022</span>
+                  <span class="dropdown-link-sub">Guía completa: Cláusulas 4–10 y 93 Controles</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./ley-21663.html" class="dropdown-link">
+                  <span class="dropdown-link-code">LEGISLACIÓN CHILENA</span>
+                  <span class="dropdown-link-title">Ley N° 21.663 (Ley Marco)</span>
+                  <span class="dropdown-link-sub">ANCI, Servicios Esenciales, OIV y reporte de incidentes</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./ley-21719.html" class="dropdown-link">
+                  <span class="dropdown-link-code">LEGISLACIÓN CHILENA</span>
+                  <span class="dropdown-link-title">Ley N° 21.719 (Datos Personales)</span>
+                  <span class="dropdown-link-sub">Derechos ARSOP+, Agencia de Datos y obligaciones</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./cis-controls.html" class="dropdown-link">
+                  <span class="dropdown-link-code">MARCO TÉCNICO</span>
+                  <span class="dropdown-link-title">CIS Controls v8</span>
+                  <span class="dropdown-link-sub">Los 18 controles críticos y grupos IG1, IG2 e IG3</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./nist-csf.html" class="dropdown-link">
+                  <span class="dropdown-link-code">MARCO DE GESTIÓN DE RIESGO</span>
+                  <span class="dropdown-link-title">NIST CSF 2.0</span>
+                  <span class="dropdown-link-sub">6 Funciones, Tiers y Perfiles: guía didáctica interactiva</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger" style="color: var(--ivory-primary);">
+              <span class="nav-link-code">04.</span> Recursos <span class="dropdown-caret">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu">
+              <li>
+                <a href="./recursos.html" class="dropdown-link">
+                  <span class="dropdown-link-code">DIRECTORIO</span>
+                  <span class="dropdown-link-title">Sitios de Interés</span>
+                  <span class="dropdown-link-sub">Leyes chilenas, universidades, laboratorios y comunidad</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./herramientas.html" class="dropdown-link">
+                  <span class="dropdown-link-code">STACK TÉCNICO</span>
+                  <span class="dropdown-link-title">Herramientas de Trabajo</span>
+                  <span class="dropdown-link-sub">Utilidades que uso en el día a día para analizar y defender</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./costo-ciberseguridad.html" class="dropdown-link" style="background: rgba(124, 1, 14, 0.22); border-color: var(--border-crimson);">
+                  <span class="dropdown-link-code">ANÁLISIS ECONÓMICO</span>
+                  <span class="dropdown-link-title">El Costo de la Ciberseguridad</span>
+                  <span class="dropdown-link-sub">Invertir en prevención vs. pagar rescates de ransomware</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger">
+              <span class="nav-link-code">05.</span> Inversiones <span class="dropdown-caret">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu">
+              <li>
+                <a href="./interes-compuesto.html" class="dropdown-link">
+                  <span class="dropdown-link-code">BONUS // FINANZAS PERSONALES</span>
+                  <span class="dropdown-link-title">La Magia del Interés Compuesto</span>
+                  <span class="dropdown-link-sub">Curva exponencial, simulador de patrimonio y fuentes oficiales</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./bitcoin.html" class="dropdown-link">
+                  <span class="dropdown-link-code">PROTOCOLO &amp; CRIPTOGRAFÍA</span>
+                  <span class="dropdown-link-title">Bitcoin: Técnica, Filosofía y Uso</span>
+                  <span class="dropdown-link-sub">Arquitectura SHA-256, origen Cypherpunk, Halving y autocustodia</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <a href="./contacto.html" class="nav-cta">Contacto →</a>
+    </div>
+  </header>
+
+  <!-- Hero Principal -->
+  <section class="iso-hero">
+    <!-- Subnavegación rápida dentro de Recursos -->
+    <div class="subpage-tabs" aria-label="Subsecciones de Recursos">
+      <a href="./recursos.html" class="subpage-tab-link">01. Sitios de Interés</a>
+      <a href="./herramientas.html" class="subpage-tab-link">02. Herramientas de Trabajo</a>
+      <a href="./costo-ciberseguridad.html" class="subpage-tab-link active">03. El Costo de la Ciberseguridad</a>
+    </div>
+
+    <div class="iso-hero-inner">
+      <div class="iso-breadcrumb">
+        <a href="./index.html">INICIO</a>
+        <span>/</span>
+        <span>04. RECURSOS</span>
+        <span>/</span>
+        <span style="color: var(--crimson-bright);">COSTO DE LA CIBERSEGURIDAD</span>
+      </div>
+
+      <h1 class="iso-title">
+        El Costo de la Ciberseguridad: <span>¿Invertir en Infraestructura o Pagar el Rescate?</span>
+      </h1>
+
+      <p class="iso-lead">
+        Uno de los mitos más extendidos en directorios y comités financieros consiste en postergar la inversión en seguridad bajo la idea de que, si ocurre un ataque de ransomware, basta con negociar y pagar el rescate para recuperar la operación. Los estudios globales de IBM Security, Ponemon Institute, Sophos, Cybereason y Veeam demuestran con cifras verificables que pagar a los extorsionadores multiplica las pérdidas financieras, no evita reconstruir los sistemas desde cero y deja a la organización expuesta a segundos ataques y multas millonarias en Chile.
+      </p>
+
+      <!-- Tarjetas KPI con verificación directa -->
+      <div class="cost-kpi-grid" id="cifras-clave">
+        <div class="cost-kpi-card">
+          <div>
+            <div class="cost-kpi-tag">IBM COST OF A DATA BREACH (2024 / 2025)</div>
+            <div class="cost-kpi-value val-crimson">USD $4.88M</div>
+          </div>
+          <p class="cost-kpi-desc">
+            Costo promedio global de una brecha de datos (alcanzó un récord de $4.88M en 2024 y se situó en $4.44M en 2025 gracias a la adopción de defensas automatizadas).
+          </p>
+          <a href="https://www.ibm.com/reports/data-breach" target="_blank" rel="noopener noreferrer" class="cost-verify-link">
+            Verificar en informe oficial de IBM ↗
+          </a>
+        </div>
+
+        <div class="cost-kpi-card kpi-amber">
+          <div>
+            <div class="cost-kpi-tag">IMPACTO EN AMÉRICA LATINA (IBM)</div>
+            <div class="cost-kpi-value val-amber">USD $4.16M</div>
+          </div>
+          <p class="cost-kpi-desc">
+            Costo promedio de una brecha para organizaciones en América Latina (aprox. $3.950 millones CLP), tras registrar un incremento interanual del 12,7%.
+          </p>
+          <a href="https://www.ibm.com/reports/data-breach" target="_blank" rel="noopener noreferrer" class="cost-verify-link">
+            Verificar estadística regional en IBM ↗
+          </a>
+        </div>
+
+        <div class="cost-kpi-card">
+          <div>
+            <div class="cost-kpi-tag">SOPHOS STATE OF RANSOMWARE (2024 / 2025)</div>
+            <div class="cost-kpi-value val-crimson">USD $2.73M</div>
+          </div>
+          <p class="cost-kpi-desc">
+            Costo promedio de recuperación técnica y operacional tras un ransomware ($2.73M en 2024; $1.53M en 2025), calculado sin incluir el monto pagado por el rescate.
+          </p>
+          <a href="https://www.sophos.com/en-us/content/state-of-ransomware" target="_blank" rel="noopener noreferrer" class="cost-verify-link">
+            Verificar en informe de Sophos ↗
+          </a>
+        </div>
+
+        <div class="cost-kpi-card kpi-green">
+          <div>
+            <div class="cost-kpi-tag">REINCIDENCIA TRAS PAGAR (CYBEREASON)</div>
+            <div class="cost-kpi-value val-green">80%</div>
+          </div>
+          <p class="cost-kpi-desc">
+            Porcentaje de empresas que decidieron pagar el rescate y sufrieron un segundo ataque de ransomware, frecuentemente a manos del mismo grupo criminal.
+          </p>
+          <a href="https://www.cybereason.com/blog/report-ransomware-attacks-and-the-true-cost-to-business-2022" target="_blank" rel="noopener noreferrer" class="cost-verify-link">
+            Verificar estudio de Cybereason ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Layout con Sidebar y Contenido Principal -->
+  <div class="iso-layout" id="guideContainer" data-mode="both">
+
+    <!-- Sidebar de Navegación -->
+    <aside class="iso-sidebar" aria-label="Índice del análisis económico">
+      <div class="iso-toc-card">
+        <div class="iso-toc-title">ÍNDICE DEL ANÁLISIS</div>
+        <ul class="iso-toc-list">
+          <li><a href="#comparativa-costos" class="iso-toc-link"><span>01</span> Prevención vs. Pagar Rescate</a></li>
+          <li><a href="#realidad-pago" class="iso-toc-link"><span>02</span> ¿Qué pasa cuando se paga?</a></li>
+          <li><a href="#costos-industria" class="iso-toc-link"><span>03</span> Costo por Sector Industrial</a></li>
+          <li><a href="#ahorro-controles" class="iso-toc-link"><span>04</span> Ahorro por Controles Activos</a></li>
+          <li><a href="#simulador" class="iso-toc-link"><span>05</span> Calculadora de Impacto</a></li>
+          <li><a href="#contexto-chile" class="iso-toc-link"><span>06</span> Sanciones Legales en Chile</a></li>
+          <li><a href="#fuentes-verificables" class="iso-toc-link"><span>07</span> Fuentes y Verificación</a></li>
+        </ul>
+      </div>
+
+      <div class="iso-toc-card" style="margin-top: 1rem;">
+        <div class="iso-toc-title">RESUMEN FINANCIERO</div>
+        <p style="font-size: 0.82rem; color: var(--ivory-muted); line-height: 1.55;">
+          Pagar un rescate añade entre USD $1.0M y $2.0M de gasto directo a una factura de reconstrucción que la empresa deberá asumir de todas formas.
+        </p>
+        <div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border-subtle); font-family: var(--font-mono); font-size: 0.75rem; color: var(--crimson-bright);">
+          1 USD ≈ $950 CLP · 1 UTM ≈ $67.000 CLP
+        </div>
+      </div>
+    </aside>
+
+    <!-- Contenido Principal -->
+    <main class="iso-content">
+
+      <!-- Barra de modo de lectura e impresión -->
+      <div class="perspective-toolbar">
+        <div class="toolbar-label">
+          <strong>ENFOQUE DE LECTURA:</strong> Alterna el análisis técnico de infraestructura y la evaluación financiera para directorio.
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+          <div class="mode-buttons" role="group" aria-label="Selector de modo de lectura">
+            <button type="button" class="mode-btn" data-set-mode="specialist">Especialista</button>
+            <button type="button" class="mode-btn" data-set-mode="executive">Ejecutivo</button>
+            <button type="button" class="mode-btn active" data-set-mode="both">Comparar Ambos</button>
+          </div>
+          <button type="button" class="btn-print-guide" onclick="window.print()" title="Imprimir o guardar este informe en PDF">
+            🖨️ Imprimir / PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- SECCIÓN 1: GRÁFICO COMPARATIVO PREVENCIÓN VS RESCATE -->
+      <section class="iso-section-block" id="comparativa-costos">
+        <div class="iso-section-header">
+          <span class="iso-section-code">SECCIÓN 01 // COMPARATIVA DIRECTA</span>
+          <h2 class="iso-section-heading">Invertir en Infraestructura vs. Pagar un Rescate de Ransomware</h2>
+        </div>
+
+        <p class="iso-section-intro">
+          Cuando una organización sufre el secuestro de sus servidores por ransomware, enfrenta dos facturas distintas: el pago exigido por los atacantes y el costo de recuperar la operación (reconstruir servidores, contratar auditoría forense, cubrir días o semanas de paralización y responder ante clientes y reguladores). Los datos de Sophos demuestran que pagar el rescate nunca elimina el costo de reconstruir la infraestructura.
+        </p>
+
+        <!-- Gráfico 1: Barras Comparativas de Costos -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-card-title">Gráfico 1: Comparación de Costos Totales por Escenario (en Dólares USD)</div>
+              <div class="chart-card-sub">Comparativa entre presupuesto preventivo anual y el desembolso real frente a un ataque de ransomware (Sophos 2024/2025 &amp; IBM).</div>
+            </div>
+            <a href="https://www.sophos.com/en-us/content/state-of-ransomware" target="_blank" rel="noopener noreferrer" class="chart-source-pill">
+              Fuente: Sophos &amp; IBM ↗
+            </a>
+          </div>
+
+          <div class="bar-chart-list">
+            <!-- Barra 1 -->
+            <div class="bar-row">
+              <div class="bar-label-line">
+                <span class="bar-title">1. Inversión Anual Preventiva en Infraestructura (Controles IG1/IG2, MFA, EDR 24x7 y Respaldos Inmutables)</span>
+                <span class="bar-amount" style="color: #34D399;">USD $85.000 – $180.000 / año</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill fill-green" style="width: 7%;">~3.8%</div>
+              </div>
+              <div class="bar-note">
+                Presupuesto anual estimado para una organización mediana-grande: incluye licenciamiento EDR/MDR, copias de seguridad aisladas bajo regla 3-2-1-1-0, autenticación multifactor, parches y pruebas de recuperación.
+              </div>
+            </div>
+
+            <!-- Barra 2 -->
+            <div class="bar-row">
+              <div class="bar-label-line">
+                <span class="bar-title">2. Recuperación de un Ataque Usando Respaldos Propios (Sin pagar rescate a los criminales)</span>
+                <span class="bar-amount" style="color: #FBBF24;">USD $750.000</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill fill-amber" style="width: 19%;">USD $0.75M</div>
+              </div>
+              <div class="bar-note">
+                Según Sophos, las organizaciones que restauran sus sistemas mediante respaldos limpios evitan el pago de la extorsión y reducen a menos de la mitad el gasto operativo frente a quienes negocian con el atacante.
+              </div>
+            </div>
+
+            <!-- Barra 3 -->
+            <div class="bar-row">
+              <div class="bar-label-line">
+                <span class="bar-title">3. Costo Promedio de Recuperación Operacional y Forense (Excluyendo el pago del rescate)</span>
+                <span class="bar-amount" style="color: var(--ivory-primary);">USD $1.530.000 – $2.730.000</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill fill-slate" style="width: 56%;">USD $1.53M (2025) – $2.73M (2024)</div>
+              </div>
+              <div class="bar-note">
+                Gasto en horas de inactividad, lucro cesante, respuesta a incidentes, reemplazo de equipos comprometidos y honorarios legales. Este monto se paga igual aunque se pague el rescate.
+              </div>
+            </div>
+
+            <!-- Barra 4 -->
+            <div class="bar-row">
+              <div class="bar-label-line">
+                <span class="bar-title">4. Costo Total al Pagar el Rescate + Reconstrucción Técnica (Pago promedio + Recuperación)</span>
+                <span class="bar-amount" style="color: var(--crimson-bright);">USD $2.530.000 – $4.730.000+</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill fill-crimson" style="width: 100%;">Hasta USD $4.73M+ (Rescate $1M-$2M + Reconstrucción $1.53M-$2.73M)</div>
+              </div>
+              <div class="bar-note">
+                Combina el pago promedio de rescate reportado por Sophos ($2.0M en 2024 y $1.0M en 2025) más el gasto obligatorio de reconstruir y limpiar la red comprometida, sin contar multas regulatorias en Chile.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Explicación Dual Especialista / Ejecutivo -->
+        <div class="clause-card">
+          <div class="clause-header">
+            <span class="clause-num">ANÁLISIS DEL FALSO DILEMA</span>
+            <h3 class="clause-title">Por qué pagar el rescate nunca ahorra el costo de reconstruir la red</h3>
+          </div>
+          <div class="perspectives-grid">
+            <div class="perspective-box box-specialist">
+              <div class="perspective-label">Perspectiva Especialista (Ciberseguridad / TI)</div>
+              <p class="perspective-text">
+                Cuando un grupo de ransomware cifra los servidores, los atacantes ya escalaron privilegios a nivel de administrador de dominio, desplegaron puertas traseras persistentes (como herramientas RMM legítimas o implantes Cobalt Strike/Sliver) y volcaron hashes de credenciales. Aunque el atacante entregue una llave de descifrado tras recibir el pago, esa llave suele ser lenta, falla en bases de datos transaccionales de gran tamaño y no limpia la intrusión. El equipo técnico sigue obligado a aislar la red, formatear o reconstruir controladores de dominio, rotar la totalidad de certificados y secretos, y auditar cada host para erradicar la persistencia.
+              </p>
+            </div>
+            <div class="perspective-box box-executive">
+              <div class="perspective-label">Perspectiva Ejecutiva (Directorio / Finanzas)</div>
+              <p class="perspective-text">
+                Desde el punto de vista financiero, pagar el rescate es duplicar la pérdida. La empresa desembolsa entre 1 y 2 millones de dólares en criptomonedas a una organización criminal sin ninguna garantía contractual, y al día siguiente debe desembolsar otros 1,5 a 2,7 millones de dólares en consultoras forenses, horas extras de tecnología, pérdida de facturación por sistemas caídos y defensa legal. Invertir de forma programada en infraestructura preventiva cuesta una fracción menor al 5% de lo que cuesta un único incidente grave.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2: QUÉ PASA CUANDO SE PAGA EL RESCATE (ANILLOS SVG) -->
+      <section class="iso-section-block" id="realidad-pago">
+        <div class="iso-section-header">
+          <span class="iso-section-code">SECCIÓN 02 // EVIDENCIA ESTADÍSTICA</span>
+          <h2 class="iso-section-heading">¿Qué Ocurre Realmente Cuando una Víctima Paga el Rescate?</h2>
+        </div>
+
+        <p class="iso-section-intro">
+          Las encuestas globales realizadas a miles de organizaciones afectadas por ransomware entre 2023 y 2025 por Sophos, Cybereason y Veeam desmienten la creencia de que el pago devuelve la normalidad a la empresa.
+        </p>
+
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-card-title">Gráfico 2: Tasas de Éxito, Destrucción de Respaldos y Reincidencia</div>
+              <div class="chart-card-sub">Indicadores verificados en incidentes reales de ransomware a nivel mundial.</div>
+            </div>
+            <a href="https://www.veeam.com/blog/321-backup-rule.html" target="_blank" rel="noopener noreferrer" class="chart-source-pill">
+              Fuentes: Sophos, Cybereason &amp; Veeam ↗
+            </a>
+          </div>
+
+          <div class="donut-grid">
+            <!-- Donut 1: 94% -->
+            <div class="donut-card">
+              <div class="donut-svg-wrap">
+                <svg class="donut-svg" viewBox="0 0 100 100">
+                  <circle class="donut-bg" cx="50" cy="50" r="40"></circle>
+                  <!-- circunferencia = 2 * pi * 40 = 251.32; 94% = 236.2 -->
+                  <circle class="donut-fg" cx="50" cy="50" r="40" stroke="#D91E36" stroke-dasharray="236.2 251.32"></circle>
+                </svg>
+                <span class="donut-center-text">94%</span>
+              </div>
+              <div class="donut-title">Ataque a los Respaldos</div>
+              <p class="donut-desc">
+                En el 94% de los ataques de ransomware, los criminales intentaron destruir o cifrar primero los repositorios de copias de seguridad para forzar el pago (Sophos 2024).
+              </p>
+            </div>
+
+            <!-- Donut 2: 57% -->
+            <div class="donut-card">
+              <div class="donut-svg-wrap">
+                <svg class="donut-svg" viewBox="0 0 100 100">
+                  <circle class="donut-bg" cx="50" cy="50" r="40"></circle>
+                  <!-- 57% de 251.32 = 143.25 -->
+                  <circle class="donut-fg" cx="50" cy="50" r="40" stroke="#F59E0B" stroke-dasharray="143.25 251.32"></circle>
+                </svg>
+                <span class="donut-center-text">57%</span>
+              </div>
+              <div class="donut-title">Respaldos Comprometidos</div>
+              <p class="donut-desc">
+                El 57% de los intentos por sabotear respaldos tuvo éxito porque las copias estaban conectadas en red sin aislamiento ni inmutabilidad (Sophos 2024).
+              </p>
+            </div>
+
+            <!-- Donut 3: 80% -->
+            <div class="donut-card">
+              <div class="donut-svg-wrap">
+                <svg class="donut-svg" viewBox="0 0 100 100">
+                  <circle class="donut-bg" cx="50" cy="50" r="40"></circle>
+                  <!-- 80% de 251.32 = 201.05 -->
+                  <circle class="donut-fg" cx="50" cy="50" r="40" stroke="#D91E36" stroke-dasharray="201.05 251.32"></circle>
+                </svg>
+                <span class="donut-center-text">80%</span>
+              </div>
+              <div class="donut-title">Sufre un Segundo Ataque</div>
+              <p class="donut-desc">
+                Entre el 78% y el 80% de las empresas que pagaron el rescate fueron atacadas por segunda vez, muchas veces con exigencias de dinero mayores (Cybereason).
+              </p>
+            </div>
+
+            <!-- Donut 4: 46% Corrupto -->
+            <div class="donut-card">
+              <div class="donut-svg-wrap">
+                <svg class="donut-svg" viewBox="0 0 100 100">
+                  <circle class="donut-bg" cx="50" cy="50" r="40"></circle>
+                  <!-- 46% de 251.32 = 115.6 -->
+                  <circle class="donut-fg" cx="50" cy="50" r="40" stroke="#F59E0B" stroke-dasharray="115.6 251.32"></circle>
+                </svg>
+                <span class="donut-center-text">46%</span>
+              </div>
+              <div class="donut-title">Datos Corruptos tras Pagar</div>
+              <p class="donut-desc">
+                Casi la mitad (46%) de las organizaciones que pagaron por el descifrador recibió archivos dañados o incompletos que impidieron restaurar toda la operación (Cybereason).
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 3: COSTO POR INDUSTRIA (IBM DATA BREACH REPORT) -->
+      <section class="iso-section-block" id="costos-industria">
+        <div class="iso-section-header">
+          <span class="iso-section-code">SECCIÓN 03 // COSTOS POR SECTOR INDUSTRIAL</span>
+          <h2 class="iso-section-heading">¿Cuánto Cuesta una Brecha según el Sector Económico?</h2>
+        </div>
+
+        <p class="iso-section-intro">
+          El informe anual de IBM Security y el Ponemon Institute analiza cientos de incidentes reales en todo el mundo. Los sectores regulados y aquellos donde cada hora de interrupción detiene servicios críticos encabezan las pérdidas financieras.
+        </p>
+
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-card-title">Gráfico 3: Costo Promedio de una Brecha de Datos por Industria (en Millones de USD)</div>
+              <div class="chart-card-sub">Datos del reporte IBM Cost of a Data Breach. Salud lidera por 14 años consecutivos debido al impacto operacional y sensibilidad clínica.</div>
+            </div>
+            <a href="https://www.ibm.com/reports/data-breach" target="_blank" rel="noopener noreferrer" class="chart-source-pill">
+              Fuente: IBM Security ↗
+            </a>
+          </div>
+
+          <div class="bar-chart-list">
+            <div class="bar-row">
+              <div class="bar-label-line">
+                <span class="bar-title">Salud y Clínicas (Healthcare)</span>
+                <span class="bar-amount" style="color: var(--crimson-bright);">USD $9.77 Millones</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill fill-crimson" style="width: 100%;">$9.77M (≈ $9.280 millones CLP)</div>
+              </div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-label-line">
+                <span class="bar-title">Servicios Financieros, Banca y Seguros</span>
+                <span class="bar-amount" style="color: var(--crimson-bright);">USD $6.08 Millones</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill fill-crimson" style="width: 62.2%;">$6.08M (≈ $5.770 millones CLP)</div>
+              </div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-label-line">
+                <span class="bar-title">Sector Industrial y Manufactura</span>
+                <span class="bar-amount">USD $5.56 Millones</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill fill-amber" style="width: 56.9%;">$5.56M</div>
+              </div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-label-line">
+                <span class="bar-title">Tecnología y Proveedores de Software / TI</span>
+                <span class="bar-amount">USD $5.45 Millones</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill fill-amber" style="width: 55.8%;">$5.45M</div>
+              </div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-label-line">
+                <span class="bar-title">Energía, Combustibles y Servicios Básicos</span>
+                <span class="bar-amount">USD $5.29 Millones</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill fill-amber" style="width: 54.1%;">$5.29M</div>
+              </div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-label-line">
+                <span class="bar-title">Promedio Global Multisectorial (2024 / 2025)</span>
+                <span class="bar-amount">USD $4.88M (2024) · USD $4.44M (2025)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill fill-slate" style="width: 49.9%;">$4.88M / $4.44M</div>
+              </div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-label-line">
+                <span class="bar-title">Promedio Regional: América Latina</span>
+                <span class="bar-amount" style="color: #34D399;">USD $4.16 Millones</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill fill-green" style="width: 42.6%;">$4.16M (≈ $3.950 millones CLP)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 4: RETORNO DE INVERSIÓN (CUÁNTO AHORRA PREVENIR) -->
+      <section class="iso-section-block" id="ahorro-controles">
+        <div class="iso-section-header">
+          <span class="iso-section-code">SECCIÓN 04 // RETORNO DE LA INVERSIÓN EN DEFENSA</span>
+          <h2 class="iso-section-heading">¿Cuánto Dinero Ahorra Tener Controles Activos Antes del Incidente?</h2>
+        </div>
+
+        <p class="iso-section-intro">
+          El estudio de IBM cuantifica la diferencia de costos entre las organizaciones que contaban con arquitectura preventiva al momento de sufrir un ataque y aquellas que carecían de controles maduros.
+        </p>
+
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-card-title">Gráfico 4: Reducción Comprobada del Costo del Incidente según Control Implementado</div>
+              <div class="chart-card-sub">Ahorro directo promedio por brecha cuando la organización dispone de estas capacidades operativas (IBM Report).</div>
+            </div>
+            <a href="https://www.ibm.com/reports/data-breach" target="_blank" rel="noopener noreferrer" class="chart-source-pill">
+              Fuente: IBM &amp; Ponemon ↗
+            </a>
+          </div>
+
+          <div class="bar-chart-list">
+            <div class="bar-row">
+              <div class="bar-label-line">
+                <span class="bar-title">Automatización de Seguridad, Monitoreo Continuo (EDR/SIEM) e IA Defensiva</span>
+                <span class="bar-amount" style="color: #34D399;">Ahorro de USD $2.22 Millones</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill fill-green" style="width: 100%;">Reduce el costo en USD $2.220.000 y acorta la contención en ~100 días</div>
+              </div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-label-line">
+                <span class="bar-title">Equipo de Respuesta a Incidentes (IR) y Pruebas Periódicas de Playbooks</span>
+                <span class="bar-amount" style="color: #34D399;">Ahorro de USD $1.66 Millones</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill fill-green" style="width: 75%;">Reduce el costo en hasta USD $1.660.000 gracias a la contención rápida</div>
+              </div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-label-line">
+                <span class="bar-title">Respaldos Inmutables y Aislados (Recuperación sin pagar extorsión según Sophos)</span>
+                <span class="bar-amount" style="color: #34D399;">Ahorro de USD $1.25M a $2.0M+</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill fill-green" style="width: 68%;">Evita el pago del rescate ($1M-$2M) y reduce a la mitad el tiempo de caída</div>
+              </div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-label-line">
+                <span class="bar-title">Notificación y Coordinación con Autoridades / CSIRT en Ataques de Ransomware</span>
+                <span class="bar-amount" style="color: #34D399;">Ahorro de USD $970.000</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill fill-green" style="width: 44%;">Casi USD $1M de ahorro promedio en costos de brecha (excluyendo el rescate)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 5: SIMULADOR / CALCULADORA INTERACTIVA -->
+      <section class="iso-section-block" id="simulador">
+        <div class="iso-section-header">
+          <span class="iso-section-code">SECCIÓN 05 // SIMULADOR INTERACTIVO</span>
+          <h2 class="iso-section-heading">Calculadora: Inversión Preventiva vs. Costo de un Ataque</h2>
+        </div>
+
+        <p class="iso-section-intro">
+          Selecciona las características de una organización para comparar la inversión anual en infraestructura defensiva frente al costo estimado de sufrir un ataque de ransomware (considerando montos de recuperación de Sophos/IBM, tipo de cambio referencial en Chile y exposición a multas de la Ley N° 21.663 y Ley N° 21.719).
+        </p>
+
+        <div class="sim-wrapper">
+          <div class="sim-grid">
+            <!-- Controles del Simulador -->
+            <div class="sim-controls">
+              <div class="sim-fields-group">
+                <div class="sim-field">
+                  <label class="sim-label" for="simSector">1. Sector o Industria</label>
+                  <select id="simSector" class="sim-select">
+                    <option value="finanzas">Banca, Servicios Financieros y Seguros</option>
+                    <option value="salud">Salud, Clínicas, Hospitales y Laboratorios</option>
+                    <option value="esencial" selected>Energía, Telecomunicaciones, Logística u OIV</option>
+                    <option value="tecnologia">Tecnología, SaaS y Proveedores TI</option>
+                    <option value="comercio">Comercio, Retail y Empresa General</option>
+                  </select>
+                </div>
+
+                <div class="sim-field">
+                  <label class="sim-label" for="simScale">2. Escala de la Organización</label>
+                  <select id="simScale" class="sim-select">
+                    <option value="pyme">Empresa Mediana en Chile (50 a 200 empleados)</option>
+                    <option value="corp" selected>Corporación Nacional (200 a 1.000 empleados)</option>
+                    <option value="enterprise">Gran Empresa / Infraestructura Crítica (+1.000 empleados)</option>
+                  </select>
+                </div>
+
+                <div class="sim-field">
+                  <label class="sim-label" for="simBackups">3. Estado de Infraestructura y Respaldos</label>
+                  <select id="simBackups" class="sim-select">
+                    <option value="vulnerable" selected>Sin respaldos inmutables aislados ni EDR 24x7</option>
+                    <option value="protected">Con respaldos inmutables (3-2-1-1-0), MFA y EDR activo</option>
+                  </select>
+                </div>
+
+                <div class="sim-field">
+                  <label class="sim-label" for="simDecision">4. Decisión ante la Extorsión de Ransomware</label>
+                  <select id="simDecision" class="sim-select">
+                    <option value="pay" selected>Pagar el rescate exigido por los atacantes</option>
+                    <option value="nopay">No pagar el rescate y reconstruir con medios propios</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Desglose de la Inversión Preventiva para emparejar altura y dar detalle útil -->
+              <div class="sim-invest-breakdown">
+                <span class="sim-invest-title">¿En qué se distribuye la inversión anual preventiva?</span>
+                <ul class="sim-invest-list">
+                  <li class="sim-invest-item">
+                    <span>Monitoreo EDR/MDR 24x7 y SIEM (35%):</span>
+                    <span id="invEdr">USD $38.500</span>
+                  </li>
+                  <li class="sim-invest-item">
+                    <span>Respaldos inmutables 3-2-1-1-0 y DRP (30%):</span>
+                    <span id="invBackup">USD $33.000</span>
+                  </li>
+                  <li class="sim-invest-item">
+                    <span>Identidad (MFA), parches y segmentación (20%):</span>
+                    <span id="invMfa">USD $22.000</span>
+                  </li>
+                  <li class="sim-invest-item">
+                    <span>Simulacros, auditoría y cumplimiento legal (15%):</span>
+                    <span id="invAudit">USD $16.500</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Panel de Resultados del Simulador -->
+            <div class="sim-results-panel">
+              <div class="sim-vs-boxes">
+                <div class="sim-result-box box-invest">
+                  <span class="sim-box-kicker">INVERSIÓN PREVENTIVA ANUAL</span>
+                  <span class="sim-box-amount" id="outInvestUsd">USD $110.000</span>
+                  <span class="sim-box-clp" id="outInvestClp">≈ $104.5 millones CLP / año</span>
+                </div>
+
+                <div class="sim-result-box box-ransom">
+                  <span class="sim-box-kicker">COSTO ESTIMADO DEL INCIDENTE</span>
+                  <span class="sim-box-amount" id="outIncidentUsd">USD $2.850.000</span>
+                  <span class="sim-box-clp" id="outIncidentClp">≈ $2.707 millones CLP</span>
+                </div>
+              </div>
+
+              <ul class="sim-breakdown-list">
+                <li class="sim-breakdown-item">
+                  <span>Pago directo de rescate (extorsión):</span>
+                  <span id="outRansomPay">USD $950.000</span>
+                </li>
+                <li class="sim-breakdown-item">
+                  <span>Recuperación técnica, forense e inactividad:</span>
+                  <span id="outRecoveryCost">USD $1.350.000</span>
+                </li>
+                <li class="sim-breakdown-item">
+                  <span>Exposición a multas en Chile (Ley 21.663 / 21.719):</span>
+                  <span id="outFineRisk">Hasta USD $550.000 (≈ 8.000 UTM)</span>
+                </li>
+                <li class="sim-breakdown-item">
+                  <span>Riesgo estadístico de sufrir un 2° ataque:</span>
+                  <span id="outRepeatRisk" style="color: var(--crimson-bright);">80% (Alto por pago previo)</span>
+                </li>
+              </ul>
+
+              <div class="sim-ratio-banner" id="outRatioBanner">
+                En este escenario, sufrir el ataque y pagar el rescate cuesta 25,9 veces más que el presupuesto anual completo para prevenirlo con respaldos inmutables, MFA y monitoreo EDR.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 6: CONTEXTO LEGAL Y MULTAS EN CHILE -->
+      <section class="iso-section-block" id="contexto-chile">
+        <div class="iso-section-header">
+          <span class="iso-section-code">SECCIÓN 06 // IMPACTO REGULATORIO EN CHILE</span>
+          <h2 class="iso-section-heading">El Costo Adicional en Chile: Multas de la Ley N° 21.663 y Ley N° 21.719</h2>
+        </div>
+
+        <p class="iso-section-intro">
+          En Chile, pagar un rescate de ransomware no exime a la organización de sus responsabilidades legales ante la Agencia Nacional de Ciberseguridad (ANCI) ni ante la Agencia de Protección de Datos Personales. Por el contrario, ocultar el incidente para negociar en secreto con los extorsionadores configura una infracción gravísima.
+        </p>
+
+        <div class="iso-table-wrap">
+          <table class="iso-table">
+            <thead>
+              <tr>
+                <th>Normativa Chilena</th>
+                <th>Infracción Asociada al Incidente</th>
+                <th>Tope de Multa (UTM)</th>
+                <th>Equivalente Aproximado (CLP / USD)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="./ley-21663.html" style="color: var(--crimson-bright); text-decoration: none;">Ley N° 21.663 (Ley Marco de Ciberseguridad)</a></td>
+                <td>No enviar la alerta temprana dentro de las 3 horas al CSIRT Nacional, incumplir medidas de seguridad exigidas a un OIV o desobedecer instrucciones de la ANCI.</td>
+                <td>Hasta 20.000 a 40.000 UTM</td>
+                <td>Hasta $2.680 millones CLP (≈ USD $2.82M)</td>
+              </tr>
+              <tr>
+                <td><a href="./ley-21719.html" style="color: var(--crimson-bright); text-decoration: none;">Ley N° 21.719 (Protección de Datos Personales)</a></td>
+                <td>Vulneración del deber de seguridad que provoque filtración de datos personales o sensibles, u omitir el reporte de la brecha a la Agencia y a los titulares afectados.</td>
+                <td>Hasta 10.000 a 20.000 UTM (o 4% de ingresos en reincidencia)</td>
+                <td>Hasta $1.340 millones CLP (≈ USD $1.41M)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 7: FUENTES OFICIALES PARA VERIFICACIÓN -->
+      <section class="iso-section-block" id="fuentes-verificables">
+        <div class="iso-section-header">
+          <span class="iso-section-code">SECCIÓN 07 // TRANSPARENCIA Y VERIFICACIÓN</span>
+          <h2 class="iso-section-heading">Portales e Informes Oficiales para Verificar cada Cifra</h2>
+        </div>
+
+        <p class="iso-section-intro">
+          Todas las métricas utilizadas en esta página provienen de estudios primarios de la industria y textos legales vigentes. Puedes consultar y auditar cada fuente directamente en los siguientes enlaces oficiales:
+        </p>
+
+        <div class="iso-table-wrap">
+          <table class="iso-table">
+            <thead>
+              <tr>
+                <th>Organización / Autor</th>
+                <th>Informe o Documento Oficial</th>
+                <th>Datos Clave Verificables en la Fuente</th>
+                <th>Enlace de Verificación</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>IBM Security &amp; Ponemon Institute</td>
+                <td>Cost of a Data Breach Report (Ediciones 2024 y 2025)</td>
+                <td>Costo promedio global ($4.88M en 2024; $4.44M en 2025), promedio en América Latina ($4.16M), costo en Salud ($9.77M), Finanzas ($6.08M) y ahorro por automatización ($2.22M) y colaboración policial ($970k).</td>
+                <td>
+                  <a href="https://www.ibm.com/reports/data-breach" target="_blank" rel="noopener noreferrer" class="btn-contact" style="display: inline-block; font-size: 0.75rem; padding: 0.35rem 0.7rem;">
+                    Verificar en IBM.com ↗
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <td>Sophos</td>
+                <td>The State of Ransomware (Ediciones 2024 y 2025)</td>
+                <td>Costo promedio de recuperación sin contar el rescate ($2.73M en 2024; $1.53M en 2025), pago promedio de rescate ($2.0M en 2024; $1.0M en 2025), 94% de ataques contra respaldos y 57% de éxito al comprometerlos.</td>
+                <td>
+                  <a href="https://www.sophos.com/en-us/content/state-of-ransomware" target="_blank" rel="noopener noreferrer" class="btn-contact" style="display: inline-block; font-size: 0.75rem; padding: 0.35rem 0.7rem;">
+                    Verificar en Sophos.com ↗
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <td>Cybereason</td>
+                <td>Ransomware: The True Cost to Business</td>
+                <td>El 80% de las organizaciones que pagaron un rescate sufrió un segundo ataque de ransomware; el 46% recuperó datos con algún nivel de corrupción tras pagar.</td>
+                <td>
+                  <a href="https://www.cybereason.com/blog/report-ransomware-attacks-and-the-true-cost-to-business-2022" target="_blank" rel="noopener noreferrer" class="btn-contact" style="display: inline-block; font-size: 0.75rem; padding: 0.35rem 0.7rem;">
+                    Verificar en Cybereason ↗
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <td>Veeam Software</td>
+                <td>Ransomware Trends &amp; Data Resilience Report</td>
+                <td>Estadísticas sobre focalización de atacantes en repositorios de backup y efectividad de la regla 3-2-1-1-0 con copias inmutables para recuperar sin pagar extorsión.</td>
+                <td>
+                  <a href="https://www.veeam.com/blog/321-backup-rule.html" target="_blank" rel="noopener noreferrer" class="btn-contact" style="display: inline-block; font-size: 0.75rem; padding: 0.35rem 0.7rem;">
+                    Verificar en Veeam.com ↗
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <td>CISA / FBI / Gobierno EE. UU.</td>
+                <td>StopRansomware.gov Official Guidance</td>
+                <td>Recomendación oficial de agencias de ciberseguridad contra el pago de rescates debido al financiamiento del crimen organizado, falta de garantías de descifrado y reincidencia.</td>
+                <td>
+                  <a href="https://www.cisa.gov/stopransomware" target="_blank" rel="noopener noreferrer" class="btn-contact" style="display: inline-block; font-size: 0.75rem; padding: 0.35rem 0.7rem;">
+                    Verificar en CISA.gov ↗
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <td>Biblioteca del Congreso Nacional de Chile (BCN)</td>
+                <td>Ley N° 21.663 (Ley Marco de Ciberseguridad) y Ley N° 21.719 (Datos Personales)</td>
+                <td>Escalas de sanciones por infracciones leves, graves y gravísimas en Chile (hasta 40.000 UTM en Ley 21.663 y hasta 20.000 UTM en Ley 21.719).</td>
+                <td>
+                  <a href="https://www.bcn.cl/leychile/navegar?idNorma=1202434" target="_blank" rel="noopener noreferrer" class="btn-contact" style="display: inline-block; font-size: 0.75rem; padding: 0.35rem 0.7rem;">
+                    Verificar en BCN.cl ↗
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Pie de Página -->
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-left">
+        <img src="./assets/logo.png" alt="Logo Brecha Informada" class="footer-logo" loading="lazy" decoding="async" />
+        <div>
+          <div class="footer-brand-name">Brecha Informada · Lic. Camilo Vásquez</div>
+          <div class="footer-brand-sub">Ingeniero y Licenciado en Ciberseguridad · Santiago de Chile</div>
+        </div>
+      </div>
+      <ul class="footer-links">
+        <li><a href="./index.html">Inicio</a></li>
+        <li><a href="./sobre-mi.html">Sobre mí</a></li>
+        <li><a href="./iso-27001.html">Normativas</a></li>
+        <li><a href="./recursos.html">Recursos</a></li>
+        <li><a href="./contacto.html">Contacto</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Script: Selector de Modo + Calculadora Interactiva -->
+  <script>
+    (function () {
+      // 1. Selector de modo de lectura (Especialista / Ejecutivo / Ambos)
+      const guideContainer = document.getElementById('guideContainer');
+      const modeBtns = document.querySelectorAll('.mode-btn');
+
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-set-mode');
+          guideContainer.setAttribute('data-mode', mode);
+          modeBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
+      });
+
+      // 2. Calculadora / Simulador Interactivo
+      const simSector = document.getElementById('simSector');
+      const simScale = document.getElementById('simScale');
+      const simBackups = document.getElementById('simBackups');
+      const simDecision = document.getElementById('simDecision');
+
+      const outInvestUsd = document.getElementById('outInvestUsd');
+      const outInvestClp = document.getElementById('outInvestClp');
+      const outIncidentUsd = document.getElementById('outIncidentUsd');
+      const outIncidentClp = document.getElementById('outIncidentClp');
+      const outRansomPay = document.getElementById('outRansomPay');
+      const outRecoveryCost = document.getElementById('outRecoveryCost');
+      const outFineRisk = document.getElementById('outFineRisk');
+      const outRepeatRisk = document.getElementById('outRepeatRisk');
+      const outRatioBanner = document.getElementById('outRatioBanner');
+
+      const invEdr = document.getElementById('invEdr');
+      const invBackup = document.getElementById('invBackup');
+      const invMfa = document.getElementById('invMfa');
+      const invAudit = document.getElementById('invAudit');
+
+      const USD_TO_CLP = 950; // Tipo de cambio referencial CLP
+
+      function formatUSD(num) {
+        return 'USD $' + Math.round(num).toLocaleString('es-CL');
+      }
+
+      function formatCLP(usd) {
+        const clpMillions = (usd * USD_TO_CLP) / 1000000;
+        if (clpMillions >= 1000) {
+          return '≈ $' + Math.round(clpMillions).toLocaleString('es-CL') + ' millones CLP';
+        }
+        return '≈ $' + clpMillions.toFixed(1).replace('.', ',') + ' millones CLP';
+      }
+
+      function updateSimulation() {
+        const sector = simSector.value;
+        const scale = simScale.value;
+        const backups = simBackups.value;
+        const decision = simDecision.value;
+
+        // Presupuesto anual preventivo base según tamaño
+        let baseInvest = 110000;
+        let scaleMultiplier = 1.0;
+
+        if (scale === 'pyme') {
+          baseInvest = 42000;
+          scaleMultiplier = 0.35;
+        } else if (scale === 'corp') {
+          baseInvest = 110000;
+          scaleMultiplier = 1.0;
+        } else if (scale === 'enterprise') {
+          baseInvest = 280000;
+          scaleMultiplier = 2.15;
+        }
+
+        // Multiplicador por criticidad del sector (basado en IBM Report)
+        let sectorFactor = 1.0;
+        let fineUsd = 450000;
+        let fineUtmText = '(≈ 6.500 UTM)';
+
+        if (sector === 'salud') {
+          sectorFactor = 1.35;
+          fineUsd = 680000;
+          fineUtmText = '(Salud / Datos Sensibles · Hasta 10.000+ UTM)';
+        } else if (sector === 'finanzas') {
+          sectorFactor = 1.25;
+          fineUsd = 750000;
+          fineUtmText = '(OIV Financiero · Hasta 11.000+ UTM)';
+        } else if (sector === 'esencial') {
+          sectorFactor = 1.15;
+          fineUsd = 650000;
+          fineUtmText = '(Servicio Esencial / OIV · Ley 21.663)';
+        } else if (sector === 'tecnologia') {
+          sectorFactor = 1.1;
+          fineUsd = 420000;
+          fineUtmText = '(Proveedor TI / Datos · Ley 21.719)';
+        } else {
+          sectorFactor = 0.85;
+          fineUsd = 280000;
+          fineUtmText = '(Ley 21.719 Protección de Datos)';
+        }
+
+        const annualInvest = Math.round(baseInvest * (0.85 + (sectorFactor - 0.85) * 0.5));
+
+        // Costo de rescate
+        let ransomPayment = 0;
+        if (decision === 'pay') {
+          ransomPayment = Math.round(950000 * scaleMultiplier * sectorFactor);
+        }
+
+        // Costo de recuperación técnica, forense e inactividad (Sophos: con respaldos inmutables cae a menos de la mitad)
+        let recoveryCost = Math.round(1350000 * scaleMultiplier * sectorFactor);
+        if (backups === 'protected') {
+          recoveryCost = Math.round(480000 * scaleMultiplier * sectorFactor);
+          fineUsd = Math.round(fineUsd * 0.35); // Menor exposición por debida diligencia acreditada
+        } else {
+          fineUsd = Math.round(fineUsd * scaleMultiplier);
+        }
+
+        const totalIncident = ransomPayment + recoveryCost + fineUsd;
+        const ratio = (totalIncident / annualInvest).toFixed(1).replace('.', ',');
+
+        outInvestUsd.textContent = formatUSD(annualInvest);
+        outInvestClp.textContent = formatCLP(annualInvest) + ' / año';
+
+        if (invEdr) invEdr.textContent = formatUSD(annualInvest * 0.35);
+        if (invBackup) invBackup.textContent = formatUSD(annualInvest * 0.30);
+        if (invMfa) invMfa.textContent = formatUSD(annualInvest * 0.20);
+        if (invAudit) invAudit.textContent = formatUSD(annualInvest * 0.15);
+
+        outIncidentUsd.textContent = formatUSD(totalIncident);
+        outIncidentClp.textContent = formatCLP(totalIncident);
+
+        outRansomPay.textContent = ransomPayment > 0 ? formatUSD(ransomPayment) : 'USD $0 (No se paga extorsión)';
+        outRecoveryCost.textContent = formatUSD(recoveryCost);
+        outFineRisk.textContent = formatUSD(fineUsd) + ' ' + fineUtmText;
+
+        if (decision === 'pay') {
+          outRepeatRisk.textContent = '80% (Alto: pagador confirmado según Cybereason)';
+          outRepeatRisk.style.color = 'var(--crimson-bright)';
+        } else if (backups === 'protected') {
+          outRepeatRisk.textContent = 'Bajo (Restauración limpia con respaldos inmutables)';
+          outRepeatRisk.style.color = '#34D399';
+        } else {
+          outRepeatRisk.textContent = 'Medio (Requiere reconstruir arquitectura y cerrar brecha)';
+          outRepeatRisk.style.color = '#FBBF24';
+        }
+
+        outRatioBanner.textContent =
+          'En este escenario, el costo total del incidente (' +
+          formatUSD(totalIncident) +
+          ') equivale a ' +
+          ratio +
+          ' años completos de inversión preventiva en infraestructura y seguridad (' +
+          formatUSD(annualInvest) +
+          '/año).';
+      }
+
+      [simSector, simScale, simBackups, simDecision].forEach((el) => {
+        el.addEventListener('change', updateSimulation);
+      });
+
+      updateSimulation();
+    })();
+  </script>
+
+  <script src="./src/site.js" defer></script>
+</body>
+</html>

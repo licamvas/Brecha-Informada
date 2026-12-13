@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artículos y Ensayos | Camilo Vásquez · Brecha Informada</title>
+  <meta
+    name="description"
+    content="Artículos, ensayos y publicaciones de Camilo Vásquez sobre ciberseguridad, ciberinteligencia, MITRE ATT&CK, infraestructura crítica y protección de datos."
+  />
+  <link rel="canonical" href="https://brechainformada.com/ensayos.html" />
+
+  <!-- Open Graph / LinkedIn / WhatsApp -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://brechainformada.com/ensayos.html" />
+  <meta property="og:site_name" content="Brecha Informada" />
+  <meta property="og:locale" content="es_CL" />
+  <meta property="og:title" content="Artículos y Ensayos | Camilo Vásquez · Brecha Informada" />
+  <meta property="og:description" content="Columnas de opinión y análisis técnico sobre infraestructura crítica financiera, MITRE ATT&CK, OSINT y defensa corporativa." />
+  <meta property="og:image" content="https://brechainformada.com/assets/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Artículos y Ensayos | Camilo Vásquez · Brecha Informada" />
+  <meta name="twitter:description" content="Análisis en LinkedIn Pulse y publicaciones técnicas de Camilo Vásquez." />
+  <meta name="twitter:image" content="https://brechainformada.com/assets/logo.png" />
+
+  <!-- Fuentes: Space Grotesk + Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+
+  <!-- Barra de Navegación Superior -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="./index.html" class="brand">
+        <img src="./assets/logo.png" alt="Logo Brecha Informada" class="brand-mini-logo" />
+        <div class="brand-text-wrap">
+          <span class="brand-name">Brecha Informada</span>
+          <span class="brand-status">
+            <span class="status-dot"></span>
+            La información es poder
+          </span>
+        </div>
+      </a>
+
+      <nav aria-label="Navegación principal">
+        <ul class="nav-menu">
+          <li>
+            <a href="./index.html" class="nav-link">
+              <span class="nav-link-code">01.</span> Enfoque
+            </a>
+          </li>
+          <li class="nav-item-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger" style="color: var(--ivory-primary);">
+              <span class="nav-link-code">02.</span> Sobre mí <span class="dropdown-caret">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu">
+              <li>
+                <a href="./sobre-mi.html" class="dropdown-link">
+                  <span class="dropdown-link-code">PERFIL &amp; TRAYECTORIA</span>
+                  <span class="dropdown-link-title">Carta de Presentación</span>
+                  <span class="dropdown-link-sub">Lic. Camilo Vásquez · Formación y experiencia</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./ensayos.html" class="dropdown-link">
+                  <span class="dropdown-link-code">PUBLICACIONES</span>
+                  <span class="dropdown-link-title">Artículos y Ensayos</span>
+                  <span class="dropdown-link-sub">Análisis en LinkedIn Pulse y columnas de opinión</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger">
+              <span class="nav-link-code">03.</span> Normativas <span class="dropdown-caret">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu">
+              <li>
+                <a href="./iso-27001.html" class="dropdown-link">
+                  <span class="dropdown-link-code">ESTÁNDAR INTERNACIONAL</span>
+                  <span class="dropdown-link-title">ISO 27.001:2022</span>
+                  <span class="dropdown-link-sub">Guía completa: Cláusulas 4–10 y 93 Controles</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./ley-21663.html" class="dropdown-link">
+                  <span class="dropdown-link-code">LEGISLACIÓN CHILENA</span>
+                  <span class="dropdown-link-title">Ley N° 21.663 (Ley Marco)</span>
+                  <span class="dropdown-link-sub">ANCI, Servicios Esenciales, OIV y reporte de incidentes</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./ley-21719.html" class="dropdown-link">
+                  <span class="dropdown-link-code">LEGISLACIÓN CHILENA</span>
+                  <span class="dropdown-link-title">Ley N° 21.719 (Datos Personales)</span>
+                  <span class="dropdown-link-sub">Derechos ARSOP+, Agencia de Datos y obligaciones</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./cis-controls.html" class="dropdown-link">
+                  <span class="dropdown-link-code">MARCO TÉCNICO</span>
+                  <span class="dropdown-link-title">CIS Controls v8</span>
+                  <span class="dropdown-link-sub">Los 18 controles críticos y grupos IG1, IG2 e IG3</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./nist-csf.html" class="dropdown-link">
+                  <span class="dropdown-link-code">MARCO DE GESTIÓN DE RIESGO</span>
+                  <span class="dropdown-link-title">NIST CSF 2.0</span>
+                  <span class="dropdown-link-sub">6 Funciones, Tiers y Perfiles: guía didáctica interactiva</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger">
+              <span class="nav-link-code">04.</span> Recursos <span class="dropdown-caret">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu">
+              <li>
+                <a href="./recursos.html" class="dropdown-link">
+                  <span class="dropdown-link-code">DIRECTORIO</span>
+                  <span class="dropdown-link-title">Sitios de Interés</span>
+                  <span class="dropdown-link-sub">Leyes chilenas, universidades, laboratorios y comunidad</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./herramientas.html" class="dropdown-link">
+                  <span class="dropdown-link-code">STACK TÉCNICO</span>
+                  <span class="dropdown-link-title">Herramientas de Trabajo</span>
+                  <span class="dropdown-link-sub">Utilidades que uso en el día a día para analizar y defender</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./costo-ciberseguridad.html" class="dropdown-link">
+                  <span class="dropdown-link-code">ANÁLISIS ECONÓMICO</span>
+                  <span class="dropdown-link-title">El Costo de la Ciberseguridad</span>
+                  <span class="dropdown-link-sub">Invertir en prevención vs. pagar rescates de ransomware</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger">
+              <span class="nav-link-code">05.</span> Inversiones <span class="dropdown-caret">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu">
+              <li>
+                <a href="./interes-compuesto.html" class="dropdown-link">
+                  <span class="dropdown-link-code">BONUS // FINANZAS PERSONALES</span>
+                  <span class="dropdown-link-title">La Magia del Interés Compuesto</span>
+                  <span class="dropdown-link-sub">Curva exponencial, simulador de patrimonio y fuentes oficiales</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./bitcoin.html" class="dropdown-link">
+                  <span class="dropdown-link-code">PROTOCOLO &amp; CRIPTOGRAFÍA</span>
+                  <span class="dropdown-link-title">Bitcoin: Técnica, Filosofía y Uso</span>
+                  <span class="dropdown-link-sub">Arquitectura SHA-256, origen Cypherpunk, Halving y autocustodia</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <a href="./contacto.html" class="nav-cta">Contacto →</a>
+    </div>
+  </header>
+
+  <main class="about-wrapper">
+
+    <!-- Subnavegación rápida de la sección Sobre mí -->
+    <div class="subpage-tabs" aria-label="Subsecciones de Sobre mí">
+      <a href="./sobre-mi.html" class="subpage-tab-link">01. Carta de Presentación</a>
+      <a href="./ensayos.html" class="subpage-tab-link active">02. Artículos y Ensayos</a>
+    </div>
+
+    <!-- Encabezado de la sección -->
+    <section class="essays-header-card">
+      <div class="norm-breadcrumb">
+        <span>Sobre mí</span>
+        <span>→</span>
+        <span class="current">Artículos y Ensayos</span>
+      </div>
+
+      <h1 class="letter-greeting" style="margin-bottom: 0.65rem;">
+        Artículos, ensayos y columnas
+      </h1>
+
+      <p class="norm-hero-lead" style="margin-bottom: 0;">
+        Recopilación de textos y análisis que he publicado en LinkedIn sobre respuesta ante crisis en sectores críticos, operaciones de defensa con MITRE ATT&amp;CK, inteligencia de amenazas, privacidad e implicancias de las nuevas tecnologías.
+      </p>
+    </section>
+
+    <!-- Bloque 1: Artículos extensos en LinkedIn Pulse -->
+    <section style="margin-bottom: 2.75rem;">
+      <div style="margin-bottom: 1.15rem;">
+        <span class="iso-section-kicker">// Artículos en LinkedIn Pulse</span>
+        <h2 style="font-family: var(--font-display); font-size: 1.5rem; color: var(--ivory-primary);">
+          Análisis de fondo y guías operativas
+        </h2>
+      </div>
+
+      <div class="essays-featured-grid">
+
+        <!-- Artículo Pulse 01 -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">Infraestructura Crítica · Banca</span>
+              <span class="essay-date">LinkedIn Pulse</span>
+            </div>
+            <h3 class="essay-title">
+              ¿Qué hacer ante un ciberataque que paralice la banca nacional?
+            </h3>
+            <p class="essay-desc">
+              Análisis sobre cómo enfrentar un incidente mayor contra el sistema financiero: aislamiento de redes comprometidas, continuidad operacional en servicios de pago, coordinación con reguladores y manejo responsable de la comunicación pública.
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">Por Lic. Camilo Vásquez</span>
+            <a
+              href="https://www.linkedin.com/pulse/qu%C3%A9-hacer-ante-un-ciberataque-paralice-la-banca-nacional-v%C3%A1squez/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="essay-link"
+            >
+              Leer artículo en LinkedIn ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Artículo Pulse 02 -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">CyberSOC · Threat Intelligence</span>
+              <span class="essay-date">LinkedIn Pulse</span>
+            </div>
+            <h3 class="essay-title">
+              MITRE ATT&amp;CK: uno de los mejores aliados para analistas
+            </h3>
+            <p class="essay-desc">
+              Guía práctica sobre el uso de la matriz MITRE ATT&amp;CK en el trabajo diario de un analista de seguridad: clasificación de tácticas y técnicas (TTPs), correlación de eventos en el SIEM y detección del movimiento de un atacante en la red.
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">Por Lic. Camilo Vásquez</span>
+            <a
+              href="https://www.linkedin.com/pulse/mitre-attck-uno-de-los-mejores-aliados-para-analistas-ivan-v%C3%A1squez-qpbuf/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="essay-link"
+            >
+              Leer artículo en LinkedIn ↗
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Bloque 2: Ensayos y Publicaciones Destacadas en el Feed de LinkedIn -->
+    <section>
+      <div style="margin-bottom: 1.15rem;">
+        <span class="iso-section-kicker">// Ensayos y Documentos Técnicos</span>
+        <h2 style="font-family: var(--font-display); font-size: 1.5rem; color: var(--ivory-primary);">
+          Ensayos completos y publicaciones en LinkedIn
+        </h2>
+      </div>
+
+      <div class="posts-archive-grid">
+
+        <!-- Ensayo 01: IA en consultas de salud -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">Sector Salud · Privacidad e IA</span>
+              <span class="essay-date">Ensayo en LinkedIn</span>
+            </div>
+            <h3 class="essay-title">
+              El uso de la Inteligencia Artificial en consultas de salud: riesgos para la privacidad y diagnósticos erróneos
+            </h3>
+            <p class="essay-desc">
+              Examina qué ocurre cuando los pacientes usan chatbots de propósito general para consultar síntomas o interpretar exámenes médicos. Distingue estas herramientas de los dispositivos clínicos evaluados por la FDA, analiza el riesgo de alucinaciones, falsas alarmas y falsa tranquilidad documentado por la OMS, el NCI y el Ministerio Federal de Salud de Alemania, y aborda la exposición de datos sensibles (nombres, RUT, recetas e informes) frente a la Orientación Técnica del Minsal en Chile.
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">Por Lic. Camilo Vásquez</span>
+            <a
+              href="https://www.linkedin.com/feed/update/urn:li:activity:7516572289161768960/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="essay-link"
+            >
+              Ver publicación ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Ensayo 02: MITRE ATT&CK estándar de facto -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">SOC · Ciberinteligencia y Red Team</span>
+              <span class="essay-date">15 de abril de 2025</span>
+            </div>
+            <h3 class="essay-title">
+              MITRE ATT&amp;CK: el marco que estandarizó de facto la ciberseguridad
+            </h3>
+            <p class="essay-desc">
+              Recorre cómo la base de conocimientos de MITRE (14 tácticas y más de 370 técnicas de ataque observadas en entornos reales) se transformó en el lenguaje común entre equipos defensivos y fabricantes. Detalla su uso en plataformas SIEM y EDR/XDR para priorizar alertas en el SOC, caza proactiva de amenazas (threat hunting), simulaciones de adversarios con Red Team, evaluaciones MITRE Engenuity y planificación de inversiones tanto en grandes corporaciones como en pymes.
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">Por Lic. Camilo Vásquez</span>
+            <a
+              href="https://www.linkedin.com/feed/update/urn:li:activity:7317969578196623360/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="essay-link"
+            >
+              Ver publicación ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Ensayo 03: La ciberseguridad: un activo estratégico -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">Gobernanza · Estrategia y ROI</span>
+              <span class="essay-date">9 de abril de 2025</span>
+            </div>
+            <h3 class="essay-title">
+              La ciberseguridad: un activo estratégico, no solo un gasto
+            </h3>
+            <p class="essay-desc">
+              Desmonta la creencia de que invertir en seguridad informática es un costo hundido o exclusivo de grandes corporaciones. A partir de casos reales (Equifax, la rebaja de 350 millones de dólares en la venta de Yahoo! a Verizon, la parálisis global por NotPetya y los informes de IBM/Ponemon sobre el costo medio de una brecha de 4,88 millones de dólares), desarrolla los cinco ejes de retorno: reputación, reducción de costos post-incidente, cumplimiento legal, continuidad operacional y ventaja competitiva.
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">Por Lic. Camilo Vásquez</span>
+            <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+              <a
+                href="./costo-ciberseguridad.html"
+                class="essay-link"
+                style="color: var(--ivory-primary);"
+              >
+                Ver gráficos y costos →
+              </a>
+              <a
+                href="https://www.linkedin.com/feed/update/urn:li:activity:7315700300546277376/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="essay-link"
+              >
+                Ver publicación ↗
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Ensayo 04: La conciencia de la ciberseguridad -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">Cultura · Factor Humano</span>
+              <span class="essay-date">17 de noviembre de 2023</span>
+            </div>
+            <h3 class="essay-title">
+              La conciencia de la ciberseguridad: una realidad aprendida a través de la experiencia
+            </h3>
+            <p class="essay-desc">
+              Analiza por qué la ignorancia sobre el impacto real de las amenazas y la búsqueda de comodidad llevan a personas y empresas a postergar controles preventivos hasta sufrir una brecha. Aborda la paradoja de la ciberseguridad, el papel de los líderes catalizadores, la preparación frente a la ingeniería social y cómo justificar con beneficios claros los proyectos y presupuestos de seguridad ante la gerencia.
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">Por Lic. Camilo Vásquez</span>
+            <a
+              href="https://www.linkedin.com/feed/update/urn:li:activity:7131392875090579459/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="essay-link"
+            >
+              Ver publicación ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Ensayo 05: Ciberseguridad Financiera con MITRE ATT&CK -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">Sector Bancario · MITRE ATT&amp;CK</span>
+              <span class="essay-date">27 de octubre de 2023</span>
+            </div>
+            <h3 class="essay-title">
+              Fortaleciendo la ciberseguridad financiera con MITRE ATT&amp;CK
+            </h3>
+            <p class="essay-desc">
+              Explica cómo los bancos e instituciones financieras en Chile y Latinoamérica pueden aplicar las 14 tácticas de MITRE ATT&amp;CK para mapear técnicas de grupos APT (como Spearphishing T1193 y Pass the Hash T1075 utilizados por APT29 / Cozy Bear) hacia indicadores observables. Destaca cuatro beneficios directos para la banca: visibilidad temprana, mitigación proactiva frente al ransomware, estandarización del análisis forense y cumplimiento ante la CMF (ex SBIF).
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">Por Lic. Camilo Vásquez</span>
+            <a
+              href="https://www.linkedin.com/feed/update/urn:li:activity:7123802453178773504/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="essay-link"
+            >
+              Ver publicación ↗
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pie de Página -->
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-left">
+        <img src="./assets/logo.png" alt="Logo Brecha Informada" class="footer-logo" loading="lazy" decoding="async" />
+        <div>
+          <div class="footer-brand-name">Brecha Informada · Lic. Camilo Vásquez</div>
+          <div class="footer-brand-sub">Ingeniero y Licenciado en Ciberseguridad · Santiago de Chile</div>
+        </div>
+      </div>
+      <ul class="footer-links">
+        <li><a href="./index.html">Inicio</a></li>
+        <li><a href="./sobre-mi.html">Sobre mí</a></li>
+        <li><a href="./iso-27001.html">Normativas</a></li>
+        <li><a href="./recursos.html">Recursos</a></li>
+        <li><a href="./contacto.html">Contacto</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="./src/site.js" defer></script>
+</body>
+</html>

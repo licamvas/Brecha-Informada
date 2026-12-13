@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISO/IEC 27001:2022 Guía Completa | Brecha Informada</title>
+  <meta
+    name="description"
+    content="Guía completa de la normativa internacional ISO/IEC 27001:2022 explicada cláusula por cláusula (4 a 10) y con los 93 controles del Anexo A en modo Especialista y modo Ejecutivo."
+  />
+  <link rel="canonical" href="https://brechainformada.com/iso-27001.html" />
+
+  <!-- Open Graph / LinkedIn / WhatsApp -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://brechainformada.com/iso-27001.html" />
+  <meta property="og:site_name" content="Brecha Informada" />
+  <meta property="og:locale" content="es_CL" />
+  <meta property="og:title" content="ISO/IEC 27001:2022 Guía Completa | Brecha Informada" />
+  <meta property="og:description" content="Cláusulas 4 a 10 y los 93 controles del Anexo A explicados en lenguaje técnico (Especialista) y de negocio (Ejecutivo)." />
+  <meta property="og:image" content="https://brechainformada.com/assets/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="ISO/IEC 27001:2022 Guía Completa | Brecha Informada" />
+  <meta name="twitter:description" content="Cláusulas 4 a 10 y los 93 controles del Anexo A en modo Especialista y Ejecutivo." />
+  <meta name="twitter:image" content="https://brechainformada.com/assets/logo.png" />
+
+  <!-- Fuentes: Space Grotesk + Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body data-view-mode="specialist">
+
+  <!-- Barra de Navegación Superior -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="./index.html" class="brand">
+        <img src="./assets/logo.png" alt="Logo Brecha Informada" class="brand-mini-logo" />
+        <div class="brand-text-wrap">
+          <span class="brand-name">Brecha Informada</span>
+          <span class="brand-status">
+            <span class="status-dot"></span>
+            La información es poder
+          </span>
+        </div>
+      </a>
+
+      <nav aria-label="Navegación principal">
+        <ul class="nav-menu">
+          <li>
+            <a href="./index.html" class="nav-link">
+              <span class="nav-link-code">01.</span> Enfoque
+            </a>
+          </li>
+          <li class="nav-item-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger">
+              <span class="nav-link-code">02.</span> Sobre mí <span class="dropdown-caret">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu">
+              <li>
+                <a href="./sobre-mi.html" class="dropdown-link">
+                  <span class="dropdown-link-code">PERFIL &amp; TRAYECTORIA</span>
+                  <span class="dropdown-link-title">Carta de Presentación</span>
+                  <span class="dropdown-link-sub">Lic. Camilo Vásquez · Formación y experiencia</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./ensayos.html" class="dropdown-link">
+                  <span class="dropdown-link-code">PUBLICACIONES</span>
+                  <span class="dropdown-link-title">Artículos y Ensayos</span>
+                  <span class="dropdown-link-sub">Análisis en LinkedIn Pulse y columnas de opinión</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger" style="color: var(--ivory-primary);">
+              <span class="nav-link-code">03.</span> Normativas <span class="dropdown-caret">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu">
+              <li>
+                <a href="./iso-27001.html" class="dropdown-link">
+                  <span class="dropdown-link-code">ESTÁNDAR INTERNACIONAL</span>
+                  <span class="dropdown-link-title">ISO 27.001:2022</span>
+                  <span class="dropdown-link-sub">Guía completa: Cláusulas 4–10 y 93 Controles</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./ley-21663.html" class="dropdown-link">
+                  <span class="dropdown-link-code">LEGISLACIÓN CHILENA</span>
+                  <span class="dropdown-link-title">Ley N° 21.663 (Ley Marco)</span>
+                  <span class="dropdown-link-sub">ANCI, Servicios Esenciales, OIV y reporte de incidentes</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./ley-21719.html" class="dropdown-link">
+                  <span class="dropdown-link-code">LEGISLACIÓN CHILENA</span>
+                  <span class="dropdown-link-title">Ley N° 21.719 (Datos Personales)</span>
+                  <span class="dropdown-link-sub">Derechos ARSOP+, Agencia de Datos y obligaciones</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./cis-controls.html" class="dropdown-link">
+                  <span class="dropdown-link-code">MARCO TÉCNICO</span>
+                  <span class="dropdown-link-title">CIS Controls v8</span>
+                  <span class="dropdown-link-sub">Los 18 controles críticos y grupos IG1, IG2 e IG3</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./nist-csf.html" class="dropdown-link">
+                  <span class="dropdown-link-code">MARCO DE GESTIÓN DE RIESGO</span>
+                  <span class="dropdown-link-title">NIST CSF 2.0</span>
+                  <span class="dropdown-link-sub">6 Funciones, Tiers y Perfiles: guía didáctica interactiva</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger">
+              <span class="nav-link-code">04.</span> Recursos <span class="dropdown-caret">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu">
+              <li>
+                <a href="./recursos.html" class="dropdown-link">
+                  <span class="dropdown-link-code">DIRECTORIO</span>
+                  <span class="dropdown-link-title">Sitios de Interés</span>
+                  <span class="dropdown-link-sub">Leyes chilenas, universidades, laboratorios y comunidad</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./herramientas.html" class="dropdown-link">
+                  <span class="dropdown-link-code">STACK TÉCNICO</span>
+                  <span class="dropdown-link-title">Herramientas de Trabajo</span>
+                  <span class="dropdown-link-sub">Utilidades que uso en el día a día para analizar y defender</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./costo-ciberseguridad.html" class="dropdown-link">
+                  <span class="dropdown-link-code">ANÁLISIS ECONÓMICO</span>
+                  <span class="dropdown-link-title">El Costo de la Ciberseguridad</span>
+                  <span class="dropdown-link-sub">Invertir en prevención vs. pagar rescates de ransomware</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger">
+              <span class="nav-link-code">05.</span> Inversiones <span class="dropdown-caret">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu">
+              <li>
+                <a href="./interes-compuesto.html" class="dropdown-link">
+                  <span class="dropdown-link-code">BONUS // FINANZAS PERSONALES</span>
+                  <span class="dropdown-link-title">La Magia del Interés Compuesto</span>
+                  <span class="dropdown-link-sub">Curva exponencial, simulador de patrimonio y fuentes oficiales</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./bitcoin.html" class="dropdown-link">
+                  <span class="dropdown-link-code">PROTOCOLO &amp; CRIPTOGRAFÍA</span>
+                  <span class="dropdown-link-title">Bitcoin: Técnica, Filosofía y Uso</span>
+                  <span class="dropdown-link-sub">Arquitectura SHA-256, origen Cypherpunk, Halving y autocustodia</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <a href="./contacto.html" class="nav-cta">Contacto →</a>
+    </div>
+  </header>
+
+  <!-- Contenedor Principal de la Guía Completa ISO/IEC 27001:2022 -->
+  <main class="norm-page-wrapper">
+
+    <!-- Subnavegación rápida dentro de Normativas -->
+    <div class="subpage-tabs" aria-label="Subsecciones de Normativas">
+      <a href="./iso-27001.html" class="subpage-tab-link active">01. ISO/IEC 27001:2022</a>
+      <a href="./ley-21663.html" class="subpage-tab-link">02. Ley N° 21.663 (Ley Marco)</a>
+      <a href="./ley-21719.html" class="subpage-tab-link">03. Ley N° 21.719 (Datos Personales)</a>
+      <a href="./cis-controls.html" class="subpage-tab-link">04. CIS Controls v8</a>
+      <a href="./nist-csf.html" class="subpage-tab-link">05. NIST CSF 2.0</a>
+    </div>
+
+    <!-- Banner Hero de la Normativa con Selector Especialista / Ejecutivo -->
+    <section class="norm-hero-banner">
+      <div class="norm-top-bar">
+        <div class="norm-breadcrumb" style="margin-bottom: 0;">
+          <span>Normativas</span>
+          <span>→</span>
+          <span class="current">ISO/IEC 27001:2022 (3ª Edición)</span>
+        </div>
+
+        <!-- Botón Conmutador Especialista / Ejecutivo -->
+        <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
+          <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--slate-text); text-transform: uppercase;">
+            Enfoque de lectura:
+          </span>
+          <div class="audience-switcher" role="group" aria-label="Selector de enfoque Especialista o Ejecutivo">
+            <button type="button" class="audience-btn active" data-mode="specialist">
+              Especialista
+            </button>
+            <button type="button" class="audience-btn" data-mode="executive">
+              Ejecutivo
+            </button>
+            <button type="button" class="audience-btn" data-mode="both">
+              Comparar Ambos
+            </button>
+          </div>
+          <button type="button" class="btn-print-guide" onclick="window.print()">
+            Imprimir / PDF
+          </button>
+        </div>
+      </div>
+
+      <h1 class="norm-hero-title">
+        ISO/IEC 27001:2022 · Sistemas de Gestión de la Seguridad de la Información (SGSI)
+      </h1>
+
+      <p class="norm-hero-lead">
+        La norma ISO 27001 define cómo organizar y auditar la seguridad de la información dentro de una institución. Su método se basa en identificar cuáles son los datos y sistemas críticos del negocio, evaluar a qué riesgos están expuestos y aplicar controles concretos para resguardar su confidencialidad, integridad y disponibilidad.
+      </p>
+
+      <div class="norm-QuickStats">
+        <div class="norm-stat-box">
+          <div class="norm-stat-num">Cláusulas 4 a 10</div>
+          <div class="norm-stat-label">Requisitos de Gestión</div>
+          <div class="norm-stat-sub">Obligatorias sin exclusión para declarar conformidad.</div>
+        </div>
+
+        <div class="norm-stat-box">
+          <div class="norm-stat-num">93 Controles</div>
+          <div class="norm-stat-label">Anexo A (Normativo)</div>
+          <div class="norm-stat-sub">Agrupados en 4 dominios (alineados con ISO/IEC 27002:2022).</div>
+        </div>
+
+        <div class="norm-stat-box">
+          <div class="norm-stat-num">11 Nuevos</div>
+          <div class="norm-stat-label">Controles Edición 2022</div>
+          <div class="norm-stat-sub">Inteligencia de amenazas, Cloud, DLP, Codificación segura y más.</div>
+        </div>
+
+        <div class="norm-stat-box">
+          <div class="norm-stat-num">Anexo SL</div>
+          <div class="norm-stat-label">Estructura Armonizada</div>
+          <div class="norm-stat-sub">Compatible con ISO 9001, ISO 22301 e ISO 27701.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Layout Principal: Índice Lateral Fijo + Contenido Completo -->
+    <div class="iso-layout-grid">
+
+      <!-- Índice de Navegación Rápida + Conmutador Rápido -->
+      <aside class="iso-toc-sidebar" aria-label="Índice de la norma ISO 27001">
+        <div class="iso-toc-title">// Modo de Vista</div>
+        <div class="audience-switcher" style="width: 100%; display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 1.15rem;">
+          <button type="button" class="audience-btn active" data-mode="specialist" style="text-align: center; padding: 0.4rem;">
+            Especialista
+          </button>
+          <button type="button" class="audience-btn" data-mode="executive" style="text-align: center; padding: 0.4rem;">
+            Ejecutivo
+          </button>
+        </div>
+
+        <div class="iso-toc-title">// Estructura de la Norma</div>
+        <ul class="iso-toc-list">
+          <li><a href="#fundamentos" class="iso-toc-link">00. Estructura y Familia 27000</a></li>
+          <li><a href="#clausula-4" class="iso-toc-link">04. Contexto de la Organización</a></li>
+          <li><a href="#clausula-5" class="iso-toc-link">05. Liderazgo y Política</a></li>
+          <li><a href="#clausula-6" class="iso-toc-link">06. Planificación, Riesgos y SoA</a></li>
+          <li><a href="#clausula-7" class="iso-toc-link">07. Soporte y Documentación</a></li>
+          <li><a href="#clausula-8" class="iso-toc-link">08. Operación del SGSI</a></li>
+          <li><a href="#clausula-9" class="iso-toc-link">09. Desempeño y Auditoría</a></li>
+          <li><a href="#clausula-10" class="iso-toc-link">10. Mejora y No Conformidades</a></li>
+          <li><a href="#documentos-obligatorios" class="iso-toc-link">Checklist Documental</a></li>
+          <li><a href="#anexo-a" class="iso-toc-link">Anexo A (Los 93 Controles)</a></li>
+        </ul>
+      </aside>
+
+      <!-- Columna de Contenido Detallado -->
+      <div class="iso-content-column">
+
+        <!-- BLOQUE 0: FUNDAMENTOS, INTRODUCCIÓN Y CLÁUSULAS 1 A 3 -->
+        <section class="iso-section-block" id="fundamentos">
+          <span class="iso-section-kicker">Introducción · Cláusulas 0, 1, 2 y 3</span>
+          <h2 class="iso-section-heading">Cómo se divide la norma y la Familia ISO 27000</h2>
+          <p class="iso-section-intro">
+            Para no perderse leyendo la ISO 27001, lo primero es entender que el documento está dividido en dos partes muy distintas que se complementan entre sí:
+          </p>
+
+          <div class="subclause-dual-boxes" style="margin-bottom: 1.5rem;">
+            <div class="box-specialist view-only-specialist">
+              <span class="box-specialist-title">// Enfoque Especialista: Cuerpo Normativo vs. Anexo A</span>
+              Las Cláusulas 4 a 10 definen los requisitos del sistema de gestión bajo la estructura de alto nivel (Anexo SL). Conforme a la Cláusula 1 (Alcance), no se acepta la exclusión de ninguno de los requisitos especificados en las Cláusulas 4 a 10. En cambio, los 93 controles del Anexo A se utilizan en el contexto de la Cláusula 6.1.3 como referencia para verificar que no se omitan controles necesarios; aquí sí es posible declarar controles como no aplicables en la Declaración de Aplicabilidad (SoA) con su debida justificación.
+            </div>
+            <div class="box-plain view-only-executive">
+              <span class="box-plain-title">// Enfoque Ejecutivo: Gobernanza y Controles</span>
+              La norma separa la gestión directiva (Cláusulas 4 a 10: definir alcance, evaluar riesgos, capacitar al personal, auditar resultados y mejorar continuamente) de las medidas concretas de protección (Anexo A: 93 controles organizativos, de personas, físicos y tecnológicos). Las cláusulas de gestión son todas obligatorias, mientras que los controles técnicos y operativos se seleccionan de forma proporcional a los riesgos reales de la empresa.
+            </div>
+          </div>
+
+          <div class="subclauses-list">
+            <div class="subclause-card">
+              <div class="subclause-header">
+                <h3 class="subclause-title">
+                  <span class="subclause-num">Cláusulas 2 y 3</span>
+                  Referencias Normativas y Estándares de Apoyo
+                </h3>
+              </div>
+              <p class="subclause-official">
+                A los efectos de este documento, se aplican los términos y definiciones proporcionados en ISO/IEC 27000 (Tecnología de la información · Sistemas de gestión de la seguridad de la información · Visión general y vocabulario), complementados por la familia de estándares citados en su bibliografía:
+              </p>
+              <div class="pillars-strip" style="max-width: 100%; margin-bottom: 0;">
+                <div class="pillar-item">
+                  <span class="pillar-code">ISO/IEC 27000</span>
+                  <div class="pillar-name">Vocabulario Normativo</div>
+                  <div class="pillar-sub">Única referencia normativa obligatoria (Cláusula 2).</div>
+                </div>
+                <div class="pillar-item">
+                  <span class="pillar-code">ISO/IEC 27002:2022</span>
+                  <div class="pillar-name">Guía de Implementación</div>
+                  <div class="pillar-sub">Desarrolla en detalle cómo implementar los 93 controles del Anexo A.</div>
+                </div>
+                <div class="pillar-item">
+                  <span class="pillar-code">ISO/IEC 27005 &amp; ISO 31000</span>
+                  <div class="pillar-name">Gestión de Riesgos</div>
+                  <div class="pillar-sub">Directrices metodológicas para las Cláusulas 6.1.2, 6.1.3, 8.2 y 8.3.</div>
+                </div>
+                <div class="pillar-item">
+                  <span class="pillar-code">ISO/IEC 27003 &amp; 27004</span>
+                  <div class="pillar-name">Diseño y Métricas</div>
+                  <div class="pillar-sub">Guía de implementación del SGSI (27003) y monitoreo/medición (27004).</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CLÁUSULA 4: CONTEXTO DE LA ORGANIZACIÓN -->
+        <section class="iso-section-block" id="clausula-4">
+          <span class="iso-section-kicker">Cláusula 4 · Fase Planificar (PHVA)</span>
+          <h2 class="iso-section-heading">4. Contexto de la organización</h2>
+          <p class="iso-section-intro">
+            Establece los cimientos del SGSI identificando los factores internos y externos que condicionan a la organización, las exigencias de sus partes interesadas y los límites exactos de aplicación del sistema.
+          </p>
+
+          <div class="subclauses-list">
+            <div class="subclause-card">
+              <div class="subclause-header">
+                <h3 class="subclause-title">
+                  <span class="subclause-num">4.1</span>
+                  Entender la organización y su contexto
+                </h3>
+              </div>
+              <p class="subclause-official">
+                La organización debe determinar los problemas externos e internos que sean relevantes para su propósito y que afecten su capacidad para lograr los resultados esperados de su sistema de gestión de seguridad de la información (considerado en la Cláusula 5.4.1 de ISO 31000:2018).
+              </p>
+              <div class="subclause-dual-boxes">
+                <div class="box-specialist view-only-specialist">
+                  <span class="box-specialist-title">// Criterio Especialista y Evidencia</span>
+                  Elaborar un análisis formal de contexto interno (arquitectura tecnológica, deuda técnica, modelo operativo, recursos, cultura) y externo (marco regulatorio, amenazas del sector, dependencia de proveedores críticos). Evidencia: Matriz de Contexto (FODA/PESTEL) vinculada como entrada a la evaluación de riesgos (6.1.1).
+                </div>
+                <div class="box-plain view-only-executive">
+                  <span class="box-plain-title">// Lectura Ejecutiva</span>
+                  Identifica las condiciones internas y del entorno comercial o legal que pueden afectar la seguridad de la empresa, para que el plan de ciberseguridad responda a la realidad del negocio.
+                </div>
+              </div>
+            </div>
+
+            <div class="subclause-card">
+              <div class="subclause-header">
+                <h3 class="subclause-title">
+                  <span class="subclause-num">4.2</span>
+                  Comprender las necesidades y expectativas de las partes interesadas
+                </h3>
+              </div>
+              <p class="subclause-official">
+                La organización determinará: a) partes interesadas que son relevantes para el SGSI; b) los requisitos pertinentes de estas partes interesadas (incluyendo requisitos legales, reglamentarios y obligaciones contractuales); y c) cuál de estos requisitos se abordará a través del SGSI.
+              </p>
+              <div class="subclause-dual-boxes">
+                <div class="box-specialist view-only-specialist">
+                  <span class="box-specialist-title">// Criterio Especialista y Evidencia</span>
+                  Documentar la Matriz de Partes Interesadas (clientes, reguladores, accionistas, empleados, proveedores) desglosando sus requisitos específicos (SLAs, cláusulas de seguridad, leyes de protección de datos y ciberseguridad) y su trazabilidad con el control A.5.31.
+                </div>
+                <div class="box-plain view-only-executive">
+                  <span class="box-plain-title">// Lectura Ejecutiva</span>
+                  Mapea qué exigen los clientes en sus contratos, qué obligan las leyes vigentes y qué esperan los socios y colaboradores en materia de protección de información.
+                </div>
+              </div>
+            </div>
+
+            <div class="subclause-card">
+              <div class="subclause-header">
+                <h3 class="subclause-title">
+                  <span class="subclause-num">4.3</span>
+                  Determinación del alcance del SGSI
+                </h3>
+                <span class="doc-required-badge">Información Documentada Obligatoria</span>
+              </div>
+              <p class="subclause-official">
+                La organización debe determinar los límites y la aplicabilidad del SGSI para establecer su alcance, considerando las cuestiones internas/externas (4.1), los requisitos de partes interesadas (4.2) y las interfaces y dependencias entre las actividades realizadas por la organización y las de otras organizaciones.
+              </p>
+              <div class="subclause-dual-boxes">
+                <div class="box-specialist view-only-specialist">
+                  <span class="box-specialist-title">// Criterio Especialista y Evidencia</span>
+                  Redactar el Documento de Alcance definiendo con precisión los procesos de negocio, ubicaciones físicas/teletrabajo, infraestructura TI, aplicaciones y límites de interfaz con terceros (proveedores IaaS/SaaS). De este documento se desprende la redacción exacta que figurará en el certificado oficial.
+                </div>
+                <div class="box-plain view-only-executive">
+                  <span class="box-plain-title">// Lectura Ejecutiva</span>
+                  Define exactamente qué procesos, áreas, sucursales o servicios de la empresa quedan cubiertos bajo el sistema de gestión y futura certificación.
+                </div>
+              </div>
+            </div>
+
+            <div class="subclause-card">
+              <div class="subclause-header">
+                <h3 class="subclause-title">
+                  <span class="subclause-num">4.4</span>
+                  Sistema de gestión de seguridad de la información
+                </h3>
+              </div>
+              <p class="subclause-official">
+                La organización debe establecer, implementar, mantener y mejorar continuamente un SGSI, incluidos los procesos necesarios y sus interacciones, de acuerdo con los requisitos de este documento.
+              </p>
+              <div class="subclause-dual-boxes">
+                <div class="box-specialist view-only-specialist">
+                  <span class="box-specialist-title">// Criterio Especialista y Evidencia</span>
+                  Definir el mapa de procesos del SGSI y su integración con los procesos corporativos existentes (Compras, RR.HH., Legal, TI, Operaciones), con trazabilidad de entradas, salidas e indicadores.
+                </div>
+                <div class="box-plain view-only-executive">
+                  <span class="box-plain-title">// Lectura Ejecutiva</span>
+                  Integra la seguridad de la información dentro del flujo habitual de trabajo de la empresa como un proceso permanente de gestión y mejora.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CLÁUSULA 5: LIDERAZGO -->
+        <section class="iso-section-block" id="clausula-5">
+          <span class="iso-section-kicker">Cláusula 5 · Fase Planificar (PHVA)</span>
+          <h2 class="iso-section-heading">5. Liderazgo</h2>
+          <p class="iso-section-intro">
+            Establece las responsabilidades directas e indelegables de la Alta Dirección respecto a la alineación estratégica del SGSI, la aprobación de la Política de Seguridad y la asignación de autoridades.
+          </p>
+
+          <div class="subclauses-list">
+            <div class="subclause-card">
+              <div class="subclause-header">
+                <h3 class="subclause-title">
+                  <span class="subclause-num">5.1</span>
+                  Liderazgo y compromiso
+                </h3>
+              </div>
+              <p class="subclause-official">
+                La alta dirección deberá demostrar liderazgo y compromiso garantizando que la política y los objetivos estén establecidos y sean compatibles con la dirección estratégica, asegurando la integración de requisitos en los procesos, proveyendo los recursos necesarios, comunicando la importancia del cumplimiento y promoviendo la mejora continua.
+              </p>
+              <div class="subclause-dual-boxes">
+                <div class="box-specialist view-only-specialist">
+                  <span class="box-specialist-title">// Criterio Especialista y Evidencia</span>
+                  En auditoría de certificación, el auditor entrevista directamente a la Alta Dirección para validar su involucramiento. Evidencia: actas del Comité de Seguridad, asignación presupuestaria, revisión de objetivos estratégicos y comunicaciones institucionales patrocinadas por Dirección.
+                </div>
+                <div class="box-plain view-only-executive">
+                  <span class="box-plain-title">// Lectura Ejecutiva</span>
+                  Exige el respaldo activo de la Gerencia General y el Directorio: alinear la seguridad con los objetivos del negocio, aprobar recursos y respaldar la autoridad del sistema ante todas las áreas.
+                </div>
+              </div>
+            </div>
+
+            <div class="subclause-card">
+              <div class="subclause-header">
+                <h3 class="subclause-title">
+                  <span class="subclause-num">5.2</span>
+                  Política
+                </h3>
+                <span class="doc-required-badge">Información Documentada Obligatoria</span>
+              </div>
+              <p class="subclause-official">
+                La alta dirección debe establecer una política de seguridad de la información que: a) sea apropiada al propósito de la organización; b) incluya objetivos de seguridad o proporcione el marco para establecerlos; c) incluya el compromiso de satisfacer los requisitos aplicables; y d) incluya el compromiso de mejora continua del SGSI. Debe estar documentada, comunicada internamente y disponible a las partes interesadas.
+              </p>
+              <div class="subclause-dual-boxes">
+                <div class="box-specialist view-only-specialist">
+                  <span class="box-specialist-title">// Criterio Especialista y Evidencia</span>
+                  Verificar que el texto de la Política General contenga explícitamente los compromisos `a)` a `d)` exigidos por la subcláusula `5.2`. Evidencia: documento aprobado y firmado por la Alta Dirección, publicación en intranet/portal y registro de toma de conocimiento por el personal.
+                </div>
+                <div class="box-plain view-only-executive">
+                  <span class="box-plain-title">// Lectura Ejecutiva</span>
+                  Es la declaración oficial firmada por la Alta Dirección que fija las directrices superiores de seguridad de la información y el compromiso de cumplimiento para toda la organización.
+                </div>
+              </div>
+            </div>
+
+            <div class="subclause-card">
+              <div class="subclause-header">
+                <h3 class="subclause-title">
+                  <span class="subclause-num">5.3</span>
+                  Funciones, responsabilidades y autoridades de la organización
+                </h3>
+              </div>
+              <p class="subclause-official">
+                La alta dirección debe asegurarse de que las responsabilidades y autoridades de los roles relevantes se asignen y comuniquen dentro de la organización, asignando la responsabilidad y autoridad para: a) garantizar que el SGSI se ajuste a los requisitos de este documento; y b) informar sobre el desempeño del SGSI a la alta dirección.
+              </p>
+              <div class="subclause-dual-boxes">
+                <div class="box-specialist view-only-specialist">
+                  <span class="box-specialist-title">// Criterio Especialista y Evidencia</span>
+                  Formalizar el nombramiento del responsable del SGSI (CISO / Oficial de Seguridad de la Información), Comité de Seguridad, Propietarios de Riesgo y Auditores Internos. Evidencia: acta de designación, organigrama y perfiles de cargo actualizados (vinculado con A.5.2).
+                </div>
+                <div class="box-plain view-only-executive">
+                  <span class="box-plain-title">// Lectura Ejecutiva</span>
+                  Designa formalmente quién lidera el sistema de seguridad, quiénes integran el comité y qué responsabilidades tiene cada jefatura frente al cumplimiento de la norma.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CLÁUSULA 6: PLANIFICACIÓN -->
+        <section class="iso-section-block" id="clausula-6">
+          <span class="iso-section-kicker">Cláusula 6 · Fase Planificar (PHVA)</span>
+          <h2 class="iso-section-heading">6. Planificación (Evaluación y Tratamiento de Riesgos, SoA y Objetivos)</h2>
+          <p class="iso-section-intro">
+            Núcleo metodológico del SGSI: define los criterios de riesgo, la identificación y valoración de escenarios sobre la confidencialidad, integridad y disponibilidad, la selección de controles, la Declaración de Aplicabilidad (SoA) y los objetivos medibles.
+          </p>
+
+          <div class="subclauses-list">
+            <div class="subclause-card">
+              <div class="subclause-header">
+                <h3 class="subclause-title">
+                  <span class="subclause-num">6.1.1 y 6.1.2</span>
+                  Acciones para abordar riesgos y Evaluación de riesgos de seguridad
+                </h3>
+                <span class="doc-required-badge">Información Documentada Obligatoria</span>
+              </div>
+              <p class="subclause-official">
+                Definir y aplicar un proceso de evaluación de riesgos que: a) establezca criterios de aceptación del riesgo y criterios para realizar evaluaciones; b) asegure que evaluaciones repetidas produzcan resultados consistentes, válidos y comparables; c) identifique riesgos asociados a la pérdida de confidencialidad, integridad y disponibilidad dentro del alcance e identifique a los propietarios del riesgo; d) analice consecuencias potenciales y probabilidad realista para determinar niveles de riesgo; y e) compare los resultados contra los criterios para priorizar el tratamiento.
+              </p>
+              <div class="subclause-dual-boxes">
+                <div class="box-specialist view-only-specialist">
+                  <span class="box-specialist-title">// Criterio Especialista y Evidencia</span>
+                  Documentar el Procedimiento/Metodología de Gestión de Riesgos (alineado con ISO/IEC 27005 e ISO 31000) definiendo escalas de impacto, escalas de probabilidad, fórmula de riesgo inherente y residual, umbral de apetito/aceptación del riesgo y asignación nominal de Propietarios de Riesgo por proceso o activo.
+                </div>
+                <div class="box-plain view-only-executive">
+                  <span class="box-plain-title">// Lectura Ejecutiva</span>
+                  Establece una regla objetiva para identificar qué amenazas pueden afectar a los activos críticos del negocio, medir su impacto y probabilidad, definir qué nivel de riesgo es aceptable para la Dirección y asignar un responsable a cada riesgo.
+                </div>
+              </div>
+            </div>
+
+            <div class="subclause-card">
+              <div class="subclause-header">
+                <h3 class="subclause-title">
+                  <span class="subclause-num">6.1.3</span>
+                  Tratamiento de riesgos y Declaración de Aplicabilidad (SoA)
+                </h3>
+                <span class="doc-required-badge">Información Documentada Obligatoria</span>
+              </div>
+              <p class="subclause-official">
+                Definir y aplicar un proceso de tratamiento de riesgos para: a) seleccionar opciones apropiadas de tratamiento; b) determinar todos los controles necesarios; c) compararlos con los del Anexo A verificando que no se hayan omitido controles necesarios; d) producir una Declaración de Aplicabilidad (SoA) que contenga los controles necesarios, justificación de inclusión, estado de aplicación y justificación de exclusiones; e) formular un plan de tratamiento de riesgos; y f) obtener la aprobación del plan y la aceptación de los riesgos residuales por los propietarios de riesgos.
+              </p>
+              <div class="subclause-dual-boxes">
+                <div class="box-specialist view-only-specialist">
+                  <span class="box-specialist-title">// Criterio Especialista y Evidencia</span>
+                  La Declaración de Aplicabilidad (SoA) es la pieza central de toda auditoría ISO 27001. Debe listar los 93 controles del Anexo A con trazabilidad hacia los riesgos que mitigan, justificación de inclusión/exclusión y estado de implementación. Asimismo, el Plan de Tratamiento de Riesgos (PTR) y el riesgo residual deben contar con aprobación formal documentada de los Propietarios del Riesgo (`6.1.3 f)`).
+                </div>
+                <div class="box-plain view-only-executive">
+                  <span class="box-plain-title">// Lectura Ejecutiva</span>
+                  Para cada riesgo relevante se define una decisión (mitigarlo con controles, transferirlo, evitarlo o aceptarlo). Se documenta qué controles de los 93 de la norma aplica la empresa (Declaración de Aplicabilidad) y los dueños de cada área aprueban el plan de acción y el riesgo remanente.
+                </div>
+              </div>
+            </div>
+
+            <div class="subclause-card">
+              <div class="subclause-header">
+                <h3 class="subclause-title">
+                  <span class="subclause-num">6.2 y 6.3</span>
+                  Objetivos de seguridad de la información y Planificación de cambios
+                </h3>
+                <span class="doc-required-badge">Información Documentada Obligatoria</span>
+              </div>
+              <p class="subclause-official">
+                Establecer objetivos de seguridad coherentes con la política, medibles (si es factible), monitoreados, comunicados y actualizados, determinando qué se hará, qué recursos se requerirán, quién será responsable, cuándo se completará y cómo se evaluarán los resultados (`6.2`). Cuando se determine la necesidad de cambios en el SGSI, estos deben llevarse a cabo de manera planificada (`6.3`).
+              </p>
+              <div class="subclause-dual-boxes">
+                <div class="box-specialist view-only-specialist">
+                  <span class="box-specialist-title">// Criterio Especialista y Evidencia</span>
+                  Documentar la Matriz de Objetivos del SGSI verificando que cada objetivo contenga las cinco variables obligatorias (`6.2 h)` a `l)`): plan de acción, recursos asignados, responsable, plazo de cumplimiento y métrica de evaluación.
+                </div>
+                <div class="box-plain view-only-executive">
+                  <span class="box-plain-title">// Lectura Ejecutiva</span>
+                  Traduce la política general en metas anuales cuantificables con responsable, presupuesto y fecha de cumplimiento, y exige que cualquier cambio estructural al sistema se ejecute de forma planificada.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CLÁUSULA 7: SOPORTE -->
+        <section class="iso-section-block" id="clausula-7">
+          <span class="iso-section-kicker">Cláusula 7 · Fase Planificar / Hacer (PHVA)</span>
+          <h2 class="iso-section-heading">7. Soporte (Recursos, Competencia, Conciencia y Control Documental)</h2>
+          <p class="iso-section-intro">
+            Asegura que el SGSI disponga de los recursos humanos, técnicos y financieros, que el personal cuente con las competencias verificables y que la documentación del sistema esté controlada.
+          </p>
+
+          <div class="subclauses-list">
+            <div class="subclause-card">
+              <div class="subclause-header">
+                <h3 class="subclause-title">
+                  <span class="subclause-num">7.1 y 7.2</span>
+                  Recursos y Competencia
+                </h3>
+                <span class="doc-required-badge">Información Documentada Obligatoria</span>
+              </div>
+              <p class="subclause-official">
+                Determinar y proporcionar los recursos necesarios (`7.1`); determinar la competencia necesaria de las personas que realizan trabajos bajo su control que afectan al desempeño del SGSI, garantizar que sean competentes por educación, formación o experiencia, tomar acciones para adquirir la competencia y evaluar la efectividad de dichas acciones, conservando información documentada como evidencia (`7.2`).
+              </p>
+              <div class="subclause-dual-boxes">
+                <div class="box-specialist view-only-specialist">
+                  <span class="box-specialist-title">// Criterio Especialista y Evidencia</span>
+                  Definir matriz de competencias para roles clave del SGSI (CISO, Administradores TI, Auditores Internos, Comité), respaldada por CVs, certificados profesionales, plan anual de capacitación y evaluación de eficacia post-capacitación.
+                </div>
+                <div class="box-plain view-only-executive">
+                  <span class="box-plain-title">// Lectura Ejecutiva</span>
+                  Garantiza que las personas a cargo de operar y supervisar la seguridad cuenten con la formación y experiencia requeridas, conservando respaldo de sus calificaciones y capacitaciones.
+                </div>
+              </div>
+            </div>
+
+            <div class="subclause-card">
+              <div class="subclause-header">
+                <h3 class="subclause-title">
+                  <span class="subclause-num">7.3 y 7.4</span>
+                  Conciencia y Comunicación
+                </h3>
+              </div>
+              <p class="subclause-official">
+                Las personas que realicen trabajos bajo el control de la organización deben ser conscientes de la política de seguridad, su contribución a la eficacia del SGSI y las implicaciones de no cumplir (`7.3`). La organización debe determinar las comunicaciones internas y externas relevantes: qué comunicar, cuándo, con quién y cómo (`7.4`).
+              </p>
+              <div class="subclause-dual-boxes">
+                <div class="box-specialist view-only-specialist">
+                  <span class="box-specialist-title">// Criterio Especialista y Evidencia</span>
+                  Ejecutar campañas continuas de concientización y mantener una Matriz de Comunicación Interna y Externa del SGSI que especifique eventos disparadores, voceros autorizados, destinatarios y canales formales.
+                </div>
+                <div class="box-plain view-only-executive">
+                  <span class="box-plain-title">// Lectura Ejecutiva</span>
+                  Asegura que todo el personal comprenda las políticas de seguridad y las consecuencias de incumplirlas, y define cómo se comunican los temas de seguridad dentro y fuera de la empresa.
+                </div>
+              </div>
+            </div>
+
+            <div class="subclause-card">
+              <div class="subclause-header">
+                <h3 class="subclause-title">
+                  <span class="subclause-num">7.5</span>
+                  Información documentada (7.5.1, 7.5.2 y 7.5.3)
+                </h3>
+                <span class="doc-required-badge">Gobernanza Documental</span>
+              </div>
+              <p class="subclause-official">
+                El SGSI debe incluir la información documentada requerida por la norma y la necesaria para su eficacia (`7.5.1`), garantizando identificación, formato, revisión y aprobación al crearla o actualizarla (`7.5.2`), y controlando su disponibilidad, protección, distribución, acceso, almacenamiento, control de cambios, retención y disposición (`7.5.3`).
+              </p>
+              <div class="subclause-dual-boxes">
+                <div class="box-specialist view-only-specialist">
+                  <span class="box-specialist-title">// Criterio Especialista y Evidencia</span>
+                  Establecer el Procedimiento de Control de Información Documentada y el Listado Maestro de Documentos y Registros, controlando historial de versiones, flujos de aprobación, permisos de lectura/edición e identificación de documentos de origen externo.
+                </div>
+                <div class="box-plain view-only-executive">
+                  <span class="box-plain-title">// Lectura Ejecutiva</span>
+                  Ordena y controla todas las políticas, procedimientos y registros para asegurar que el personal siempre utilice la versión vigente y autorizada.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CLÁUSULA 8: OPERACIÓN -->
+        <section class="iso-section-block" id="clausula-8">
+          <span class="iso-section-kicker">Cláusula 8 · Fase Hacer (PHVA)</span>
+          <h2 class="iso-section-heading">8. Operación</h2>
+          <p class="iso-section-intro">
+            Ejecución práctica de los procesos del SGSI, control de cambios operativos, supervisión de servicios contratados externamente y aplicación periódica de la evaluación y el plan de tratamiento de riesgos.
+          </p>
+
+          <div class="subclauses-list">
+            <div class="subclause-card">
+              <div class="subclause-header">
+                <h3 class="subclause-title">
+                  <span class="subclause-num">8.1, 8.2 y 8.3</span>
+                  Planificación y control operativo, Evaluación y Tratamiento de riesgos
+                </h3>
+                <span class="doc-required-badge">Información Documentada Obligatoria</span>
+              </div>
+              <p class="subclause-official">
+                Planificar, implementar y controlar los procesos necesarios para cumplir los requisitos, controlar los cambios planificados y no deseados, y controlar los procesos, productos o servicios proporcionados externamente (`8.1`); realizar evaluaciones de riesgos a intervalos planificados o ante cambios significativos (`8.2`); e implementar el plan de tratamiento de riesgos conservando información documentada de los resultados (`8.3`).
+              </p>
+              <div class="subclause-dual-boxes">
+                <div class="box-specialist view-only-specialist">
+                  <span class="box-specialist-title">// Criterio Especialista y Evidencia</span>
+                  Generar y resguardar la evidencia operativa continua del SGSI: tickets de gestión de cambios, reportes de vulnerabilidades, actas de pruebas de restauración de backups, revisiones de proveedores, actualizaciones de la Matriz de Riesgos y seguimiento del estado de ejecución del Plan de Tratamiento de Riesgos (PTR).
+                </div>
+                <div class="box-plain view-only-executive">
+                  <span class="box-plain-title">// Lectura Ejecutiva</span>
+                  Pone en marcha la operación diaria de los controles planificados, controla los servicios tercerizados y mantiene actualizada la evaluación de riesgos frente a cualquier cambio relevante en la organización.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CLÁUSULA 9: EVALUACIÓN DEL DESEMPEÑO -->
+        <section class="iso-section-block" id="clausula-9">
+          <span class="iso-section-kicker">Cláusula 9 · Fase Verificar (PHVA)</span>
+          <h2 class="iso-section-heading">9. Evaluación del desempeño</h2>
+          <p class="iso-section-intro">
+            Verificación objetiva del funcionamiento y eficacia del SGSI a través de métricas de desempeño, auditorías internas independientes y la revisión formal por parte de la Alta Dirección.
+          </p>
+
+          <div class="subclauses-list">
+            <div class="subclause-card">
+              <div class="subclause-header">
+                <h3 class="subclause-title">
+                  <span class="subclause-num">9.1</span>
+                  Seguimiento, medición, análisis y evaluación
+                </h3>
+                <span class="doc-required-badge">Información Documentada Obligatoria</span>
+              </div>
+              <p class="subclause-official">
+                Determinar qué procesos y controles monitorear y medir; los métodos de seguimiento, medición, análisis y evaluación para garantizar resultados válidos, comparables y reproducibles; cuándo y quién debe monitorear y medir; y cuándo y quién analizará y evaluará los resultados.
+              </p>
+              <div class="subclause-dual-boxes">
+                <div class="box-specialist view-only-specialist">
+                  <span class="box-specialist-title">// Criterio Especialista y Evidencia</span>
+                  Diseñar fichas de indicadores (KPIs/KRIs alineados con ISO/IEC 27004) que separen explícitamente la fórmula de medición, la frecuencia, el responsable de captura del dato (`9.1 d)`) y el responsable de análisis y evaluación (`9.1 f)`), conservando los reportes periódicos.
+                </div>
+                <div class="box-plain view-only-executive">
+                  <span class="box-plain-title">// Lectura Ejecutiva</span>
+                  Mide con indicadores objetivos si los controles y procesos de seguridad están cumpliendo su propósito y entregando los resultados esperados.
+                </div>
+              </div>
+            </div>
+
+            <div class="subclause-card">
+              <div class="subclause-header">
+                <h3 class="subclause-title">
+                  <span class="subclause-num">9.2</span>
+                  Auditoría interna (9.2.1 y 9.2.2)
+                </h3>
+                <span class="doc-required-badge">Información Documentada Obligatoria</span>
+              </div>
+              <p class="subclause-official">
+                Realizar auditorías internas a intervalos planificados para verificar si el SGSI es conforme con los requisitos propios de la organización y con los de la norma ISO/IEC 27001, planificando programas de auditoría, definiendo criterios y alcance, seleccionando auditores que garanticen objetividad e imparcialidad e informando los resultados a la dirección.
+              </p>
+              <div class="subclause-dual-boxes">
+                <div class="box-specialist view-only-specialist">
+                  <span class="box-specialist-title">// Criterio Especialista y Evidencia</span>
+                  Documentar el Programa Anual de Auditoría Interna, Plan de Auditoría, acreditación de competencia e independencia del equipo auditor (un responsable no puede auditar su propio trabajo) e Informe de Auditoría Interna cubriendo Cláusulas 4–10 y controles aplicables del Anexo A.
+                </div>
+                <div class="box-plain view-only-executive">
+                  <span class="box-plain-title">// Lectura Ejecutiva</span>
+                  Revisa periódicamente y de forma imparcial todo el sistema de seguridad para detectar desviaciones y corregirlas antes de las auditorías externas de certificación.
+                </div>
+              </div>
+            </div>
+
+            <div class="subclause-card">
+              <div class="subclause-header">
+                <h3 class="subclause-title">
+                  <span class="subclause-num">9.3</span>
+                  Revisión por la dirección (9.3.1, 9.3.2 y 9.3.3)
+                </h3>
+                <span class="doc-required-badge">Información Documentada Obligatoria</span>
+              </div>
+              <p class="subclause-official">
+                La alta dirección debe revisar el SGSI a intervalos planificados para garantizar su idoneidad, adecuación y eficacia continuas, considerando obligatoriamente las entradas especificadas en `9.3.2 a)` a `g)` y documentando las decisiones y oportunidades de mejora continua (`9.3.3`).
+              </p>
+              <div class="subclause-dual-boxes">
+                <div class="box-specialist view-only-specialist">
+                  <span class="box-specialist-title">// Criterio Especialista y Evidencia</span>
+                  Estructurar el Acta de Revisión por la Dirección conteniendo taxativamente cada punto de entrada de `9.3.2` (estado de revisiones previas, cambios de contexto y partes interesadas, desempeño de no conformidades, métricas, auditorías, objetivos, evaluación y plan de tratamiento de riesgos) y las decisiones ejecutivas de salida (`9.3.3`).
+                </div>
+                <div class="box-plain view-only-executive">
+                  <span class="box-plain-title">// Lectura Ejecutiva</span>
+                  Instancia formal donde la Alta Dirección evalúa el desempeño integral del sistema de seguridad, revisa los riesgos e indicadores del periodo y aprueba las mejoras y recursos necesarios.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CLÁUSULA 10: MEJORA -->
+        <section class="iso-section-block" id="clausula-10">
+          <span class="iso-section-kicker">Cláusula 10 · Fase Actuar (PHVA)</span>
+          <h2 class="iso-section-heading">10. Mejora</h2>
+          <p class="iso-section-intro">
+            Cierra el ciclo de mejora continua exigiendo el tratamiento formal de las no conformidades mediante acciones inmediatas de corrección y análisis de causa raíz para prevenir su recurrencia.
+          </p>
+
+          <div class="subclauses-list">
+            <div class="subclause-card">
+              <div class="subclause-header">
+                <h3 class="subclause-title">
+                  <span class="subclause-num">10.1 y 10.2</span>
+                  Mejora continua, No conformidad y acción correctiva
+                </h3>
+                <span class="doc-required-badge">Información Documentada Obligatoria</span>
+              </div>
+              <p class="subclause-official">
+                La organización debe mejorar continuamente la idoneidad, adecuación y eficacia del SGSI (`10.1`). Cuando ocurra una no conformidad, debe reaccionar para controlarla y corregirla, evaluar la necesidad de acciones para eliminar las causas (revisando la no conformidad, determinando sus causas y evaluando si existen o podrían ocurrir no conformidades similares), implementar las acciones necesarias y revisar la efectividad de las acciones correctivas tomadas (`10.2`).
+              </p>
+              <div class="subclause-dual-boxes">
+                <div class="box-specialist view-only-specialist">
+                  <span class="box-specialist-title">// Criterio Especialista y Evidencia</span>
+                  Distinguir en el registro de hallazgos entre Corrección (acción inmediata sobre el síntoma) y Acción Correctiva (acción sobre la causa raíz determinada mediante 5 Porqués o Ishikawa para impedir su repetición), y documentar la verificación posterior de eficacia antes de cerrar el hallazgo.
+                </div>
+                <div class="box-plain view-only-executive">
+                  <span class="box-plain-title">// Lectura Ejecutiva</span>
+                  Exige que ante cualquier incumplimiento o hallazgo de auditoría se solucione el problema inmediato y se corrija la causa de origen en el proceso para que no vuelva a repetirse.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CHECKLIST MAESTRO DE DOCUMENTACIÓN OBLIGATORIA -->
+        <section class="iso-section-block" id="documentos-obligatorios">
+          <span class="iso-section-kicker">Referencia Rápida de Auditoría</span>
+          <h2 class="iso-section-heading">Los 12 Documentos y Registros Obligatorios en ISO/IEC 27001:2022</h2>
+          <p class="iso-section-intro">
+            Relación completa de las cláusulas donde el texto normativo exige expresamente conservar información documentada:
+          </p>
+
+          <div class="iso-table-wrap">
+            <table class="iso-table">
+              <thead>
+                <tr>
+                  <th>Cláusula</th>
+                  <th>Información Documentada Exigida</th>
+                  <th>Propósito en el SGSI y Auditoría</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>4.3</code></td>
+                  <td><strong>Alcance del SGSI</strong></td>
+                  <td>Delimitación de procesos, ubicaciones, activos e interfaces aplicables.</td>
+                </tr>
+                <tr>
+                  <td><code>5.2</code></td>
+                  <td><strong>Política de Seguridad de la Información</strong></td>
+                  <td>Directriz superior aprobada por la Alta Dirección y comunicada.</td>
+                </tr>
+                <tr>
+                  <td><code>6.1.2</code></td>
+                  <td><strong>Proceso de Evaluación de Riesgos</strong></td>
+                  <td>Metodología, escalas y criterios de aceptación de riesgo.</td>
+                </tr>
+                <tr>
+                  <td><code>6.1.3</code></td>
+                  <td><strong>Proceso de Tratamiento de Riesgos</strong></td>
+                  <td>Procedimiento de selección de controles y aprobación de riesgo residual.</td>
+                </tr>
+                <tr>
+                  <td><code>6.1.3 d)</code></td>
+                  <td><strong>Declaración de Aplicabilidad (SoA)</strong></td>
+                  <td>Justificación de inclusión/exclusión y estado de los 93 controles del Anexo A.</td>
+                </tr>
+                <tr>
+                  <td><code>6.2</code></td>
+                  <td><strong>Objetivos de Seguridad de la Información</strong></td>
+                  <td>Metas medibles y planificación para alcanzarlas.</td>
+                </tr>
+                <tr>
+                  <td><code>7.2 d)</code></td>
+                  <td><strong>Evidencia de Competencia</strong></td>
+                  <td>Respaldo de educación, formación o experiencia de roles clave.</td>
+                </tr>
+                <tr>
+                  <td><code>8.1</code></td>
+                  <td><strong>Control Operacional</strong></td>
+                  <td>Evidencia de que los procesos y controles se han ejecutado según lo planeado.</td>
+                </tr>
+                <tr>
+                  <td><code>8.2 y 8.3</code></td>
+                  <td><strong>Resultados de Evaluación y Tratamiento de Riesgos</strong></td>
+                  <td>Matriz de riesgos evaluada y estado de ejecución del Plan de Tratamiento.</td>
+                </tr>
+                <tr>
+                  <td><code>9.1</code></td>
+                  <td><strong>Resultados de Seguimiento y Medición</strong></td>
+                  <td>Registros de medición y evaluación de indicadores de desempeño.</td>
+                </tr>
+                <tr>
+                  <td><code>9.2</code></td>
+                  <td><strong>Programa y Resultados de Auditoría Interna</strong></td>
+                  <td>Planificación e informes de las auditorías internas ejecutadas.</td>
+                </tr>
+                <tr>
+                  <td><code>9.3 y 10.2</code></td>
+                  <td><strong>Revisión por la Dirección y Acciones Correctivas</strong></td>
+                  <td>Acta ejecutiva de revisión y registro de tratamiento de no conformidades.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- EXPLORADOR INTERACTIVO DE LOS 93 CONTROLES DEL ANEXO A -->
+        <section class="iso-section-block" id="anexo-a">
+          <span class="iso-section-kicker">Anexo A (Normativo) · Alineado con ISO/IEC 27002:2022</span>
+          <h2 class="iso-section-heading">Explorador Completo de los 93 Controles del Anexo A</h2>
+          <p class="iso-section-intro">
+            Referencia completa del Cuadro A.1 de ISO/IEC 27001:2022. Cada control presenta su texto normativo oficial y se adapta al enfoque seleccionado arriba (Especialista o Ejecutivo).
+          </p>
+
+          <!-- Barra de Filtros y Buscador del Anexo A -->
+          <div class="annex-toolbar">
+            <div class="annex-filter-row">
+              <div class="annex-domain-tabs" id="annex-tabs">
+                <button type="button" class="annex-tab-btn active" data-domain="ALL">
+                  Todos (93)
+                </button>
+                <button type="button" class="annex-tab-btn" data-domain="5">
+                  5. Organizativos (37)
+                </button>
+                <button type="button" class="annex-tab-btn" data-domain="6">
+                  6. Personas (8)
+                </button>
+                <button type="button" class="annex-tab-btn" data-domain="7">
+                  7. Físicos (14)
+                </button>
+                <button type="button" class="annex-tab-btn" data-domain="8">
+                  8. Tecnológicos (34)
+                </button>
+                <button type="button" class="annex-tab-btn" data-domain="NEW">
+                  Nuevos en 2022 (11)
+                </button>
+              </div>
+            </div>
+
+            <div class="annex-filter-row">
+              <input
+                type="search"
+                id="annex-search"
+                class="annex-search-input"
+                placeholder="Buscar entre los 93 controles (ej. '5.23', 'nube', 'vulnerabilidades', 'backup', 'código', 'DLP')..."
+              />
+              <span id="annex-count-label" style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--slate-text);">
+                Mostrando 93 de 93 controles
+              </span>
+            </div>
+          </div>
+
+          <!-- Grilla Dinámica de los 93 Controles -->
+          <div class="controls-grid" id="annex-controls-container"></div>
+        </section>
+
+      </div>
+    </div>
+
+  </main>
+
+  <script src="./src/iso27001Data.js"></script>
+  <script>
+    (function () {
+      const controls = window.ISO27001_CONTROLS || [];
+      const container = document.getElementById("annex-controls-container");
+      const searchInput = document.getElementById("annex-search");
+      const countLabel = document.getElementById("annex-count-label");
+      const tabButtons = document.querySelectorAll("#annex-tabs .annex-tab-btn");
+      const modeButtons = document.querySelectorAll(".audience-btn[data-mode]");
+
+      let currentDomain = "ALL";
+      let searchQuery = "";
+      let currentMode = "specialist"; // 'specialist' | 'executive' | 'both'
+
+      const domainLabels = {
+        "5": "Organizativo",
+        "6": "Personas",
+        "7": "Físico",
+        "8": "Tecnológico"
+      };
+
+      function setViewMode(mode) {
+        currentMode = mode;
+        document.body.setAttribute("data-view-mode", mode);
+        modeButtons.forEach((btn) => {
+          if (btn.getAttribute("data-mode") === mode) {
+            btn.classList.add("active");
+          } else {
+            btn.classList.remove("active");
+          }
+        });
+        renderControls();
+      }
+
+      function renderControls() {
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = controls.filter((c) => {
+          const matchesDomain =
+            currentDomain === "ALL" ||
+            (currentDomain === "NEW" ? c.isNew2022 : c.domain === currentDomain);
+
+          const matchesSearch =
+            !q ||
+            c.code.toLowerCase().includes(q) ||
+            c.name.toLowerCase().includes(q) ||
+            c.official.toLowerCase().includes(q) ||
+            c.specialist.toLowerCase().includes(q) ||
+            c.executive.toLowerCase().includes(q);
+
+          return matchesDomain && matchesSearch;
+        });
+
+        countLabel.textContent = `Mostrando ${filtered.length} de ${controls.length} controles`;
+
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div style="grid-column: 1 / -1; text-align: center; padding: 2rem; color: var(--slate-text);">
+              No se encontraron controles que coincidan con "${searchQuery}".
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = filtered
+          .map((c) => {
+            const showSpecialist = currentMode === "specialist" || currentMode === "both";
+            const showExecutive = currentMode === "executive" || currentMode === "both";
+
+            return `
+              <article class="control-card">
+                <div>
+                  <div class="control-card-top">
+                    <div style="display: flex; align-items: center; gap: 0.45rem;">
+                      <span class="control-code-pill">A.${c.code}</span>
+                      <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--slate-dim);">
+                        // ${domainLabels[c.domain] || ""}
+                      </span>
+                    </div>
+                    ${
+                      c.isNew2022
+                        ? `<span class="control-new-badge">NUEVO EN 2022</span>`
+                        : ""
+                    }
+                  </div>
+
+                  <h3 class="control-name">${c.name}</h3>
+                  <span class="control-official-label">// Requisito Normativo (ISO/IEC 27001:2022)</span>
+                  <p class="control-official-text">
+                    ${c.official}
+                  </p>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 0.65rem;">
+                  ${
+                    showSpecialist
+                      ? `
+                      <div class="control-practical-box">
+                        <span class="control-practical-label">// Criterio Especialista (Implementación y Auditoría)</span>
+                        <div>${c.specialist}</div>
+                      </div>
+                    `
+                      : ""
+                  }
+                  ${
+                    showExecutive
+                      ? `
+                      <div class="control-practical-box" style="border-left-color: #38BDF8;">
+                        <span class="control-practical-label" style="color: #38BDF8;">// Lectura Ejecutiva (Dirección y Áreas)</span>
+                        <div>${c.executive}</div>
+                      </div>
+                    `
+                      : ""
+                  }
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      modeButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setViewMode(btn.getAttribute("data-mode"));
+        });
+      });
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          tabButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentDomain = btn.getAttribute("data-domain");
+          renderControls();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener("input", (e) => {
+          searchQuery = e.target.value;
+          renderControls();
+        });
+      }
+
+      renderControls();
+    })();
+  </script>
+
+  <!-- Pie de Página -->
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-left">
+        <img src="./assets/logo.png" alt="Logo Brecha Informada" class="footer-logo" loading="lazy" decoding="async" />
+        <div>
+          <div class="footer-brand-name">Brecha Informada · Lic. Camilo Vásquez</div>
+          <div class="footer-brand-sub">Ingeniero y Licenciado en Ciberseguridad · Santiago de Chile</div>
+        </div>
+      </div>
+      <ul class="footer-links">
+        <li><a href="./index.html">Inicio</a></li>
+        <li><a href="./sobre-mi.html">Sobre mí</a></li>
+        <li><a href="./iso-27001.html">Normativas</a></li>
+        <li><a href="./recursos.html">Recursos</a></li>
+        <li><a href="./contacto.html">Contacto</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="./src/site.js" defer></script>
+</body>
+</html>

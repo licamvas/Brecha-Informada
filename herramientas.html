@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Herramientas de Trabajo | Camilo Vásquez · Brecha Informada</title>
+  <meta
+    name="description"
+    content="Las 36 herramientas de privacidad, navegación segura, cifrado, limpieza de metadatos, gestores de contraseñas, 2FA, llaves de hardware, sistemas operativos e informática forense que uso en ciberseguridad."
+  />
+  <link rel="canonical" href="https://brechainformada.com/herramientas.html" />
+
+  <!-- Open Graph / LinkedIn / WhatsApp -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://brechainformada.com/herramientas.html" />
+  <meta property="og:site_name" content="Brecha Informada" />
+  <meta property="og:locale" content="es_CL" />
+  <meta property="og:title" content="Herramientas de Trabajo en Ciberseguridad | Brecha Informada" />
+  <meta property="og:description" content="Las 36 utilidades que uso en mi trabajo diario: redes y navegadores, cifrado con VeraCrypt y BitLocker, limpieza de metadatos, gestores de contraseñas, 2FA, sistemas operativos e informática forense (DFIR)." />
+  <meta property="og:image" content="https://brechainformada.com/assets/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Herramientas de Trabajo en Ciberseguridad | Brecha Informada" />
+  <meta name="twitter:description" content="Stack técnico diario de privacidad, OPSEC, cifrado y defensa." />
+  <meta name="twitter:image" content="https://brechainformada.com/assets/logo.png" />
+
+  <!-- Fuentes: Space Grotesk + Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+
+  <!-- Barra de Navegación Superior -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="./index.html" class="brand">
+        <img src="./assets/logo.png" alt="Logo Brecha Informada" class="brand-mini-logo" />
+        <div class="brand-text-wrap">
+          <span class="brand-name">Brecha Informada</span>
+          <span class="brand-status">
+            <span class="status-dot"></span>
+            La información es poder
+          </span>
+        </div>
+      </a>
+
+      <nav aria-label="Navegación principal">
+        <ul class="nav-menu">
+          <li>
+            <a href="./index.html" class="nav-link">
+              <span class="nav-link-code">01.</span> Enfoque
+            </a>
+          </li>
+          <li class="nav-item-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger">
+              <span class="nav-link-code">02.</span> Sobre mí <span class="dropdown-caret">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu">
+              <li>
+                <a href="./sobre-mi.html" class="dropdown-link">
+                  <span class="dropdown-link-code">PERFIL &amp; TRAYECTORIA</span>
+                  <span class="dropdown-link-title">Carta de Presentación</span>
+                  <span class="dropdown-link-sub">Lic. Camilo Vásquez · Formación y experiencia</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./ensayos.html" class="dropdown-link">
+                  <span class="dropdown-link-code">PUBLICACIONES</span>
+                  <span class="dropdown-link-title">Artículos y Ensayos</span>
+                  <span class="dropdown-link-sub">Análisis en LinkedIn Pulse y columnas de opinión</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger">
+              <span class="nav-link-code">03.</span> Normativas <span class="dropdown-caret">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu">
+              <li>
+                <a href="./iso-27001.html" class="dropdown-link">
+                  <span class="dropdown-link-code">ESTÁNDAR INTERNACIONAL</span>
+                  <span class="dropdown-link-title">ISO 27.001:2022</span>
+                  <span class="dropdown-link-sub">Guía completa: Cláusulas 4–10 y 93 Controles</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./ley-21663.html" class="dropdown-link">
+                  <span class="dropdown-link-code">LEGISLACIÓN CHILENA</span>
+                  <span class="dropdown-link-title">Ley N° 21.663 (Ley Marco)</span>
+                  <span class="dropdown-link-sub">ANCI, Servicios Esenciales, OIV y reporte de incidentes</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./ley-21719.html" class="dropdown-link">
+                  <span class="dropdown-link-code">LEGISLACIÓN CHILENA</span>
+                  <span class="dropdown-link-title">Ley N° 21.719 (Datos Personales)</span>
+                  <span class="dropdown-link-sub">Derechos ARSOP+, Agencia de Datos y obligaciones</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./cis-controls.html" class="dropdown-link">
+                  <span class="dropdown-link-code">MARCO TÉCNICO</span>
+                  <span class="dropdown-link-title">CIS Controls v8</span>
+                  <span class="dropdown-link-sub">Los 18 controles críticos y grupos IG1, IG2 e IG3</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./nist-csf.html" class="dropdown-link">
+                  <span class="dropdown-link-code">MARCO DE GESTIÓN DE RIESGO</span>
+                  <span class="dropdown-link-title">NIST CSF 2.0</span>
+                  <span class="dropdown-link-sub">6 Funciones, Tiers y Perfiles: guía didáctica interactiva</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger" style="color: var(--ivory-primary);">
+              <span class="nav-link-code">04.</span> Recursos <span class="dropdown-caret">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu">
+              <li>
+                <a href="./recursos.html" class="dropdown-link">
+                  <span class="dropdown-link-code">DIRECTORIO</span>
+                  <span class="dropdown-link-title">Sitios de Interés</span>
+                  <span class="dropdown-link-sub">Leyes chilenas, universidades, laboratorios y comunidad</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./herramientas.html" class="dropdown-link">
+                  <span class="dropdown-link-code">STACK TÉCNICO</span>
+                  <span class="dropdown-link-title">Herramientas de Trabajo</span>
+                  <span class="dropdown-link-sub">Utilidades que uso en el día a día para analizar y defender</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./costo-ciberseguridad.html" class="dropdown-link">
+                  <span class="dropdown-link-code">ANÁLISIS ECONÓMICO</span>
+                  <span class="dropdown-link-title">El Costo de la Ciberseguridad</span>
+                  <span class="dropdown-link-sub">Invertir en prevención vs. pagar rescates de ransomware</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger">
+              <span class="nav-link-code">05.</span> Inversiones <span class="dropdown-caret">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu">
+              <li>
+                <a href="./interes-compuesto.html" class="dropdown-link">
+                  <span class="dropdown-link-code">BONUS // FINANZAS PERSONALES</span>
+                  <span class="dropdown-link-title">La Magia del Interés Compuesto</span>
+                  <span class="dropdown-link-sub">Curva exponencial, simulador de patrimonio y fuentes oficiales</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./bitcoin.html" class="dropdown-link">
+                  <span class="dropdown-link-code">PROTOCOLO &amp; CRIPTOGRAFÍA</span>
+                  <span class="dropdown-link-title">Bitcoin: Técnica, Filosofía y Uso</span>
+                  <span class="dropdown-link-sub">Arquitectura SHA-256, origen Cypherpunk, Halving y autocustodia</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <a href="./contacto.html" class="nav-cta">Contacto →</a>
+    </div>
+  </header>
+
+  <main class="about-wrapper">
+
+    <!-- Subnavegación rápida dentro de Recursos -->
+    <div class="subpage-tabs" aria-label="Subsecciones de Recursos">
+      <a href="./recursos.html" class="subpage-tab-link">01. Sitios de Interés</a>
+      <a href="./herramientas.html" class="subpage-tab-link active">02. Herramientas de Trabajo</a>
+      <a href="./costo-ciberseguridad.html" class="subpage-tab-link">03. El Costo de la Ciberseguridad</a>
+    </div>
+
+    <!-- Encabezado de Herramientas -->
+    <section class="essays-header-card">
+      <div class="norm-breadcrumb">
+        <span>Recursos</span>
+        <span>→</span>
+        <span class="current">Herramientas de Trabajo</span>
+      </div>
+
+      <h1 class="letter-greeting" style="margin-bottom: 0.65rem;">
+        Herramientas que uso en mi trabajo diario
+      </h1>
+
+      <p class="norm-hero-lead" style="margin-bottom: 1.35rem;">
+        En ciberseguridad es fácil llenarse de programas que uno instala una vez y no vuelve a abrir. Con los años he ido filtrando mi entorno de trabajo hasta quedarme con las herramientas que realmente me resuelven problemas todos los días: desde la investigación en fuentes abiertas y Darknet, la limpieza de metadatos y el resguardo de credenciales, hasta los sistemas operativos que utilizo según la tarea.
+      </p>
+
+      <!-- Filtros por categoría de herramienta -->
+      <div class="controls-domain-tabs" id="tool-filters" aria-label="Filtrar herramientas por categoría">
+        <button type="button" class="domain-tab-btn active" data-filter="all">
+          <span>Todas</span>
+          <span class="tab-count-pill">36</span>
+        </button>
+        <button type="button" class="domain-tab-btn" data-filter="navegacion">
+          <span>Redes y Navegación</span>
+          <span class="tab-count-pill">4</span>
+        </button>
+        <button type="button" class="domain-tab-btn" data-filter="archivos">
+          <span>Almacenamiento, Cifrado y Limpieza</span>
+          <span class="tab-count-pill">8</span>
+        </button>
+        <button type="button" class="domain-tab-btn" data-filter="metadatos">
+          <span>Metadatos</span>
+          <span class="tab-count-pill">3</span>
+        </button>
+        <button type="button" class="domain-tab-btn" data-filter="identidad">
+          <span>Contraseñas, 2FA y Llaves</span>
+          <span class="tab-count-pill">9</span>
+        </button>
+        <button type="button" class="domain-tab-btn" data-filter="os">
+          <span>Sistemas Operativos</span>
+          <span class="tab-count-pill">7</span>
+        </button>
+        <button type="button" class="domain-tab-btn" data-filter="correo">
+          <span>Correo Electrónico</span>
+          <span class="tab-count-pill">3</span>
+        </button>
+        <button type="button" class="domain-tab-btn" data-filter="forense">
+          <span>Informática Forense</span>
+          <span class="tab-count-pill">2</span>
+        </button>
+      </div>
+
+      <div class="directory-search-bar">
+        <input
+          type="search"
+          id="toolSearchInput"
+          class="directory-search-input"
+          placeholder="Buscar herramienta por nombre o función (ej. BitLocker, Autopsy, 2FA, cifrado)..."
+          aria-label="Buscar herramientas"
+        />
+        <span class="directory-search-status" id="toolSearchStatus">Mostrando 36 de 36 herramientas</span>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         01. REDES, NAVEGADORES Y EXTENSIONES
+         ======================================================================= -->
+    <section class="tool-section" data-category="navegacion" style="margin-bottom: 2.75rem;">
+      <div style="margin-bottom: 1.15rem;">
+        <span class="iso-section-kicker">// 01 · Redes, Navegadores Web y Extensiones</span>
+        <h2 style="font-family: var(--font-display); font-size: 1.5rem; color: var(--ivory-primary);">
+          Navegación aislada, anonimato y bloqueo de rastreadores
+        </h2>
+      </div>
+
+      <div class="posts-archive-grid">
+
+        <!-- Tor Project -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">Redes y Anonimato</span>
+              <span class="essay-date">torproject.org</span>
+            </div>
+            <div class="tool-header-row">
+              <div class="tool-logo-box">
+                <img src="./assets/tools/tor.png" alt="Logo Tor Project" class="tool-logo-img" loading="lazy" decoding="async" />
+              </div>
+              <h3 class="essay-title">Tor Project</h3>
+            </div>
+            <p class="essay-desc">
+              Red de enrutamiento cebolla y navegador indispensable cuando realizo investigaciones de ciberinteligencia (CTI), monitoreo de foros o revisión de filtraciones en la Darknet sin exponer la dirección IP de origen ni dejar huella del equipo.
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">Red Cebolla / Navegador</span>
+            <a href="https://www.torproject.org/" target="_blank" rel="noopener noreferrer" class="essay-link">
+              Sitio oficial ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Brave -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">Navegador Web</span>
+              <span class="essay-date">brave.com</span>
+            </div>
+            <div class="tool-header-row">
+              <div class="tool-logo-box">
+                <img src="./assets/tools/brave.png" alt="Logo Brave" class="tool-logo-img" loading="lazy" decoding="async" />
+              </div>
+              <h3 class="essay-title">Brave Browser</h3>
+            </div>
+            <p class="essay-desc">
+              Navegador basado en Chromium que utilizo en el día a día cuando necesito compatibilidad con aplicaciones web modernas pero con bloqueo nativo de rastreadores, protección contra fingerprinting y aislamiento de sesiones.
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">Chromium Endurecido</span>
+            <a href="https://brave.com/" target="_blank" rel="noopener noreferrer" class="essay-link">
+              Sitio oficial ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- LibreWolf -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">Navegador Web</span>
+              <span class="essay-date">librewolf.net</span>
+            </div>
+            <div class="tool-header-row">
+              <div class="tool-logo-box">
+                <img src="./assets/tools/librewolf.png" alt="Logo LibreWolf" class="tool-logo-img" loading="lazy" decoding="async" />
+              </div>
+              <h3 class="essay-title">LibreWolf</h3>
+            </div>
+            <p class="essay-desc">
+              Bifurcación independiente de Firefox configurada de fábrica para la privacidad. Elimina toda la telemetría de Mozilla, activa resistFingerprinting por defecto y limpia cookies y datos de sesión al cerrar el navegador.
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">Basado en Firefox</span>
+            <a href="https://librewolf.net/" target="_blank" rel="noopener noreferrer" class="essay-link">
+              Sitio oficial ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- uBlock Origin Lite -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">Extensión de Navegador</span>
+              <span class="essay-date">github.com/uBlockOrigin</span>
+            </div>
+            <div class="tool-header-row">
+              <div class="tool-logo-box">
+                <img src="./assets/tools/ublock.png" alt="Logo uBlock Origin" class="tool-logo-img" loading="lazy" decoding="async" />
+              </div>
+              <h3 class="essay-title">uBlock Origin / uBOL</h3>
+            </div>
+            <p class="essay-desc">
+              Bloqueador de contenido declarativo de código abierto desarrollado por Raymond Hill (gorhill). En seguridad sirve para cortar dominios de publicidad maliciosa (malvertising), scripts de rastreo y enlaces de phishing antes de que carguen en el navegador.
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">Filtrado de Red</span>
+            <a href="https://github.com/uBlockOrigin/uBOL-home" target="_blank" rel="noopener noreferrer" class="essay-link">
+              Repositorio oficial ↗
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         02. ALMACENAMIENTO, CIFRADO DE DISCO, CLIENTES DE TORRENT Y LIMPIADORES
+         ======================================================================= -->
+    <section class="tool-section" data-category="archivos" style="margin-bottom: 2.75rem;">
+      <div style="margin-bottom: 1.15rem;">
+        <span class="iso-section-kicker">// 02 · Almacenamiento, Cifrado, Transferencia y Limpieza</span>
+        <h2 style="font-family: var(--font-display); font-size: 1.5rem; color: var(--ivory-primary);">
+          Cifrado de disco, nube cifrada, descargas P2P e higiene de almacenamiento
+        </h2>
+      </div>
+
+      <div class="posts-archive-grid">
+
+        <!-- VeraCrypt -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">Cifrado de Disco y Contenedores</span>
+              <span class="essay-date">veracrypt.jp</span>
+            </div>
+            <div class="tool-header-row">
+              <div class="tool-logo-box">
+                <img src="./assets/tools/veracrypt.svg" alt="Logo VeraCrypt" class="tool-logo-img" loading="lazy" decoding="async" />
+              </div>
+              <h3 class="essay-title">VeraCrypt</h3>
+            </div>
+            <p class="essay-desc">
+              Herramienta de código abierto para cifrado al vuelo (OTFE) de discos completos, particiones USB o contenedores virtuales montables como unidades locales. Soporta AES, Serpent y Twofish (incluyendo cifrado en cascada) y volúmenes ocultos para negación plausible.
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">Cifrado de Volúmenes (OTFE)</span>
+            <a href="https://veracrypt.jp/en/Home.html" target="_blank" rel="noopener noreferrer" class="essay-link">
+              Sitio oficial ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- BitLocker -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">Cifrado de Disco · Windows</span>
+              <span class="essay-date">learn.microsoft.com</span>
+            </div>
+            <div class="tool-header-row">
+              <div class="tool-logo-box">
+                <img src="./assets/tools/bitlocker.svg" alt="Logo BitLocker" class="tool-logo-img" loading="lazy" decoding="async" />
+              </div>
+              <h3 class="essay-title">BitLocker</h3>
+            </div>
+            <p class="essay-desc">
+              Sistema nativo de cifrado de disco completo en entornos Windows Pro y Enterprise que se integra con el chip TPM (Trusted Platform Module) de la placa madre para validar la integridad del arranque y proteger portátiles corporativos o unidades externas (BitLocker To Go) ante robo o extravío físico.
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">Cifrado XTS-AES + Chip TPM</span>
+            <a href="https://learn.microsoft.com/es-mx/windows/security/operating-system-security/data-protection/bitlocker/" target="_blank" rel="noopener noreferrer" class="essay-link">
+              Documentación oficial ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- 7-Zip -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">Compresión y Cifrado AES-256</span>
+              <span class="essay-date">7-zip.org</span>
+            </div>
+            <div class="tool-header-row">
+              <div class="tool-logo-box">
+                <img src="./assets/tools/7zip.svg" alt="Logo 7-Zip" class="tool-logo-img" loading="lazy" decoding="async" />
+              </div>
+              <h3 class="essay-title">7-Zip</h3>
+            </div>
+            <p class="essay-desc">
+              Archivador de código abierto que utilizo a diario para empaquetar evidencias, muestras o respaldos en formato .7z con cifrado fuerte AES-256 (incluyendo la opción de cifrar los nombres de los archivos dentro del contenedor) y para calcular hashes SHA-256 directamente desde el menú contextual.
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">AES-256 y Cálculo de Hash</span>
+            <a href="https://7-zip.org/" target="_blank" rel="noopener noreferrer" class="essay-link">
+              Sitio oficial ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Internxt -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">Almacenamiento Cifrado</span>
+              <span class="essay-date">internxt.com</span>
+            </div>
+            <div class="tool-header-row">
+              <div class="tool-logo-box">
+                <img src="./assets/tools/internxt.png" alt="Logo Internxt" class="tool-logo-img" loading="lazy" decoding="async" />
+              </div>
+              <h3 class="essay-title">Internxt</h3>
+            </div>
+            <p class="essay-desc">
+              Servicio europeo de almacenamiento en la nube de código abierto con arquitectura de conocimiento cero (zero-knowledge) y criptografía post-cuántica. Los archivos se fragmentan y cifran en el equipo antes de subirse.
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">Nube Zero-Knowledge</span>
+            <a href="https://internxt.com/" target="_blank" rel="noopener noreferrer" class="essay-link">
+              Sitio oficial ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- MEGA -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">Almacenamiento Cifrado</span>
+              <span class="essay-date">mega.io</span>
+            </div>
+            <div class="tool-header-row">
+              <div class="tool-logo-box">
+                <img src="./assets/tools/mega.png" alt="Logo MEGA" class="tool-logo-img" loading="lazy" decoding="async" />
+              </div>
+              <h3 class="essay-title">MEGA</h3>
+            </div>
+            <p class="essay-desc">
+              Plataforma de almacenamiento y sincronización con cifrado de extremo a extremo controlado por el usuario. Muy práctica para compartir archivos pesados o respaldos mediante enlaces protegidos con llave de descifrado independiente.
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">Cifrado Extremo a Extremo</span>
+            <a href="https://mega.io/es/" target="_blank" rel="noopener noreferrer" class="essay-link">
+              Sitio oficial ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Nextcloud -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">Nube Autohospedada</span>
+              <span class="essay-date">nextcloud.com</span>
+            </div>
+            <div class="tool-header-row">
+              <div class="tool-logo-box">
+                <img src="./assets/tools/nextcloud.png" alt="Logo Nextcloud" class="tool-logo-img" loading="lazy" decoding="async" />
+              </div>
+              <h3 class="essay-title">Nextcloud</h3>
+            </div>
+            <p class="essay-desc">
+              Suite de código abierto que permite montar una nube privada en infraestructura propia. Resulta muy útil cuando una organización o proyecto necesita mantener sus documentos bajo control directo sin depender de servicios de terceros.
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">Self-Hosted Cloud</span>
+            <a href="https://nextcloud.com/" target="_blank" rel="noopener noreferrer" class="essay-link">
+              Sitio oficial ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- qBittorrent -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">Cliente de Torrent</span>
+              <span class="essay-date">qbittorrent.org</span>
+            </div>
+            <div class="tool-header-row">
+              <div class="tool-logo-box">
+                <img src="./assets/tools/qbittorrent.png" alt="Logo qBittorrent" class="tool-logo-img" loading="lazy" decoding="async" />
+              </div>
+              <h3 class="essay-title">qBittorrent</h3>
+            </div>
+            <p class="essay-desc">
+              Cliente BitTorrent libre, liviano y sin publicidad ni adware. Lo utilizo para descargar imágenes ISO de distribuciones Linux, máquinas virtuales de laboratorio y bases de datos públicas y comprobar luego su integridad mediante hash.
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">Código Abierto (C++ / Qt)</span>
+            <a href="https://www.qbittorrent.org/" target="_blank" rel="noopener noreferrer" class="essay-link">
+              Sitio oficial ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- BleachBit -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">Limpiador de Disco</span>
+              <span class="essay-date">bleachbit.org</span>
+            </div>
+            <div class="tool-header-row">
+              <div class="tool-logo-box">
+                <img src="./assets/tools/bleachbit.png" alt="Logo BleachBit" class="tool-logo-img" loading="lazy" decoding="async" />
+              </div>
+              <h3 class="essay-title">BleachBit</h3>
+            </div>
+            <p class="essay-desc">
+              Herramienta de código abierto para Windows y Linux que limpia caché, registros temporales y rastros de uso, además de permitir el borrado seguro (trituración por sobrescritura) de archivos sensibles y espacio libre en disco.
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">Higiene y Borrado Seguro</span>
+            <a href="https://www.bleachbit.org/" target="_blank" rel="noopener noreferrer" class="essay-link">
+              Sitio oficial ↗
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         03. HERRAMIENTAS PARA ELIMINAR METADATOS
+         ======================================================================= -->
+    <section class="tool-section" data-category="metadatos" style="margin-bottom: 2.75rem;">
+      <div style="margin-bottom: 1.15rem;">
+        <span class="iso-section-kicker">// 03 · Limpieza de Metadatos y OPSEC</span>
+        <h2 style="font-family: var(--font-display); font-size: 1.5rem; color: var(--ivory-primary);">
+          Inspección y eliminación de metadatos en archivos
+        </h2>
+      </div>
+
+      <div class="posts-archive-grid">
+
+        <!-- ExifCleaner -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">Eliminación de Metadatos</span>
+              <span class="essay-date">exifcleaner.com</span>
+            </div>
+            <div class="tool-header-row">
+              <div class="tool-logo-box">
+                <img src="./assets/tools/exifcleaner.png" alt="Logo ExifCleaner" class="tool-logo-img" loading="lazy" decoding="async" />
+              </div>
+              <h3 class="essay-title">ExifCleaner</h3>
+            </div>
+            <p class="essay-desc">
+              Aplicación de escritorio multiplataforma con interfaz gráfica de arrastrar y soltar. Permite limpiar en segundos coordenadas GPS, números de serie de cámaras y nombres de usuario incrustados en imágenes, videos y archivos PDF antes de publicarlos.
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">GUI Multiplataforma</span>
+            <a href="https://exifcleaner.com/" target="_blank" rel="noopener noreferrer" class="essay-link">
+              Sitio oficial ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- MAT2 -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">Anonimización de Archivos</span>
+              <span class="essay-date">github.com/jvoisin/mat2</span>
+            </div>
+            <div class="tool-header-row">
+              <div class="tool-logo-box">
+                <img src="./assets/tools/mat2.svg" alt="Logo MAT2" class="tool-logo-img" loading="lazy" decoding="async" />
+              </div>
+              <h3 class="essay-title">MAT2 (Metadata Anonymisation Toolkit)</h3>
+            </div>
+            <p class="essay-desc">
+              Herramienta escrita en Python (integrada por defecto en sistemas como Tails) diseñada para reescribir y generar copias limpias de documentos ofimáticos, PDF, imágenes y audios eliminando cualquier rastro de autoría o software de edición.
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">CLI / Python</span>
+            <a href="https://github.com/jvoisin/mat2" target="_blank" rel="noopener noreferrer" class="essay-link">
+              Repositorio oficial ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- ExifTool -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">Análisis Forense y Limpieza</span>
+              <span class="essay-date">exiftool.org</span>
+            </div>
+            <div class="tool-header-row">
+              <div class="tool-logo-box">
+                <img src="./assets/tools/exiftool.png" alt="Logo ExifTool" class="tool-logo-img" loading="lazy" decoding="async" />
+              </div>
+              <h3 class="essay-title">ExifTool</h3>
+            </div>
+            <p class="essay-desc">
+              El estándar de referencia creado por Phil Harvey para leer, editar y borrar metadatos (EXIF, IPTC, XMP, MakerNotes) en cientos de formatos. Lo uso tanto en investigaciones OSINT para extraer evidencia de documentos públicos como para auditar archivos propios.
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">Estándar Forense / OSINT</span>
+            <a href="https://exiftool.org/" target="_blank" rel="noopener noreferrer" class="essay-link">
+              Sitio oficial ↗
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         04. GESTORES DE CONTRASEÑAS, 2FA Y LLAVES DE SEGURIDAD HARDWARE
+         ======================================================================= -->
+    <section class="tool-section" data-category="identidad" style="margin-bottom: 2.75rem;">
+      <div style="margin-bottom: 1.15rem;">
+        <span class="iso-section-kicker">// 04 · Gestión de Credenciales y Autenticación Fuerte</span>
+        <h2 style="font-family: var(--font-display); font-size: 1.5rem; color: var(--ivory-primary);">
+          Gestores de contraseñas, códigos 2FA y llaves FIDO2 por hardware
+        </h2>
+      </div>
+
+      <div class="posts-archive-grid">
+
+        <!-- KeePassXC -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">Gestor de Contraseñas Local</span>
+              <span class="essay-date">keepassxc.org</span>
+            </div>
+            <div class="tool-header-row">
+              <div class="tool-logo-box">
+                <img src="./assets/tools/keepassxc.png" alt="Logo KeePassXC" class="tool-logo-img" loading="lazy" decoding="async" />
+              </div>
+              <h3 class="essay-title">KeePassXC</h3>
+            </div>
+            <p class="essay-desc">
+              Gestor de contraseñas de código abierto que guarda toda la bóveda de forma local en un archivo cifrado (KDBX v4 con Argon2 y ChaCha20). Permite proteger la base de datos combinando contraseña maestra, archivo llave y desafío-respuesta con YubiKey o Nitrokey.
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">Bóveda Offline (KDBX)</span>
+            <a href="https://keepassxc.org/" target="_blank" rel="noopener noreferrer" class="essay-link">
+              Sitio oficial ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Bitwarden -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">Gestor de Contraseñas</span>
+              <span class="essay-date">bitwarden.com</span>
+            </div>
+            <div class="tool-header-row">
+              <div class="tool-logo-box">
+                <img src="./assets/tools/bitwarden.png" alt="Logo Bitwarden" class="tool-logo-img" loading="lazy" decoding="async" />
+              </div>
+              <h3 class="essay-title">Bitwarden</h3>
+            </div>
+            <p class="essay-desc">
+              Gestor de contraseñas auditado y de código abierto con sincronización entre dispositivos y opción de autohospedaje (Vaultwarden). Muy práctico para uso diario en equipos móviles y de escritorio con soporte para llaves de seguridad FIDO2/WebAuthn.
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">Sincronización Cifrada</span>
+            <a href="https://bitwarden.com/" target="_blank" rel="noopener noreferrer" class="essay-link">
+              Sitio oficial ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Psono -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">Gestor para Equipos</span>
+              <span class="essay-date">psono.com</span>
+            </div>
+            <div class="tool-header-row">
+              <div class="tool-logo-box">
+                <img src="./assets/tools/psono.png" alt="Logo Psono" class="tool-logo-img" loading="lazy" decoding="async" />
+              </div>
+              <h3 class="essay-title">Psono</h3>
+            </div>
+            <p class="essay-desc">
+              Gestor de contraseñas empresarial de código abierto pensado para equipos técnicos que necesitan compartir secretos, claves API y credenciales de servidores en servidores propios con cifrado del lado del cliente y control de permisos.
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">Gestión de Secretos</span>
+            <a href="https://psono.com/" target="_blank" rel="noopener noreferrer" class="essay-link">
+              Sitio oficial ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Yubico Authenticator -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">Autenticador 2FA</span>
+              <span class="essay-date">yubico.com</span>
+            </div>
+            <div class="tool-header-row">
+              <div class="tool-logo-box">
+                <img src="./assets/tools/yubico.png" alt="Logo Yubico Authenticator" class="tool-logo-img" loading="lazy" decoding="async" />
+              </div>
+              <h3 class="essay-title">Yubico Authenticator</h3>
+            </div>
+            <p class="essay-desc">
+              Aplicación oficial para generar códigos TOTP/HOTP cuyas semillas secretas no quedan guardadas en el teléfono ni en la computadora, sino dentro del chip seguro de la llave física YubiKey, exigiendo toque físico o NFC para mostrar el código.
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">2FA Respaldado en Hardware</span>
+            <a href="https://www.yubico.com/products/yubico-authenticator/" target="_blank" rel="noopener noreferrer" class="essay-link">
+              Sitio oficial ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- 2FAS -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">Autenticador 2FA</span>
+              <span class="essay-date">2fas.com</span>
+            </div>
+            <div class="tool-header-row">
+              <div class="tool-logo-box">
+                <img src="./assets/tools/2fas.png" alt="Logo 2FAS" class="tool-logo-img" loading="lazy" decoding="async" />
+              </div>
+              <h3 class="essay-title">2FAS Auth</h3>
+            </div>
+            <p class="essay-desc">
+              Aplicación móvil gratuita y de código abierto para códigos de doble factor (TOTP). Funciona sin necesidad de crear cuentas, permite exportar respaldos cifrados con contraseña y tiene una interfaz limpia y rápida.
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">TOTP de Código Abierto</span>
+            <a href="https://2fas.com/" target="_blank" rel="noopener noreferrer" class="essay-link">
+              Sitio oficial ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Ente Auth -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">Autenticador 2FA</span>
+              <span class="essay-date">ente.com/auth</span>
+            </div>
+            <div class="tool-header-row">
+              <div class="tool-logo-box">
+                <img src="./assets/tools/ente.png" alt="Logo Ente Auth" class="tool-logo-img" loading="lazy" decoding="async" />
+              </div>
+              <h3 class="essay-title">Ente Auth</h3>
+            </div>
+            <p class="essay-desc">
+              Autenticador 2FA multiplataforma (móvil y escritorio) de código abierto y con respaldo en la nube cifrado de extremo a extremo. Muestra además el próximo código por vencer y permite organizar tokens por etiquetas.
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">2FA Multiplataforma E2EE</span>
+            <a href="https://ente.com/auth/" target="_blank" rel="noopener noreferrer" class="essay-link">
+              Sitio oficial ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Nitrokey -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">Llave de Hardware</span>
+              <span class="essay-date">nitrokey.com</span>
+            </div>
+            <div class="tool-header-row">
+              <div class="tool-logo-box">
+                <img src="./assets/tools/nitrokey.png" alt="Logo Nitrokey" class="tool-logo-img" loading="lazy" decoding="async" />
+              </div>
+              <h3 class="essay-title">Nitrokey</h3>
+            </div>
+            <p class="essay-desc">
+              Llaves de seguridad USB/NFC fabricadas en Alemania cuyo hardware y firmware son íntegramente de código abierto.Soportan FIDO2/WebAuthn, llaves OpenPGP, acceso SSH y almacenamiento de semillas OTP.
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">Hardware Open Source</span>
+            <a href="https://www.nitrokey.com/" target="_blank" rel="noopener noreferrer" class="essay-link">
+              Sitio oficial ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- YubiKey 5 Series -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">Llave de Hardware</span>
+              <span class="essay-date">yubico.com</span>
+            </div>
+            <div class="tool-header-row">
+              <div class="tool-logo-box">
+                <img src="./assets/tools/yubico.png" alt="Logo YubiKey 5" class="tool-logo-img" loading="lazy" decoding="async" />
+              </div>
+              <h3 class="essay-title">YubiKey 5 Series</h3>
+            </div>
+            <p class="essay-desc">
+              Línea multiprotocolo de Yubico resistente a phishing. Además de FIDO2/WebAuthn (Passkeys), integra tarjeta inteligente PIV, OpenPGP, OATH-TOTP y desafío-respuesta HMAC-SHA1 para desbloquear bóvedas KeePassXC o sesiones SSH.
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">FIDO2 / PIV / OpenPGP</span>
+            <a href="https://www.yubico.com/products/yubikey-5-overview/" target="_blank" rel="noopener noreferrer" class="essay-link">
+              Sitio oficial ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Yubico Security Key Series -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">Llave de Hardware</span>
+              <span class="essay-date">yubico.com</span>
+            </div>
+            <div class="tool-header-row">
+              <div class="tool-logo-box">
+                <img src="./assets/tools/yubico.png" alt="Logo Yubico Security Key" class="tool-logo-img" loading="lazy" decoding="async" />
+              </div>
+              <h3 class="essay-title">Yubico Security Key Series</h3>
+            </div>
+            <p class="essay-desc">
+              Versión de Yubico dedicada específicamente a los protocolos FIDO2/WebAuthn y FIDO U2F (con USB y NFC). Es una excelente opción de entrada y llave de respaldo para blindar cuentas de correo, nube y gestores de contraseñas.
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">FIDO2 / WebAuthn Puro</span>
+            <a href="https://www.yubico.com/products/security-key/" target="_blank" rel="noopener noreferrer" class="essay-link">
+              Sitio oficial ↗
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         05. SISTEMAS OPERATIVOS
+         ======================================================================= -->
+    <section class="tool-section" data-category="os" style="margin-bottom: 2.75rem;">
+      <div style="margin-bottom: 1.15rem;">
+        <span class="iso-section-kicker">// 05 · Sistemas Operativos</span>
+        <h2 style="font-family: var(--font-display); font-size: 1.5rem; color: var(--ivory-primary);">
+          Estaciones de trabajo, aislamiento por virtualización y entornos amnésicos
+        </h2>
+      </div>
+
+      <div class="posts-archive-grid">
+
+        <!-- Fedora Workstation -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">Linux · Estación de Trabajo</span>
+              <span class="essay-date">fedoraproject.org</span>
+            </div>
+            <div class="tool-header-row">
+              <div class="tool-logo-box">
+                <img src="./assets/tools/fedora.png" alt="Logo Fedora" class="tool-logo-img" loading="lazy" decoding="async" />
+              </div>
+              <h3 class="essay-title">Fedora Workstation</h3>
+            </div>
+            <p class="essay-desc">
+              Distribución respaldada por el proyecto Fedora y Red Hat que equilibra paquetes actualizados con estabilidad empresarial. Viene con políticas SELinux activas de fábrica, Wayland y soporte directo para cifrado completo de disco con LUKS2.
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">SELinux por Defecto</span>
+            <a href="https://fedoraproject.org/workstation/" target="_blank" rel="noopener noreferrer" class="essay-link">
+              Sitio oficial ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- macOS -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">UNIX · Productividad Diaria</span>
+              <span class="essay-date">apple.com/os/macos</span>
+            </div>
+            <div class="tool-header-row">
+              <div class="tool-logo-box">
+                <img src="./assets/tools/macos.png" alt="Logo macOS" class="tool-logo-img" loading="lazy" decoding="async" />
+              </div>
+              <h3 class="essay-title">macOS</h3>
+            </div>
+            <p class="essay-desc">
+              Sistema operativo de base UNIX que combina terminal nativa, herramientas de desarrollo y gestión documental con seguridad por hardware (Secure Enclave, cifrado FileVault, System Integrity Protection y sandboxing de aplicaciones).
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">Base UNIX / Secure Enclave</span>
+            <a href="https://www.apple.com/os/macos/" target="_blank" rel="noopener noreferrer" class="essay-link">
+              Sitio oficial ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Ubuntu -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">Linux · Servidores y Labs</span>
+              <span class="essay-date">ubuntu.com</span>
+            </div>
+            <div class="tool-header-row">
+              <div class="tool-logo-box">
+                <img src="./assets/tools/ubuntu.png" alt="Logo Ubuntu" class="tool-logo-img" loading="lazy" decoding="async" />
+              </div>
+              <h3 class="essay-title">Ubuntu</h3>
+            </div>
+            <p class="essay-desc">
+              Una de las distribuciones con mayor soporte de paquetes y documentación en la industria. La utilizo frecuentemente en servidores, contenedores y máquinas virtuales de laboratorio para desplegar sensores SIEM, herramientas CTI y servicios.
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">AppArmor / LTS</span>
+            <a href="https://ubuntu.com/" target="_blank" rel="noopener noreferrer" class="essay-link">
+              Sitio oficial ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Arch Linux -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">Linux · Minimalismo y Control</span>
+              <span class="essay-date">archlinux.org</span>
+            </div>
+            <div class="tool-header-row">
+              <div class="tool-logo-box">
+                <img src="./assets/tools/archlinux.png" alt="Logo Arch Linux" class="tool-logo-img" loading="lazy" decoding="async" />
+              </div>
+              <h3 class="essay-title">Arch Linux</h3>
+            </div>
+            <p class="essay-desc">
+              Distribución ligera de actualización continua (rolling release) donde uno construye el sistema pieza por pieza desde cero, instalando únicamente los demonios, paquetes y servicios de red estrictamente necesarios.
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">Rolling Release / DIY</span>
+            <a href="https://archlinux.org/" target="_blank" rel="noopener noreferrer" class="essay-link">
+              Sitio oficial ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Qubes OS -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">Seguridad por Compartimentación</span>
+              <span class="essay-date">qubes-os.org</span>
+            </div>
+            <div class="tool-header-row">
+              <div class="tool-logo-box">
+                <img src="./assets/tools/qubes.png" alt="Logo Qubes OS" class="tool-logo-img" loading="lazy" decoding="async" />
+              </div>
+              <h3 class="essay-title">Qubes OS</h3>
+            </div>
+            <p class="essay-desc">
+              Sistema operativo basado en el hipervisor Xen que aplica seguridad por aislamiento. Permite separar el trabajo diario en máquinas virtuales independientes (qubes) y abrir archivos sospechosos en entornos desechables sin arriesgar el resto del equipo.
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">Aislamiento sobre Xen</span>
+            <a href="https://www.qubes-os.org/" target="_blank" rel="noopener noreferrer" class="essay-link">
+              Sitio oficial ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Tails -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">Sistema Vivo y Amnésico</span>
+              <span class="essay-date">tails.net</span>
+            </div>
+            <div class="tool-header-row">
+              <div class="tool-logo-box">
+                <img src="./assets/tools/tails.svg" alt="Logo Tails" class="tool-logo-img" loading="lazy" decoding="async" />
+              </div>
+              <h3 class="essay-title">Tails</h3>
+            </div>
+            <p class="essay-desc">
+              Sistema operativo portátil que arranca desde una memoria USB, fuerza todas las conexiones de red a través de Tor y opera exclusivamente en la memoria RAM, borrando todo rastro de la sesión apenas se apaga el computador.
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">Entorno Live Amnésico</span>
+            <a href="https://tails.net/" target="_blank" rel="noopener noreferrer" class="essay-link">
+              Sitio oficial ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Whonix -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">Anonimato por Doble VM</span>
+              <span class="essay-date">whonix.org</span>
+            </div>
+            <div class="tool-header-row">
+              <div class="tool-logo-box">
+                <img src="./assets/tools/whonix.png" alt="Logo Whonix" class="tool-logo-img" loading="lazy" decoding="async" />
+              </div>
+              <h3 class="essay-title">Whonix</h3>
+            </div>
+            <p class="essay-desc">
+              Sistema diseñado para correr virtualizado (o integrado dentro de Qubes OS) dividido en dos máquinas: una Workstation aislada donde se trabaja y un Gateway independiente que enruta todo el tráfico por Tor, impidiendo fugas de IP o DNS incluso si una aplicación es vulnerada.
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">Workstation + Tor Gateway</span>
+            <a href="https://www.whonix.org/" target="_blank" rel="noopener noreferrer" class="essay-link">
+              Sitio oficial ↗
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         06. CORREO ELECTRÓNICO
+         ======================================================================= -->
+    <section class="tool-section" data-category="correo">
+      <div style="margin-bottom: 1.15rem;">
+        <span class="iso-section-kicker">// 06 · Comunicaciones y Correo Cifrado</span>
+        <h2 style="font-family: var(--font-display); font-size: 1.5rem; color: var(--ivory-primary);">
+          Servicios de correo electrónico enfocados en privacidad
+        </h2>
+      </div>
+
+      <div class="posts-archive-grid">
+
+        <!-- Proton Mail -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">Correo Cifrado · Suiza</span>
+              <span class="essay-date">proton.me</span>
+            </div>
+            <div class="tool-header-row">
+              <div class="tool-logo-box">
+                <img src="./assets/tools/protonmail.png" alt="Logo Proton Mail" class="tool-logo-img" loading="lazy" decoding="async" />
+              </div>
+              <h3 class="essay-title">Proton Mail</h3>
+            </div>
+            <p class="essay-desc">
+              Mi servicio principal de correo electrónico personal. Opera bajo jurisdicción suiza, utiliza cifrado de extremo a extremo y de acceso cero (zero-access) de forma nativa y es plenamente compatible con el estándar OpenPGP.
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">OpenPGP / Zero-Access</span>
+            <a href="https://proton.me/es-419/mail" target="_blank" rel="noopener noreferrer" class="essay-link">
+              Sitio oficial ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Tuta -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">Correo Cifrado · Alemania</span>
+              <span class="essay-date">tuta.com</span>
+            </div>
+            <div class="tool-header-row">
+              <div class="tool-logo-box">
+                <img src="./assets/tools/tuta.png" alt="Logo Tuta" class="tool-logo-img" loading="lazy" decoding="async" />
+              </div>
+              <h3 class="essay-title">Tuta (ex Tutanota)</h3>
+            </div>
+            <p class="essay-desc">
+              Proveedor alemán de correo y calendario de código abierto que cifra toda la bandeja de entrada (incluyendo los asuntos de los correos y la libreta de contactos) mediante criptografía híbrida resistente a computación cuántica.
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">Cifrado Post-Cuántico</span>
+            <a href="https://tuta.com/es" target="_blank" rel="noopener noreferrer" class="essay-link">
+              Sitio oficial ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Disroot -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">Plataforma Comunitaria · Países Bajos</span>
+              <span class="essay-date">disroot.org</span>
+            </div>
+            <div class="tool-header-row">
+              <div class="tool-logo-box">
+                <img src="./assets/tools/disroot.png" alt="Logo Disroot" class="tool-logo-img" loading="lazy" decoding="async" />
+              </div>
+              <h3 class="essay-title">Disroot</h3>
+            </div>
+            <p class="essay-desc">
+              Plataforma independiente con sede en Ámsterdam gestionada por voluntarios y basada en software libre y descentralizado. Ofrece correo electrónico sin rastreo ni perfilamiento comercial, además de servicios colaborativos como Nextcloud, Pads y XMPP.
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">Software Libre y Ético</span>
+            <a href="https://disroot.org/" target="_blank" rel="noopener noreferrer" class="essay-link">
+              Sitio oficial ↗
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         07. INFORMÁTICA FORENSE Y RESPUESTA A INCIDENTES (DFIR)
+         ======================================================================= -->
+    <section class="tool-section" data-category="forense" style="margin-top: 2.75rem;">
+      <div style="margin-bottom: 1.15rem;">
+        <span class="iso-section-kicker">// 07 · Informática Forense y Respuesta a Incidentes (DFIR)</span>
+        <h2 style="font-family: var(--font-display); font-size: 1.5rem; color: var(--ivory-primary);">
+          Adquisición de imágenes forenses, preservación de evidencia y peritaje de discos
+        </h2>
+      </div>
+
+      <div class="posts-archive-grid">
+
+        <!-- FTK Imager -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">Adquisición Forense · Exterro</span>
+              <span class="essay-date">exterro.com</span>
+            </div>
+            <div class="tool-header-row">
+              <div class="tool-logo-box">
+                <img src="./assets/tools/ftk-imager.svg" alt="Logo FTK Imager" class="tool-logo-img" loading="lazy" decoding="async" />
+              </div>
+              <h3 class="essay-title">FTK Imager</h3>
+            </div>
+            <p class="essay-desc">
+              Herramienta estándar en respuesta a incidentes y peritaje informático para crear copias bit a bit (imágenes forenses en formatos E01, RAW/dd o AFF) y volcar memoria RAM sin alterar los datos originales ni romper la cadena de custodia, junto con la generación de hashes MD5 y SHA-1 de verificación.
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">Imágenes Bit a Bit y Volcado RAM</span>
+            <a href="https://www.exterro.com/digital-forensics-software/ftk-imager" target="_blank" rel="noopener noreferrer" class="essay-link">
+              Sitio oficial ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Autopsy -->
+        <article class="essay-card">
+          <div>
+            <div class="essay-meta">
+              <span class="essay-badge">Suite Forense · Open Source</span>
+              <span class="essay-date">autopsy.com</span>
+            </div>
+            <div class="tool-header-row">
+              <div class="tool-logo-box">
+                <img src="./assets/tools/autopsy.svg" alt="Logo Autopsy" class="tool-logo-img" loading="lazy" decoding="async" />
+              </div>
+              <h3 class="essay-title">Autopsy</h3>
+            </div>
+            <p class="essay-desc">
+              Plataforma gráfica de análisis forense digital de código abierto construida sobre The Sleuth Kit. La utilizo para examinar imágenes de discos duros y dispositivos móviles, reconstruir líneas de tiempo de actividad, recuperar archivos eliminados, inspeccionar artefactos del registro y navegador, y extraer indicadores tras un incidente.
+            </p>
+          </div>
+          <div class="essay-footer">
+            <span class="essay-author">The Sleuth Kit / Análisis DFIR</span>
+            <a href="https://www.autopsy.com/" target="_blank" rel="noopener noreferrer" class="essay-link">
+              Sitio oficial ↗
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <div class="directory-empty-state" id="toolEmptyState" role="status" aria-live="polite">
+      No se encontraron herramientas con ese criterio. Prueba con otro término o vuelve a seleccionar «Todas».
+    </div>
+
+  </main>
+
+  <!-- Filtro y buscador interactivo de herramientas -->
+  <script>
+    (function () {
+      const filterBtns = document.querySelectorAll("#tool-filters .domain-tab-btn");
+      const sections = document.querySelectorAll(".tool-section");
+      const searchInput = document.getElementById("toolSearchInput");
+      const searchStatus = document.getElementById("toolSearchStatus");
+      const emptyState = document.getElementById("toolEmptyState");
+      const totalCards = document.querySelectorAll(".tool-section .essay-card").length;
+      let selectedCategory = "all";
+
+      function norm(str) {
+        return (str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      }
+
+      function applyFilters() {
+        const query = norm(searchInput ? searchInput.value.trim() : "");
+        let visibleTotal = 0;
+
+        sections.forEach((sec) => {
+          const catMatch = selectedCategory === "all" || sec.getAttribute("data-category") === selectedCategory;
+          let sectionVisible = 0;
+
+          sec.querySelectorAll(".essay-card").forEach((card) => {
+            const textMatch = !query || norm(card.textContent).includes(query);
+            const show = catMatch && textMatch;
+            card.style.display = show ? "" : "none";
+            if (show) sectionVisible++;
+          });
+
+          sec.style.display = sectionVisible > 0 ? "" : "none";
+          visibleTotal += sectionVisible;
+        });
+
+        if (searchStatus) {
+          searchStatus.textContent = "Mostrando " + visibleTotal + " de " + totalCards + " herramientas";
+        }
+        if (emptyState) {
+          emptyState.classList.toggle("is-visible", visibleTotal === 0);
+        }
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          selectedCategory = btn.getAttribute("data-filter");
+          applyFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener("input", applyFilters);
+      }
+    })();
+  </script>
+
+  <!-- Pie de Página -->
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-left">
+        <img src="./assets/logo.png" alt="Logo Brecha Informada" class="footer-logo" loading="lazy" decoding="async" />
+        <div>
+          <div class="footer-brand-name">Brecha Informada · Lic. Camilo Vásquez</div>
+          <div class="footer-brand-sub">Ingeniero y Licenciado en Ciberseguridad · Santiago de Chile</div>
+        </div>
+      </div>
+      <ul class="footer-links">
+        <li><a href="./index.html">Inicio</a></li>
+        <li><a href="./sobre-mi.html">Sobre mí</a></li>
+        <li><a href="./iso-27001.html">Normativas</a></li>
+        <li><a href="./recursos.html">Recursos</a></li>
+        <li><a href="./contacto.html">Contacto</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="./src/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bitcoin: Arquitectura Técnica, Filosofía Cypherpunk y Uso Actual | Brecha Informada</title>
+  <meta
+    name="description"
+    content="Análisis técnico y criptográfico de Bitcoin en Brecha Informada: origen Cypherpunk, SHA-256, modelo UTXO, firmas secp256k1/Schnorr, Halvings, Lightning Network, autocustodia y marco legal en Chile."
+  />
+  <link rel="canonical" href="https://brechainformada.com/bitcoin.html" />
+
+  <!-- Open Graph / LinkedIn / WhatsApp -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://brechainformada.com/bitcoin.html" />
+  <meta property="og:site_name" content="Brecha Informada" />
+  <meta property="og:locale" content="es_CL" />
+  <meta property="og:title" content="Bitcoin: Arquitectura Técnica, Filosofía Cypherpunk y Uso Actual | Brecha Informada" />
+  <meta property="og:description" content="Guía técnica sobre el protocolo Bitcoin: criptografía SHA-256 y curvas elípticas, consenso Proof of Work, emisión programada, Lightning Network y seguridad en autocustodia." />
+  <meta property="og:image" content="https://brechainformada.com/assets/logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Bitcoin: Arquitectura Técnica, Filosofía y Uso Actual | Brecha Informada" />
+  <meta name="twitter:description" content="Cómo funciona Bitcoin bajo el capó: criptografía, filosofía Cypherpunk, Halvings y seguridad de llaves privadas." />
+  <meta name="twitter:image" content="https://brechainformada.com/assets/logo.png" />
+
+  <!-- Fuentes: Space Grotesk + Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+
+  <!-- Barra de Navegación Superior -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="./index.html" class="brand">
+        <img src="./assets/logo.png" alt="Logo Brecha Informada" class="brand-mini-logo" />
+        <div class="brand-text-wrap">
+          <span class="brand-name">Brecha Informada</span>
+          <span class="brand-status">
+            <span class="status-dot"></span>
+            La información es poder
+          </span>
+        </div>
+      </a>
+
+      <nav aria-label="Navegación principal">
+        <ul class="nav-menu">
+          <li>
+            <a href="./index.html" class="nav-link">
+              <span class="nav-link-code">01.</span> Enfoque
+            </a>
+          </li>
+          <li class="nav-item-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger">
+              <span class="nav-link-code">02.</span> Sobre mí <span class="dropdown-caret">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu">
+              <li>
+                <a href="./sobre-mi.html" class="dropdown-link">
+                  <span class="dropdown-link-code">PERFIL &amp; TRAYECTORIA</span>
+                  <span class="dropdown-link-title">Carta de Presentación</span>
+                  <span class="dropdown-link-sub">Lic. Camilo Vásquez · Formación y experiencia</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./ensayos.html" class="dropdown-link">
+                  <span class="dropdown-link-code">PUBLICACIONES</span>
+                  <span class="dropdown-link-title">Artículos y Ensayos</span>
+                  <span class="dropdown-link-sub">Análisis en LinkedIn Pulse y columnas de opinión</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger">
+              <span class="nav-link-code">03.</span> Normativas <span class="dropdown-caret">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu">
+              <li>
+                <a href="./iso-27001.html" class="dropdown-link">
+                  <span class="dropdown-link-code">ESTÁNDAR INTERNACIONAL</span>
+                  <span class="dropdown-link-title">ISO 27.001:2022</span>
+                  <span class="dropdown-link-sub">Guía completa: Cláusulas 4–10 y 93 Controles</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./ley-21663.html" class="dropdown-link">
+                  <span class="dropdown-link-code">LEGISLACIÓN CHILENA</span>
+                  <span class="dropdown-link-title">Ley N° 21.663 (Ley Marco)</span>
+                  <span class="dropdown-link-sub">ANCI, Servicios Esenciales, OIV y reporte de incidentes</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./ley-21719.html" class="dropdown-link">
+                  <span class="dropdown-link-code">LEGISLACIÓN CHILENA</span>
+                  <span class="dropdown-link-title">Ley N° 21.719 (Datos Personales)</span>
+                  <span class="dropdown-link-sub">Derechos ARSOP+, Agencia de Datos y obligaciones</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./cis-controls.html" class="dropdown-link">
+                  <span class="dropdown-link-code">MARCO TÉCNICO</span>
+                  <span class="dropdown-link-title">CIS Controls v8</span>
+                  <span class="dropdown-link-sub">Los 18 controles críticos y grupos IG1, IG2 e IG3</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./nist-csf.html" class="dropdown-link">
+                  <span class="dropdown-link-code">MARCO DE GESTIÓN DE RIESGO</span>
+                  <span class="dropdown-link-title">NIST CSF 2.0</span>
+                  <span class="dropdown-link-sub">6 Funciones, Tiers y Perfiles: guía didáctica interactiva</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger">
+              <span class="nav-link-code">04.</span> Recursos <span class="dropdown-caret">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu">
+              <li>
+                <a href="./recursos.html" class="dropdown-link">
+                  <span class="dropdown-link-code">DIRECTORIO</span>
+                  <span class="dropdown-link-title">Sitios de Interés</span>
+                  <span class="dropdown-link-sub">Leyes chilenas, universidades, laboratorios y comunidad</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./herramientas.html" class="dropdown-link">
+                  <span class="dropdown-link-code">STACK TÉCNICO</span>
+                  <span class="dropdown-link-title">Herramientas de Trabajo</span>
+                  <span class="dropdown-link-sub">Utilidades que uso en el día a día para analizar y defender</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./costo-ciberseguridad.html" class="dropdown-link">
+                  <span class="dropdown-link-code">ANÁLISIS ECONÓMICO</span>
+                  <span class="dropdown-link-title">El Costo de la Ciberseguridad</span>
+                  <span class="dropdown-link-sub">Invertir en prevención vs. pagar rescates de ransomware</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger" style="color: var(--ivory-primary);">
+              <span class="nav-link-code">05.</span> Inversiones <span class="dropdown-caret">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu">
+              <li>
+                <a href="./interes-compuesto.html" class="dropdown-link">
+                  <span class="dropdown-link-code">BONUS // FINANZAS PERSONALES</span>
+                  <span class="dropdown-link-title">La Magia del Interés Compuesto</span>
+                  <span class="dropdown-link-sub">Curva exponencial, simulador de patrimonio y fuentes oficiales</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./bitcoin.html" class="dropdown-link" style="background: rgba(124, 1, 14, 0.22); border-color: var(--border-crimson);">
+                  <span class="dropdown-link-code">PROTOCOLO &amp; CRIPTOGRAFÍA</span>
+                  <span class="dropdown-link-title">Bitcoin: Técnica, Filosofía y Uso</span>
+                  <span class="dropdown-link-sub">Arquitectura SHA-256, origen Cypherpunk, Halving y autocustodia</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <a href="./contacto.html" class="nav-cta">Contacto →</a>
+    </div>
+  </header>
+
+  <!-- Hero Principal -->
+  <section class="iso-hero">
+    <!-- Subnavegación de la sección Bonus Inversiones -->
+    <div class="subpage-tabs" aria-label="Subsecciones de Inversiones">
+      <a href="./interes-compuesto.html" class="subpage-tab-link">01. La Magia del Interés Compuesto</a>
+      <a href="./bitcoin.html" class="subpage-tab-link active">02. Bitcoin: Técnica, Filosofía y Uso</a>
+    </div>
+
+    <div class="iso-hero-inner">
+      <div class="iso-breadcrumb">
+        <a href="./index.html">INICIO</a>
+        <span>/</span>
+        <span>05. BONUS: INVERSIONES</span>
+        <span>/</span>
+        <span style="color: var(--crimson-bright);">BITCOIN: TÉCNICA, FILOSOFÍA Y USO</span>
+      </div>
+
+      <h1 class="iso-title">
+        Bitcoin: <span>Arquitectura Criptográfica, Filosofía Cypherpunk y Uso Actual</span>
+      </h1>
+
+      <p class="iso-lead">
+        Reducir Bitcoin a la cotización de su precio en pantalla impide comprender por qué representa un hito en la historia de las ciencias de la computación y la seguridad de la información. Publicado el 31 de octubre de 2008 por Satoshi Nakamoto, el protocolo combinó funciones hash criptográficas, firmas digitales de curva elíptica, árboles de Merkle y redes par a par (P2P) para resolver por primera vez el problema del doble gasto sin depender de una autoridad central ni de terceros de confianza.
+      </p>
+
+      <!-- Tarjetas KPI con verificación directa -->
+      <div class="cost-kpi-grid" id="indicadores-btc">
+        <div class="cost-kpi-card kpi-amber">
+          <div>
+            <div class="cost-kpi-tag">SUMINISTRO MÁXIMO INMUTABLE</div>
+            <div class="cost-kpi-value val-amber">21.000.000 BTC</div>
+          </div>
+          <p class="cost-kpi-desc">
+            Límite matemático absoluto fijado en las reglas de consenso del protocolo. Más del 94% del suministro total ya ha sido emitido y ningún nodo acepta bloques que violen esta regla.
+          </p>
+          <a href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener noreferrer" class="cost-verify-link">
+            Verificar en Whitepaper original ↗
+          </a>
+        </div>
+
+        <div class="cost-kpi-card kpi-green">
+          <div>
+            <div class="cost-kpi-tag">ESTÁNDARES CRIPTOGRÁFICOS</div>
+            <div class="cost-kpi-value val-green">SHA-256</div>
+          </div>
+          <p class="cost-kpi-desc">
+            Utiliza SHA-256 (estándar NIST FIPS 180-4) para la Prueba de Trabajo y el enlace de bloques, junto con la curva elíptica secp256k1 (ECDSA y firmas Schnorr BIP-340) para autorizar transacciones.
+          </p>
+          <a href="https://csrc.nist.gov/pubs/fips/180-4/upd1/final" target="_blank" rel="noopener noreferrer" class="cost-verify-link">
+            Verificar estándar en NIST.gov ↗
+          </a>
+        </div>
+
+        <div class="cost-kpi-card">
+          <div>
+            <div class="cost-kpi-tag">EMISIÓN ACTUAL (ERA 5: 2024–2028)</div>
+            <div class="cost-kpi-value val-crimson">3,125 BTC</div>
+          </div>
+          <p class="cost-kpi-desc">
+            Recompensa actual por cada bloque minado (~10 minutos) tras el cuarto Halving de abril de 2024. La emisión se reduce a la mitad cada 210.000 bloques hasta extinguirse cerca del año 2140.
+          </p>
+          <a href="https://mempool.space/es/" target="_blank" rel="noopener noreferrer" class="cost-verify-link">
+            Verificar bloques en Mempool.space ↗
+          </a>
+        </div>
+
+        <div class="cost-kpi-card kpi-green">
+          <div>
+            <div class="cost-kpi-tag">UNIDADES DIVISIBLES (SATOSHIS)</div>
+            <div class="cost-kpi-value val-green">100.000.000</div>
+          </div>
+          <p class="cost-kpi-desc">
+            Cada Bitcoin es divisible en cien millones de unidades mínimas llamadas satoshis (1 sat = 0,00000001 BTC), lo que permite adquirir fracciones de cualquier monto o realizar micropagos.
+          </p>
+          <a href="https://github.com/bitcoin/bitcoin" target="_blank" rel="noopener noreferrer" class="cost-verify-link">
+            Verificar en código Bitcoin Core ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Layout con Sidebar y Contenido Principal -->
+  <div class="iso-layout" id="guideContainer" data-mode="both">
+
+    <!-- Sidebar de Navegación -->
+    <aside class="iso-sidebar" aria-label="Índice de la guía técnica de Bitcoin">
+      <div class="iso-toc-card">
+        <div class="iso-toc-title">ÍNDICE DEL PROTOCOLO</div>
+        <ul class="iso-toc-list">
+          <li><a href="#filosofia-cypherpunk" class="iso-toc-link"><span>01</span> Filosofía y Origen Cypherpunk</a></li>
+          <li><a href="#arquitectura-tecnica" class="iso-toc-link"><span>02</span> Arquitectura Criptográfica</a></li>
+          <li><a href="#emision-halving" class="iso-toc-link"><span>03</span> Escasez y Curva de Halvings</a></li>
+          <li><a href="#uso-actual" class="iso-toc-link"><span>04</span> Cómo se Usa Hoy en Día</a></li>
+          <li><a href="#seguridad-autocustodia" class="iso-toc-link"><span>05</span> Ciberseguridad y Autocustodia</a></li>
+          <li><a href="#fuentes-bitcoin" class="iso-toc-link"><span>06</span> Fuentes y Verificación</a></li>
+        </ul>
+      </div>
+
+      <div class="iso-toc-card" style="margin-top: 1rem;">
+        <div class="iso-toc-title">PRINCIPIO DE AUDITORÍA</div>
+        <p style="font-size: 0.82rem; color: var(--ivory-muted); line-height: 1.55;">
+          El lema técnico de Bitcoin es "Don't trust, verify" (No confíes, verifica): cualquier usuario con un nodo propio puede auditar cada transacción desde el Bloque 0 de 2009.
+        </p>
+        <div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border-subtle); font-family: var(--font-mono); font-size: 0.73rem; color: #FBBF24;">
+          1 BTC = 100.000.000 satoshis
+        </div>
+      </div>
+    </aside>
+
+    <!-- Contenido Principal -->
+    <main class="iso-content">
+
+      <!-- Barra de modo de lectura e impresión -->
+      <div class="perspective-toolbar">
+        <div class="toolbar-label">
+          <strong>ENFOQUE DE LECTURA:</strong> Alterna la ingeniería de protocolo/criptografía y la visión económica/práctica.
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+          <div class="mode-buttons" role="group" aria-label="Selector de modo de lectura">
+            <button type="button" class="mode-btn" data-set-mode="specialist">Ingeniería / Criptografía</button>
+            <button type="button" class="mode-btn" data-set-mode="executive">Filosofía / Uso Práctico</button>
+            <button type="button" class="mode-btn active" data-set-mode="both">Comparar Ambos</button>
+          </div>
+          <button type="button" class="btn-print-guide" onclick="window.print()" title="Imprimir o guardar este informe en PDF">
+            🖨️ Imprimir / PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- SECCIÓN 1: FILOSOFÍA Y ORIGEN CYPHERPUNK -->
+      <section class="iso-section-block" id="filosofia-cypherpunk">
+        <div class="iso-section-header">
+          <span class="iso-section-code">SECCIÓN 01 // FILOSOFÍA Y RAÍCES HISTÓRICAS</span>
+          <h2 class="iso-section-heading">De los Cypherpunks al Bloque Génesis: Por Qué Nació Bitcoin</h2>
+        </div>
+
+        <p class="iso-section-intro">
+          Bitcoin no apareció de la nada en 2008. Fue la culminación de más de dos décadas de investigación en criptografía aplicada y sistemas distribuidos impulsada por el movimiento Cypherpunk, una comunidad de matemáticos, informáticos y defensores de la privacidad que buscaban construir dinero digital tan libre de intermediarios como el efectivo físico.
+        </p>
+
+        <!-- Cuadro del Mensaje del Bloque Génesis -->
+        <div class="formula-showcase">
+          <div class="formula-eq" style="font-size: clamp(0.82rem, 1.35vw, 1.02rem); white-space: normal;">
+            <span>Bloque #0 (03/Ene/2009):</span> "The Times 03/Jan/2009 Chancellor on brink of second bailout for banks"
+          </div>
+          <div class="formula-vars">
+            <div><span class="formula-var-code">Propósito Técnico:</span> Prueba criptográfica de que el primer bloque no fue pre-minado antes del 3 de enero de 2009.</div>
+            <div><span class="formula-var-code">Propósito Filosófico:</span> Crítica directa al rescate de la banca privada y a la devaluación de las monedas fiduciarias durante la crisis de 2008.</div>
+          </div>
+        </div>
+
+        <div class="clause-grid">
+          <article class="clause-card">
+            <div class="clause-header">
+              <div class="clause-Title-wrap">
+                <span class="clause-number">PRECURSORES TÉCNICOS (1983–2005)</span>
+                <h3 class="clause-title">Los cinco ladrillos criptográficos que precedieron a Satoshi Nakamoto</h3>
+              </div>
+              <span class="clause-tag">Historia de la Criptografía</span>
+            </div>
+            <div class="perspectives-grid">
+              <div class="perspective-box box-specialist">
+                <div class="perspective-label">Enfoque Ingeniería / Criptografía</div>
+                <p class="perspective-text">
+                  Los intentos previos de dinero digital fallaban porque dependían de un servidor central para evitar que un usuario copiara y gastara dos veces el mismo archivo digital (doble gasto). Satoshi integró piezas ya probadas: los árboles de Merkle de Ralph Merkle (1979), el sellado de tiempo criptográfico de Haber y Stornetta (1991), la Prueba de Trabajo Hashcash de Adam Back (1997), las propuestas de registro distribuido b-money de Wei Dai (1998) y Bit Gold de Nick Szabo (2005), y las pruebas de trabajo reutilizables (RPOW) de Hal Finney (2004).
+                </p>
+              </div>
+              <div class="perspective-box box-executive">
+                <div class="perspective-label">Enfoque Filosofía / Economía</div>
+                <p class="perspective-text">
+                  En su manifiesto de 1993, Eric Hughes escribió que la privacidad en una sociedad abierta requiere sistemas de transacciones electrónicas donde las personas revelen su identidad solo cuando sea necesario, y que los Cypherpunks no piden privacidad mediante leyes sino que escriben código. La filosofía de Bitcoin sustituye la confianza ciega en directores de bancos o políticos ("confía en nosotros, no imprimiremos de más") por reglas matemáticas públicas y auditables en código abierto.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2: ARQUITECTURA TÉCNICA Y CRIPTOGRÁFICA -->
+      <section class="iso-section-block" id="arquitectura-tecnica">
+        <div class="iso-section-header">
+          <span class="iso-section-code">SECCIÓN 02 // INGENIERÍA DEL PROTOCOLO</span>
+          <h2 class="iso-section-heading">Arquitectura Técnica: ¿Cómo Funciona Bitcoin Bajo el Capó?</h2>
+        </div>
+
+        <p class="iso-section-intro">
+          Desde la perspectiva de la seguridad informática, Bitcoin es una máquina de estados replicada y determinista. La integridad del libro contable descansa en cuatro mecanismos que operan sin intervención humana: encadenamiento por hash SHA-256, modelo contable UTXO, criptografía de curva elíptica y validación independiente por nodos completos.
+        </p>
+
+        <!-- Gráfico 1: Diagrama Vectorial SVG de Encadenamiento de Bloques y Árbol de Merkle -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-card-title">Gráfico 1: Estructura Interna de la Cadena de Bloques (Cabecera de 80 Bytes, SHA-256 y Árbol de Merkle)</div>
+              <div class="chart-card-sub">Por qué alterar una sola transacción histórica invalida matemáticamente todos los bloques posteriores.</div>
+            </div>
+            <a href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener noreferrer" class="chart-source-pill">
+              Fuente: Whitepaper Secciones 3 a 7 ↗
+            </a>
+          </div>
+
+          <div class="growth-svg-container">
+            <svg class="growth-svg" viewBox="0 0 760 270" role="img" aria-label="Diagrama técnico de bloques de Bitcoin enlazados mediante hash SHA-256">
+              <!-- Bloque N-1 -->
+              <rect x="20" y="25" width="210" height="220" rx="8" fill="#10141D" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" />
+              <text x="125" y="48" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">BLOQUE #N-1</text>
+              <line x1="35" y1="58" x2="215" y2="58" stroke="rgba(255,255,255,0.1)" />
+
+              <rect x="35" y="68" width="180" height="32" rx="4" fill="#090B10" stroke="rgba(255,255,255,0.1)" />
+              <text x="45" y="88" fill="#CBD5E1" font-family="JetBrains Mono, monospace" font-size="9.5">Prev_Hash: 000000...8a2f</text>
+
+              <rect x="35" y="108" width="180" height="32" rx="4" fill="#090B10" stroke="rgba(255,255,255,0.1)" />
+              <text x="45" y="128" fill="#FBBF24" font-family="JetBrains Mono, monospace" font-size="9.5">Merkle_Root: 7f9c...41b0</text>
+
+              <rect x="35" y="148" width="180" height="32" rx="4" fill="#090B10" stroke="rgba(255,255,255,0.1)" />
+              <text x="45" y="168" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="9.5">Time + Bits + Nonce (PoW)</text>
+
+              <rect x="35" y="192" width="180" height="38" rx="4" fill="rgba(16,185,129,0.12)" stroke="#10B981" />
+              <text x="125" y="209" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" text-anchor="middle">SHA-256(SHA-256(Header))</text>
+              <text x="125" y="222" fill="#FBF6EB" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">Hash: 000000000000...3c9e</text>
+
+              <!-- Flecha criptográfica Bloque N-1 -> Bloque N -->
+              <path d="M 215 211 L 250 211 L 250 84 L 285 84" fill="none" stroke="#10B981" stroke-width="2.2" stroke-dasharray="4 3" />
+              <polygon points="285,84 277,79 277,89" fill="#10B981" />
+
+              <!-- Bloque N -->
+              <rect x="275" y="25" width="210" height="220" rx="8" fill="#10141D" stroke="#D91E36" stroke-width="1.8" />
+              <text x="380" y="48" fill="#FBF6EB" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">BLOQUE #N (ACTUAL)</text>
+              <line x1="290" y1="58" x2="470" y2="58" stroke="rgba(255,255,255,0.1)" />
+
+              <rect x="290" y="68" width="180" height="32" rx="4" fill="rgba(16,185,129,0.1)" stroke="#10B981" />
+              <text x="300" y="88" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="9.5">Prev_Hash: 000000...3c9e</text>
+
+              <rect x="290" y="108" width="180" height="32" rx="4" fill="rgba(245,158,11,0.12)" stroke="#F59E0B" />
+              <text x="300" y="128" fill="#FBBF24" font-family="JetBrains Mono, monospace" font-size="9.5">Merkle_Root: e4a1...99d2</text>
+
+              <rect x="290" y="148" width="180" height="32" rx="4" fill="#090B10" stroke="rgba(255,255,255,0.1)" />
+              <text x="300" y="168" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="9.5">Time + Bits + Nonce (PoW)</text>
+
+              <rect x="290" y="192" width="180" height="38" rx="4" fill="rgba(217,30,54,0.18)" stroke="#D91E36" />
+              <text x="380" y="209" fill="#FBF6EB" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" text-anchor="middle">Hash &lt; Objetivo Dificultad</text>
+              <text x="380" y="222" fill="#F87171" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">Hash: 000000000000...91a4</text>
+
+              <!-- Flecha hacia Árbol de Merkle de Transacciones -->
+              <path d="M 470 124 L 520 124" fill="none" stroke="#F59E0B" stroke-width="2" />
+              <polygon points="520,124 512,119 512,129" fill="#F59E0B" />
+
+              <!-- Caja de Árbol de Merkle y UTXOs -->
+              <rect x="525" y="25" width="215" height="220" rx="8" fill="#10141D" stroke="rgba(245,158,11,0.45)" stroke-width="1.5" />
+              <text x="632" y="48" fill="#FBBF24" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" text-anchor="middle">ÁRBOL DE MERKLE (~3.500 TXs)</text>
+              <line x1="540" y1="58" x2="725" y2="58" stroke="rgba(255,255,255,0.1)" />
+
+              <rect x="575" y="72" width="115" height="28" rx="4" fill="rgba(245,158,11,0.15)" stroke="#F59E0B" />
+              <text x="632" y="90" fill="#FBBF24" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">Raíz: e4a1...99d2</text>
+
+              <line x1="610" y1="100" x2="580" y2="125" stroke="#94A3B8" stroke-width="1.5" />
+              <line x1="655" y1="100" x2="685" y2="125" stroke="#94A3B8" stroke-width="1.5" />
+
+              <rect x="542" y="125" width="80" height="26" rx="4" fill="#090B10" stroke="rgba(255,255,255,0.15)" />
+              <text x="582" y="142" fill="#CBD5E1" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">Hash(AB)</text>
+
+              <rect x="642" y="125" width="80" height="26" rx="4" fill="#090B10" stroke="rgba(255,255,255,0.15)" />
+              <text x="682" y="142" fill="#CBD5E1" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">Hash(CD)</text>
+
+              <line x1="565" y1="151" x2="555" y2="178" stroke="#64748B" stroke-width="1.2" />
+              <line x1="600" y1="151" x2="610" y2="178" stroke="#64748B" stroke-width="1.2" />
+              <line x1="665" y1="151" x2="655" y2="178" stroke="#64748B" stroke-width="1.2" />
+              <line x1="700" y1="151" x2="710" y2="178" stroke="#64748B" stroke-width="1.2" />
+
+              <rect x="537" y="178" width="40" height="24" rx="3" fill="#090B10" stroke="#34D399" />
+              <text x="557" y="194" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">TX A</text>
+
+              <rect x="585" y="178" width="40" height="24" rx="3" fill="#090B10" stroke="#34D399" />
+              <text x="605" y="194" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">TX B</text>
+
+              <rect x="638" y="178" width="40" height="24" rx="3" fill="#090B10" stroke="#34D399" />
+              <text x="658" y="194" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">TX C</text>
+
+              <rect x="686" y="178" width="40" height="24" rx="3" fill="#090B10" stroke="#34D399" />
+              <text x="706" y="194" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">TX D</text>
+
+              <text x="632" y="225" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">Firmadas con secp256k1 / Schnorr</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Los 4 Pilares Técnicos -->
+        <div class="clause-grid">
+          <article class="clause-card">
+            <div class="clause-header">
+              <div class="clause-Title-wrap">
+                <span class="clause-number">PILAR 01 // CONTABILIDAD CRIPTOGRÁFICA</span>
+                <h3 class="clause-title">El Modelo UTXO (Unspent Transaction Output) frente a las bases de datos bancarias</h3>
+              </div>
+              <span class="clause-tag">Integridad de Datos</span>
+            </div>
+            <div class="perspectives-grid">
+              <div class="perspective-box box-specialist">
+                <div class="perspective-label">Enfoque Ingeniería / Criptografía</div>
+                <p class="perspective-text">
+                  En el protocolo Bitcoin no existen "cuentas" con un campo numérico de saldo como en una base de datos relacional. El estado global de la red es el conjunto de salidas de transacción no gastadas (UTXO Set). Cada transacción consume uno o más UTXOs previos como entradas (presentando un ScriptSig o Witness con la firma digital válida que satisface el ScriptPubKey) y crea nuevos UTXOs como salidas. Esto permite verificar en paralelo si una moneda existe y evita condiciones de carrera.
+                </p>
+              </div>
+              <div class="perspective-box box-executive">
+                <div class="perspective-label">Enfoque Filosofía / Uso Práctico</div>
+                <p class="perspective-text">
+                  Funciona exactamente igual que pagar con billetes físicos o lingotes de oro: si tienes un UTXO de 1 BTC y quieres pagar 0,2 BTC a un proveedor, la transacción destruye el billete de 1 BTC y genera dos billetes nuevos: uno de 0,2 BTC para el destinatario y otro de 0,8 BTC de vuelto hacia tu propia billetera (menos la comisión de red). Tu billetera simplemente suma todos los "billetes digitales" que tus llaves privadas pueden desbloquear.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="clause-card">
+            <div class="clause-header">
+              <div class="clause-Title-wrap">
+                <span class="clause-number">PILAR 02 // CURVAS ELÍPTICAS Y BIPs</span>
+                <h3 class="clause-title">Claves Privadas de 256 bits, Curva secp256k1, Taproot (Schnorr) y Semillas BIP-39</h3>
+              </div>
+              <span class="clause-tag">Propiedad Soberana</span>
+            </div>
+            <div class="perspectives-grid">
+              <div class="perspective-box box-specialist">
+                <div class="perspective-label">Enfoque Ingeniería / Criptografía</div>
+                <p class="perspective-text">
+                  Una clave privada es un entero aleatorio de 256 bits (entre 1 y ~1,15 × 10⁷⁷). Mediante multiplicación escalar sobre la curva elíptica secp256k1 (K = k · G, donde G es el punto generador), se obtiene la clave pública K en un solo sentido irreversible (problema del logaritmo discreto en curvas elípticas, ECDLP). Desde la actualización Taproot (BIP-340/341/342 en noviembre de 2021), Bitcoin soporta firmas Schnorr, que son lineales y permiten agregar múltiples firmas (MuSig2) en una sola firma indistinguible en la cadena.
+                </p>
+              </div>
+              <div class="perspective-box box-executive">
+                <div class="perspective-label">Enfoque Filosofía / Uso Práctico</div>
+                <p class="perspective-text">
+                  Para que las personas no tengan que respaldar cadenas binarias o hexadecimales propensas a errores, el estándar BIP-39 codifica la entropía de tu clave maestra en una frase mnemónica de 12 o 24 palabras en inglés o español. A partir de esas 12 o 24 palabras (junto al estándar jerárquico BIP-32/BIP-84), cualquier billetera compatible puede regenerar millones de direcciones receptoras distintas sin depender de la empresa que fabricó tu dispositivo.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="clause-card">
+            <div class="clause-header">
+              <div class="clause-Title-wrap">
+                <span class="clause-number">PILAR 03 // PRUEBA DE TRABAJO Y CONSENSO</span>
+                <h3 class="clause-title">Proof of Work (SHA-256d), Ajuste de Dificultad y el Rol de los Nodos Completos</h3>
+              </div>
+              <span class="clause-tag">Seguridad de Red</span>
+            </div>
+            <div class="perspectives-grid">
+              <div class="perspective-box box-specialist">
+                <div class="perspective-label">Enfoque Ingeniería / Criptografía</div>
+                <p class="perspective-text">
+                  Para proponer un bloque válido, los equipos ASIC de minería ejecutan doble SHA-256 sobre la cabecera de 80 bytes variando el campo Nonce y el ExtraNonce hasta hallar un resumen criptográfico numéricamente inferior al objetivo de dificultad actual (Target). Cada 2.016 bloques (~14 días), todos los nodos recalibran automáticamente ese objetivo según el tiempo real que tomó minarlos, manteniendo el promedio en 10 minutos por bloque sin importar cuántos millones de terahashes entren o salgan de la red.
+                </p>
+              </div>
+              <div class="perspective-box box-executive">
+                <div class="perspective-label">Enfoque Filosofía / Uso Práctico</div>
+                <p class="perspective-text">
+                  La Prueba de Trabajo ancla el mundo digital al mundo físico: impide que alguien falsifique votos creando millones de identidades virtuales gratis (ataque Sybil) porque cada intento exige gastar electricidad real. Además, los mineros no son dueños de las reglas: decenas de miles de usuarios corren Nodos Completos (Bitcoin Core) en computadores domésticos o Raspberry Pi que verifican cada bloque. Si un minero intenta crear más monedas de las permitidas, los nodos descartan su bloque automáticamente.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 3: EMISIÓN MONETARIA Y HALVINGS -->
+      <section class="iso-section-block" id="emision-halving">
+        <div class="iso-section-header">
+          <span class="iso-section-code">SECCIÓN 03 // POLÍTICA MONETARIA ALGORÍTMICA</span>
+          <h2 class="iso-section-heading">La Curva de Emisión y los Halvings: Escasez Verificable</h2>
+        </div>
+
+        <p class="iso-section-intro">
+          A diferencia de las divisas tradicionales, cuya oferta monetaria depende de las decisiones de los bancos centrales, o de materias primas como el oro, cuya extracción aumenta cuando sube el precio, Bitcoin posee una oferta inelástica: aunque la demanda o el poder de minado se multipliquen por diez, la cantidad de nuevos bitcoins creados por día no puede aumentar.
+        </p>
+
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-card-title">Gráfico 2: Reducción Programada de Emisión por Bloque (Halvings cada 210.000 Bloques)</div>
+              <div class="chart-card-sub">Evolución del subsidio por bloque desde los 50 BTC iniciales en 2009 hasta los 3,125 BTC actuales.</div>
+            </div>
+            <a href="https://github.com/bitcoin/bitcoin/blob/master/src/validation.cpp" target="_blank" rel="noopener noreferrer" class="chart-source-pill">
+              Función: GetBlockSubsidy() en C++ ↗
+            </a>
+          </div>
+
+          <div class="bar-chart-list">
+            <div class="bar-row">
+              <div class="bar-label-line">
+                <span class="bar-title">Era 1 (Ene 2009 – Nov 2012 · Bloques 0 a 209.999)</span>
+                <span class="bar-amount">50,0 BTC por bloque</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill fill-slate" style="width: 100%;">10.500.000 BTC emitidos (50% del total en los primeros 4 años)</div>
+              </div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-label-line">
+                <span class="bar-title">Era 2: 1° Halving (Nov 2012 – Jul 2016 · Bloques 210.000 a 419.999)</span>
+                <span class="bar-amount">25,0 BTC por bloque</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill fill-amber" style="width: 55%;">15.750.000 BTC acumulados (75% del suministro total)</div>
+              </div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-label-line">
+                <span class="bar-title">Era 3: 2° Halving (Jul 2016 – May 2020 · Bloques 420.000 a 629.999)</span>
+                <span class="bar-amount">12,5 BTC por bloque</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill fill-amber" style="width: 35%;">18.375.000 BTC acumulados (87,5% del suministro total)</div>
+              </div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-label-line">
+                <span class="bar-title">Era 4: 3° Halving (May 2020 – Abr 2024 · Bloques 630.000 a 839.999)</span>
+                <span class="bar-amount">6,25 BTC por bloque</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill fill-green" style="width: 22%;">19.687.500 BTC acumulados (93,75% del suministro total)</div>
+              </div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-label-line">
+                <span class="bar-title">Era 5 Actual: 4° Halving (Abr 2024 – ~2028 · Bloques 840.000 a 1.049.999)</span>
+                <span class="bar-amount" style="color: #34D399;">3,125 BTC por bloque (~450 BTC/día)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill fill-crimson" style="width: 14%;">Inflación anual ~0,83% (Inferior al crecimiento anual del stock de oro)</div>
+              </div>
+              <div class="bar-note">
+                En el próximo Halving (estimado para 2028 en el bloque 1.050.000), la recompensa bajará a 1,5625 BTC por bloque, momento en que el 96,875% de todos los bitcoins ya estará en circulación.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 4: CÓMO SE USA BITCOIN HOY EN DÍA -->
+      <section class="iso-section-block" id="uso-actual">
+        <div class="iso-section-header">
+          <span class="iso-section-code">SECCIÓN 04 // ADOPCIÓN Y ARQUITECTURA EN CAPAS</span>
+          <h2 class="iso-section-heading">¿Cómo se Usa Bitcoin Hoy en Día? De la Capa Base a Lightning Network</h2>
+        </div>
+
+        <p class="iso-section-intro">
+          Tal como Internet no transmite videos en 4K directamente sobre la capa física sino que divide funciones en capas (TCP/IP, HTTP, aplicaciones), Bitcoin evolucionó hacia una arquitectura modular donde la cadena principal actúa como capa de liquidación final de alta seguridad y las capas superiores procesan pagos cotidianos instantáneos.
+        </p>
+
+        <div class="iso-table-wrap">
+          <table class="iso-table">
+            <thead>
+              <tr>
+                <th>Caso de Uso Actual</th>
+                <th>Capa Tecnológica</th>
+                <th>Cómo Funciona en la Práctica</th>
+                <th>Ejemplos Verificables</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1. Reserva de Valor y Tesorería ("Oro Digital")</td>
+                <td>Capa 1 (On-Chain Bitcoin Mainnet)</td>
+                <td>Resguardo de patrimonio personal, corporativo e institucional de largo plazo frente a la devaluación monetaria, con custodia directa o mediante vehículos regulados.</td>
+                <td>Autocustodia en Hardware Wallets, reservas corporativas y ETFs al contado aprobados por la SEC en 2024.</td>
+              </tr>
+              <tr>
+                <td>2. Liquidación Internacional y Remesas sin Fronteras</td>
+                <td>Capa 1 (On-Chain) y Capa 2 (Lightning)</td>
+                <td>Transferencia de valor las 24 horas de los 365 días del año entre cualquier par de países sin bancos corresponsales, horarios de corte ni retenciones de días hábiles.</td>
+                <td>Liquidación final de millones de dólares en 10–60 minutos por pocos dólares de comisión minera.</td>
+              </tr>
+              <tr>
+                <td>3. Pagos Instantáneos y Comercio Diario</td>
+                <td>Capa 2: Lightning Network (BOLT / HTLC)</td>
+                <td>Red de canales de pago bidireccionales respaldados por transacciones multifirma reales de Bitcoin que permite enviar desde 1 satoshi en milisegundos casi sin costo.</td>
+                <td>Pagos con código QR en comercios, propinas digitales, micropagos por segundo en streaming y recargas móviles.</td>
+              </tr>
+              <tr>
+                <td>4. Protección de Derechos Humanos y Ahorro bajo Inflación Extrema</td>
+                <td>Billeteras No Custodiales (BIP-39 / P2P)</td>
+                <td>Ciudadanos en economías con hiperinflación, controles cambiarios severos o congelamiento bancario utilizan Bitcoin para preservar sus ahorros y trasladar su patrimonio cruzando fronteras solo con sus 12 palabras.</td>
+                <td>Adopción de base en economías emergentes de América Latina, África y Asia documentada por informes globales.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 5: CIBERSEGURIDAD Y AUTOCUSTODIA -->
+      <section class="iso-section-block" id="seguridad-autocustodia">
+        <div class="iso-section-header">
+          <span class="iso-section-code">SECCIÓN 05 // SEGURIDAD DE LLAVES PRIVADAS Y MARCO EN CHILE</span>
+          <h2 class="iso-section-heading">Ciberseguridad Aplicada: Autocustodia, Hardware Wallets y Ley Fintec en Chile</h2>
+        </div>
+
+        <p class="iso-section-intro">
+          El protocolo criptográfico de Bitcoin nunca ha sido vulnerado en su capa de consenso, pero los usuarios y empresas pierden fondos cuando descuidan la gestión de sus llaves privadas o delegan la custodia en plataformas sin respaldos auditados.
+        </p>
+
+        <div class="clause-grid">
+          <article class="clause-card">
+            <div class="clause-header">
+              <div class="clause-Title-wrap">
+                <span class="clause-number">BUENAS PRÁCTICAS DE SEGURIDAD</span>
+                <h3 class="clause-title">"Not your keys, not your coins": Custodia en Exchange vs. Almacenamiento en Frío</h3>
+              </div>
+              <span class="clause-tag">Gestión de Claves</span>
+            </div>
+            <div class="perspectives-grid">
+              <div class="perspective-box box-specialist">
+                <div class="perspective-label">Enfoque Ingeniería / Ciberseguridad</div>
+                <p class="perspective-text">
+                  Dejar fondos de largo plazo en un exchange centralizado implica asumir riesgo de contraparte: tú no posees ningún UTXO en la blockchain, sino un pagaré interno en la base de datos de la empresa. Para montos relevantes se debe utilizar una Hardware Wallet (dispositivo dedicado con chip de elemento seguro o air-gapped que firma transacciones sin que la clave privada salga jamás hacia el computador conectado a Internet), respaldar las 12 o 24 palabras BIP-39 en soporte físico (papel o acero grabado, nunca en fotos, nube ni gestores de texto), añadir una Passphrase opcional (BIP-39 25th word) y considerar esquemas Multifirma (2-de-3) para eliminar puntos únicos de falla.
+                </p>
+              </div>
+              <div class="perspective-box box-executive">
+                <div class="perspective-label">Enfoque Legal y Regulatorio en Chile</div>
+                <p class="perspective-text">
+                  En Chile, la Ley N° 21.521 (Ley Fintec, promulgada en enero de 2023) incorporó formalmente a los criptoactivos (definidos como activos digitales o representaciones digitales de valor) dentro del perímetro regulatorio de la Comisión para el Mercado Financiero (CMF) respecto de las plataformas de transacción, custodia e intermediación que operan en el país. A su vez, el Servicio de Impuestos Internos (SII) grava el mayor valor (ganancia de capital entre el costo de adquisición reajustado y el precio de venta) en el Impuesto Global Complementario o de Primera Categoría cuando se enajenan criptoactivos.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 6: FUENTES TÉCNICAS Y LEGALES VERIFICABLES -->
+      <section class="iso-section-block" id="fuentes-bitcoin">
+        <div class="iso-section-header">
+          <span class="iso-section-code">SECCIÓN 06 // TRANSPARENCIA Y VERIFICACIÓN</span>
+          <h2 class="iso-section-heading">Documentos Primarios y Portales para Auditar el Protocolo</h2>
+        </div>
+
+        <p class="iso-section-intro">
+          Todas las especificaciones técnicas, estándares criptográficos y normas legales citadas en esta guía pueden verificarse directamente en sus repositorios y documentos oficiales:
+        </p>
+
+        <div class="iso-table-wrap">
+          <table class="iso-table">
+            <thead>
+              <tr>
+                <th>Autor / Institución</th>
+                <th>Documento o Repositorio Oficial</th>
+                <th>Qué Puedes Verificar en la Fuente</th>
+                <th>Enlace de Verificación</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Satoshi Nakamoto (2008)</td>
+                <td>Bitcoin: A Peer-to-Peer Electronic Cash System (Whitepaper Original)</td>
+                <td>Las 9 páginas originales con el diseño de transacciones por firmas digitales, servidor de marcas de tiempo, Proof of Work, incentivos y árboles de Merkle.</td>
+                <td>
+                  <a href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener noreferrer" class="btn-contact" style="display: inline-block; font-size: 0.75rem; padding: 0.35rem 0.7rem;">
+                    Leer Whitepaper PDF ↗
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <td>Bitcoin Core Project</td>
+                <td>Repositorio Oficial del Código Fuente en C++ y Estándares BIPs</td>
+                <td>Código abierto auditable de las reglas de consenso, validación de bloques, curva secp256k1 y propuestas de mejora (BIP-32, BIP-39, BIP-340 Taproot).</td>
+                <td>
+                  <a href="https://github.com/bitcoin/bitcoin" target="_blank" rel="noopener noreferrer" class="btn-contact" style="display: inline-block; font-size: 0.75rem; padding: 0.35rem 0.7rem;">
+                    Verificar en GitHub ↗
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <td>Mempool Open Source Project</td>
+                <td>Mempool.space · Explorador de Bloques, Comisiones y Minería en Vivo</td>
+                <td>Inspección en vivo del estado de la red, bloques minados, progreso del próximo Halving, hashrate global, dificultad y capacidad de Lightning Network.</td>
+                <td>
+                  <a href="https://mempool.space/es/" target="_blank" rel="noopener noreferrer" class="btn-contact" style="display: inline-block; font-size: 0.75rem; padding: 0.35rem 0.7rem;">
+                    Ver red en Mempool ↗
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <td>National Institute of Standards and Technology (NIST)</td>
+                <td>FIPS PUB 180-4 · Secure Hash Standard (SHS / SHA-256)</td>
+                <td>Especificación matemática oficial de la función hash criptográfica SHA-256 utilizada por Bitcoin en el minado y direccionamiento.</td>
+                <td>
+                  <a href="https://csrc.nist.gov/pubs/fips/180-4/upd1/final" target="_blank" rel="noopener noreferrer" class="btn-contact" style="display: inline-block; font-size: 0.75rem; padding: 0.35rem 0.7rem;">
+                    Verificar en NIST.gov ↗
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <td>Joseph Poon &amp; Thaddeus Dryja</td>
+                <td>The Bitcoin Lightning Network: Scalable Off-Chain Instant Payments</td>
+                <td>Especificación técnica de la Capa 2 de Bitcoin para pagos instantáneos mediante canales de pago y contratos HTLC.</td>
+                <td>
+                  <a href="https://lightning.network/" target="_blank" rel="noopener noreferrer" class="btn-contact" style="display: inline-block; font-size: 0.75rem; padding: 0.35rem 0.7rem;">
+                    Verificar en Lightning.network ↗
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <td>Biblioteca del Congreso Nacional de Chile (BCN)</td>
+                <td>Ley N° 21.521 (Ley Fintec · Promulgada en 2023)</td>
+                <td>Marco legal chileno que regula los servicios financieros tecnológicos, plataformas de custodia e intercambio de activos digitales bajo supervisión de la CMF.</td>
+                <td>
+                  <a href="https://www.bcn.cl/leychile/navegar?idNorma=1187323" target="_blank" rel="noopener noreferrer" class="btn-contact" style="display: inline-block; font-size: 0.75rem; padding: 0.35rem 0.7rem;">
+                    Verificar en BCN.cl ↗
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Pie de Página -->
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-left">
+        <img src="./assets/logo.png" alt="Logo Brecha Informada" class="footer-logo" loading="lazy" decoding="async" />
+        <div>
+          <div class="footer-brand-name">Brecha Informada · Lic. Camilo Vásquez</div>
+          <div class="footer-brand-sub">Ingeniero y Licenciado en Ciberseguridad · Santiago de Chile</div>
+        </div>
+      </div>
+      <ul class="footer-links">
+        <li><a href="./index.html">Inicio</a></li>
+        <li><a href="./sobre-mi.html">Sobre mí</a></li>
+        <li><a href="./iso-27001.html">Normativas</a></li>
+        <li><a href="./recursos.html">Recursos</a></li>
+        <li><a href="./contacto.html">Contacto</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Script: Selector de Modo (Ingeniería / Filosofía / Ambos) -->
+  <script>
+    (function () {
+      const guideContainer = document.getElementById('guideContainer');
+      const modeBtns = document.querySelectorAll('.mode-btn');
+
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-set-mode');
+          guideContainer.setAttribute('data-mode', mode);
+          modeBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
+      });
+    })();
+  </script>
+
+  <script src="./src/site.js" defer></script>
+</body>
+</html>

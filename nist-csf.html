@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NIST Cybersecurity Framework 2.0: Guía Didáctica Interactiva | Brecha Informada</title>
+  <meta
+    name="description"
+    content="Guía didáctica del NIST Cybersecurity Framework (CSF) 2.0: rueda interactiva de las 6 Funciones, 22 Categorías y 106 Subcategorías, un incidente contado paso a paso, Tiers, Perfiles Organizacionales y autoevaluación con enfoque Especialista y Ejecutivo."
+  />
+  <link rel="canonical" href="https://brechainformada.com/nist-csf.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://brechainformada.com/nist-csf.html" />
+  <meta property="og:site_name" content="Brecha Informada" />
+  <meta property="og:locale" content="es_CL" />
+  <meta property="og:title" content="NIST CSF 2.0: Guía Didáctica Interactiva | Brecha Informada" />
+  <meta property="og:description" content="Rueda interactiva de Funciones, historia de un incidente, Tiers y Perfil Actual vs. Objetivo. Basada en NIST CSWP 29." />
+  <meta property="og:image" content="https://brechainformada.com/assets/logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NIST CSF 2.0: Guía Didáctica Interactiva | Brecha Informada" />
+  <meta name="twitter:description" content="Las 6 Funciones del CSF 2.0 explicadas para especialistas y para el directorio." />
+  <meta name="twitter:image" content="https://brechainformada.com/assets/logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+
+  <!-- Barra de Navegación Superior -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="./index.html" class="brand">
+        <img src="./assets/logo.png" alt="Logo Brecha Informada" class="brand-mini-logo" />
+        <div class="brand-text-wrap">
+          <span class="brand-name">Brecha Informada</span>
+          <span class="brand-status">
+            <span class="status-dot"></span>
+            La información es poder
+          </span>
+        </div>
+      </a>
+
+      <nav aria-label="Navegación principal">
+        <ul class="nav-menu">
+          <li>
+            <a href="./index.html" class="nav-link">
+              <span class="nav-link-code">01.</span> Enfoque
+            </a>
+          </li>
+          <li class="nav-item-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger">
+              <span class="nav-link-code">02.</span> Sobre mí <span class="dropdown-caret">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu">
+              <li>
+                <a href="./sobre-mi.html" class="dropdown-link">
+                  <span class="dropdown-link-code">PERFIL &amp; TRAYECTORIA</span>
+                  <span class="dropdown-link-title">Carta de Presentación</span>
+                  <span class="dropdown-link-sub">Lic. Camilo Vásquez · Formación y experiencia</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./ensayos.html" class="dropdown-link">
+                  <span class="dropdown-link-code">PUBLICACIONES</span>
+                  <span class="dropdown-link-title">Artículos y Ensayos</span>
+                  <span class="dropdown-link-sub">Análisis en LinkedIn Pulse y columnas de opinión</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger" style="color: var(--ivory-primary);">
+              <span class="nav-link-code">03.</span> Normativas <span class="dropdown-caret">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu">
+              <li>
+                <a href="./iso-27001.html" class="dropdown-link">
+                  <span class="dropdown-link-code">ESTÁNDAR INTERNACIONAL</span>
+                  <span class="dropdown-link-title">ISO 27.001:2022</span>
+                  <span class="dropdown-link-sub">Guía completa: Cláusulas 4–10 y 93 Controles</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./ley-21663.html" class="dropdown-link">
+                  <span class="dropdown-link-code">LEGISLACIÓN CHILENA</span>
+                  <span class="dropdown-link-title">Ley N° 21.663 (Ley Marco)</span>
+                  <span class="dropdown-link-sub">ANCI, Servicios Esenciales, OIV y reporte de incidentes</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./ley-21719.html" class="dropdown-link">
+                  <span class="dropdown-link-code">LEGISLACIÓN CHILENA</span>
+                  <span class="dropdown-link-title">Ley N° 21.719 (Datos Personales)</span>
+                  <span class="dropdown-link-sub">Derechos ARSOP+, Agencia de Datos y obligaciones</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./cis-controls.html" class="dropdown-link">
+                  <span class="dropdown-link-code">MARCO TÉCNICO</span>
+                  <span class="dropdown-link-title">CIS Controls v8</span>
+                  <span class="dropdown-link-sub">Los 18 controles críticos y grupos IG1, IG2 e IG3</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./nist-csf.html" class="dropdown-link" style="background: rgba(124, 1, 14, 0.22); border-color: var(--border-crimson);">
+                  <span class="dropdown-link-code">MARCO DE GESTIÓN DE RIESGO</span>
+                  <span class="dropdown-link-title">NIST CSF 2.0</span>
+                  <span class="dropdown-link-sub">6 Funciones, Tiers y Perfiles: guía didáctica interactiva</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger">
+              <span class="nav-link-code">04.</span> Recursos <span class="dropdown-caret">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu">
+              <li>
+                <a href="./recursos.html" class="dropdown-link">
+                  <span class="dropdown-link-code">DIRECTORIO</span>
+                  <span class="dropdown-link-title">Sitios de Interés</span>
+                  <span class="dropdown-link-sub">Leyes chilenas, universidades, laboratorios y comunidad</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./herramientas.html" class="dropdown-link">
+                  <span class="dropdown-link-code">STACK TÉCNICO</span>
+                  <span class="dropdown-link-title">Herramientas de Trabajo</span>
+                  <span class="dropdown-link-sub">Utilidades que uso en el día a día para analizar y defender</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./costo-ciberseguridad.html" class="dropdown-link">
+                  <span class="dropdown-link-code">ANÁLISIS ECONÓMICO</span>
+                  <span class="dropdown-link-title">El Costo de la Ciberseguridad</span>
+                  <span class="dropdown-link-sub">Invertir en prevención vs. pagar rescates de ransomware</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger">
+              <span class="nav-link-code">05.</span> Inversiones <span class="dropdown-caret">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu">
+              <li>
+                <a href="./interes-compuesto.html" class="dropdown-link">
+                  <span class="dropdown-link-code">BONUS // FINANZAS PERSONALES</span>
+                  <span class="dropdown-link-title">La Magia del Interés Compuesto</span>
+                  <span class="dropdown-link-sub">Curva exponencial, simulador de patrimonio y fuentes oficiales</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./bitcoin.html" class="dropdown-link">
+                  <span class="dropdown-link-code">PROTOCOLO &amp; CRIPTOGRAFÍA</span>
+                  <span class="dropdown-link-title">Bitcoin: Técnica, Filosofía y Uso</span>
+                  <span class="dropdown-link-sub">Arquitectura SHA-256, origen Cypherpunk, Halving y autocustodia</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <a href="./contacto.html" class="nav-cta">Contacto →</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="iso-hero">
+    <div class="subpage-tabs" aria-label="Subsecciones de Normativas">
+      <a href="./iso-27001.html" class="subpage-tab-link">01. ISO/IEC 27001:2022</a>
+      <a href="./ley-21663.html" class="subpage-tab-link">02. Ley N° 21.663 (Ley Marco)</a>
+      <a href="./ley-21719.html" class="subpage-tab-link">03. Ley N° 21.719 (Datos Personales)</a>
+      <a href="./cis-controls.html" class="subpage-tab-link">04. CIS Controls v8</a>
+      <a href="./nist-csf.html" class="subpage-tab-link active">05. NIST CSF 2.0</a>
+    </div>
+
+    <div class="iso-hero-inner">
+      <div class="iso-breadcrumb">
+        <a href="./index.html">INICIO</a>
+        <span>/</span>
+        <span>03. NORMATIVAS</span>
+        <span>/</span>
+        <span style="color: var(--crimson-bright);">NIST CSF 2.0</span>
+      </div>
+
+      <h1 class="iso-title">
+        NIST Cybersecurity Framework 2.0: <span>un idioma común entre el SOC y el directorio</span>
+      </h1>
+
+      <p class="iso-lead">
+        El 26 de febrero de 2024 el Instituto Nacional de Estándares y Tecnología de EE. UU. (NIST) publicó la versión 2.0 de su Marco de Ciberseguridad (documento NIST CSWP 29), diez años después de la versión original. El CSF no es una norma certificable ni una lista de controles técnicos: es una taxonomía de resultados esperados que cualquier organización, sin importar su tamaño o sector, puede usar para entender, evaluar, priorizar y comunicar su riesgo de ciberseguridad. Esta guía lo explica con una rueda interactiva, un incidente contado paso a paso y una autoevaluación de perfil.
+      </p>
+
+      <div class="cost-kpi-grid">
+        <div class="cost-kpi-card">
+          <div>
+            <div class="cost-kpi-tag">FUNCIONES DEL NÚCLEO</div>
+            <div class="cost-kpi-value val-crimson">6</div>
+          </div>
+          <p class="cost-kpi-desc">
+            Gobernar, Identificar, Proteger, Detectar, Responder y Recuperar. Gobernar (GV) es la gran novedad de la versión 2.0 y ocupa el centro de la rueda oficial.
+          </p>
+          <a href="https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf" target="_blank" rel="noopener noreferrer" class="cost-verify-link">
+            Verificar en NIST CSWP 29 ↗
+          </a>
+        </div>
+
+        <div class="cost-kpi-card kpi-amber">
+          <div>
+            <div class="cost-kpi-tag">CATEGORÍAS</div>
+            <div class="cost-kpi-value val-amber">22</div>
+          </div>
+          <p class="cost-kpi-desc">
+            Agrupaciones de resultados dentro de cada Función. La versión 1.1 de 2018 tenía 23 categorías repartidas en solo 5 Funciones.
+          </p>
+          <a href="https://csrc.nist.gov/Projects/Cybersecurity-Framework/Filters#/csf/filters" target="_blank" rel="noopener noreferrer" class="cost-verify-link">
+            Verificar en CSF 2.0 Reference Tool ↗
+          </a>
+        </div>
+
+        <div class="cost-kpi-card kpi-green">
+          <div>
+            <div class="cost-kpi-tag">SUBCATEGORÍAS</div>
+            <div class="cost-kpi-value val-green">106</div>
+          </div>
+          <p class="cost-kpi-desc">
+            Resultados concretos y verificables (por ejemplo PR.DS-11: los respaldos se crean, protegen, mantienen y prueban). En la versión 1.1 eran 108.
+          </p>
+          <a href="https://csrc.nist.gov/Projects/Cybersecurity-Framework/Filters#/csf/filters" target="_blank" rel="noopener noreferrer" class="cost-verify-link">
+            Explorar las 106 en NIST ↗
+          </a>
+        </div>
+
+        <div class="cost-kpi-card">
+          <div>
+            <div class="cost-kpi-tag">NIVELES (TIERS)</div>
+            <div class="cost-kpi-value val-crimson">4</div>
+          </div>
+          <p class="cost-kpi-desc">
+            Parcial, Informado por el Riesgo, Repetible y Adaptativo. Describen el rigor de la gobernanza y la gestión del riesgo, no una nota de aprobación.
+          </p>
+          <a href="https://www.nist.gov/cyberframework" target="_blank" rel="noopener noreferrer" class="cost-verify-link">
+            Verificar en NIST.gov ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Layout -->
+  <div class="iso-layout" id="guideContainer" data-mode="both">
+
+    <aside class="iso-sidebar" aria-label="Índice de la guía NIST CSF 2.0">
+      <div class="iso-toc-card">
+        <div class="iso-toc-title">ÍNDICE DE LA GUÍA</div>
+        <ul class="iso-toc-list">
+          <li><a href="#que-es" class="iso-toc-link"><span>01</span> Qué es y qué no es</a></li>
+          <li><a href="#rueda" class="iso-toc-link"><span>02</span> La Rueda de las 6 Funciones</a></li>
+          <li><a href="#historia" class="iso-toc-link"><span>03</span> Un incidente contado por el CSF</a></li>
+          <li><a href="#tiers" class="iso-toc-link"><span>04</span> Los 4 Tiers</a></li>
+          <li><a href="#perfil" class="iso-toc-link"><span>05</span> Tu Perfil Actual vs. Objetivo</a></li>
+          <li><a href="#cambios" class="iso-toc-link"><span>06</span> Qué cambió desde la 1.1</a></li>
+          <li><a href="#fuentes-nist" class="iso-toc-link"><span>07</span> Fuentes oficiales</a></li>
+        </ul>
+      </div>
+
+      <div class="iso-toc-card" style="margin-top: 1rem;">
+        <div class="iso-toc-title">LECTURA DE LOS CÓDIGOS</div>
+        <p style="font-size: 0.82rem; color: var(--ivory-muted); line-height: 1.55;">
+          Cada resultado tiene un identificador jerárquico: Función, Categoría y número de Subcategoría.
+        </p>
+        <div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border-subtle); font-family: var(--font-mono); font-size: 0.78rem; color: var(--ivory-primary);">
+          <span style="color: #8B5CF6;">PR</span>.<span style="color: #FBBF24;">DS</span>-<span style="color: #34D399;">11</span>
+          <div style="font-size: 0.7rem; color: var(--slate-text); margin-top: 0.35rem; line-height: 1.5;">Proteger · Seguridad de Datos · Respaldos</div>
+        </div>
+        <p style="font-size: 0.74rem; color: var(--slate-text); line-height: 1.5; margin-top: 0.65rem;">
+          Nota de trazabilidad (Apéndice A de CSWP 29): algunos correlativos saltan números (por ejemplo PR.DS pasa del 02 al 10, e ID.AM omite el 06) porque NIST no reutilizó identificadores retirados de la versión 1.1.
+        </p>
+      </div>
+    </aside>
+
+    <main class="iso-content">
+
+      <div class="perspective-toolbar">
+        <div class="toolbar-label">
+          <strong>ENFOQUE DE LECTURA:</strong> Elige cómo quieres leer cada Función, cada etapa del incidente y cada Tier.
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+          <div class="mode-buttons" role="group" aria-label="Selector de modo de lectura">
+            <button type="button" class="mode-btn" data-set-mode="specialist">Especialista</button>
+            <button type="button" class="mode-btn" data-set-mode="executive">Ejecutivo</button>
+            <button type="button" class="mode-btn active" data-set-mode="both">Comparar Ambos</button>
+          </div>
+          <button type="button" class="btn-print-guide" onclick="window.print()" title="Imprimir o guardar esta guía en PDF">
+            🖨️ Imprimir / PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- SECCIÓN 1 -->
+      <section class="iso-section-block" id="que-es">
+        <div class="iso-section-header">
+          <span class="iso-section-code">SECCIÓN 01 // PUNTO DE PARTIDA</span>
+          <h2 class="iso-section-heading">Qué es el CSF 2.0 y qué no es</h2>
+        </div>
+
+        <p class="iso-section-intro">
+          El error más frecuente al leer el CSF es tratarlo como un checklist técnico o como un sello que se "aprueba". El propio NIST lo describe como un marco voluntario que describe resultados, sin prescribir cómo lograrlos. Esa es su fortaleza: el mismo marco sirve a un hospital, a un banco o a una pyme de diez personas.
+        </p>
+
+        <div class="iso-table-wrap">
+          <table class="iso-table">
+            <thead>
+              <tr>
+                <th>El CSF 2.0 SÍ es</th>
+                <th>El CSF 2.0 NO es</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Una taxonomía de resultados de ciberseguridad organizada en Funciones, Categorías y Subcategorías.</td>
+                <td>Una lista de controles técnicos obligatorios ni un manual de configuración.</td>
+              </tr>
+              <tr>
+                <td>Un lenguaje común para que técnicos, gerencia, auditoría y proveedores hablen del mismo riesgo.</td>
+                <td>Una norma certificable: no existe un "certificado NIST CSF" emitido por NIST.</td>
+              </tr>
+              <tr>
+                <td>Aplicable a organizaciones de cualquier tamaño y sector (la 2.0 dejó de enfocarse solo en infraestructura crítica).</td>
+                <td>Un marco que reemplace a ISO/IEC 27001, CIS Controls o la ley local: se complementa con ellos mediante Referencias Informativas.</td>
+              </tr>
+              <tr>
+                <td>Un ciclo: describir dónde estoy (Perfil Actual), adónde quiero llegar (Perfil Objetivo) y cerrar la brecha.</td>
+                <td>Una competencia por llegar al Tier 4 en todo: cada organización define su objetivo según su riesgo.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2: RUEDA -->
+      <section class="iso-section-block" id="rueda">
+        <div class="iso-section-header">
+          <span class="iso-section-code">SECCIÓN 02 // EL NÚCLEO (CSF CORE)</span>
+          <h2 class="iso-section-heading">La Rueda de las 6 Funciones: haz clic en cada segmento</h2>
+        </div>
+
+        <p class="iso-section-intro">
+          NIST representa el núcleo como una rueda: Gobernar al centro, porque orienta y supervisa a las otras cinco, que se ejecutan de forma simultánea y continua, no como una secuencia que termina. Selecciona una Función para ver su definición oficial, sus Categorías con la cantidad de Subcategorías y cómo leerla desde el rol técnico y desde el directorio.
+        </p>
+
+        <div class="csf-wheel-layout">
+          <div class="csf-wheel-box">
+            <svg class="csf-wheel-svg" id="csfWheel" viewBox="0 0 320 320" role="img" aria-label="Rueda interactiva de las seis funciones del NIST CSF 2.0"></svg>
+            <div class="csf-wheel-hint">Clic en un segmento o en el centro</div>
+          </div>
+
+          <div class="csf-panel" id="csfPanel" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 3: HISTORIA -->
+      <section class="iso-section-block" id="historia">
+        <div class="iso-section-header">
+          <span class="iso-section-code">SECCIÓN 03 // APRENDER CON UN CASO</span>
+          <h2 class="iso-section-heading">Un ransomware contado a través de las 6 Funciones</h2>
+        </div>
+
+        <p class="iso-section-intro">
+          Caso ficticio con fines didácticos: una red de clínicas regionales sufre un ataque de ransomware un viernes a las 23:40. Para cada Función comparamos qué ocurre en una organización sin el resultado del CSF y en otra que sí lo tiene implementado. Los códigos citados corresponden a Subcategorías reales del CSF 2.0.
+        </p>
+
+        <div class="csf-story">
+          <div class="csf-story-step" style="--story-color: #EAB308;">
+            <span class="csf-story-tag">GOBERNAR · GV.RR-01 · GV.RM-02</span>
+            <h3 class="csf-story-title">Meses antes: ¿quién decide y cuánto riesgo se acepta?</h3>
+            <div class="csf-story-grid">
+              <div class="csf-story-col col-bad"><span>Sin el resultado</span>Nadie en la gerencia es responsable del riesgo digital. La noche del ataque nadie sabe quién autoriza desconectar la red ni si se puede negociar con los atacantes.</div>
+              <div class="csf-story-col col-good"><span>Con el resultado</span>El directorio aprobó un apetito de riesgo y una cadena de mando. El gerente de turno sabe que puede aislar sistemas sin pedir permiso y que la política es no pagar rescates.</div>
+            </div>
+          </div>
+
+          <div class="csf-story-step" style="--story-color: #3B82F6;">
+            <span class="csf-story-tag">IDENTIFICAR · ID.AM-01 · ID.RA-01</span>
+            <h3 class="csf-story-title">El servidor olvidado</h3>
+            <div class="csf-story-grid">
+              <div class="csf-story-col col-bad"><span>Sin el resultado</span>El atacante entró por un servidor VPN antiguo que no figuraba en ningún inventario y nunca recibió parches.</div>
+              <div class="csf-story-col col-good"><span>Con el resultado</span>El inventario de hardware está al día y las vulnerabilidades se identifican y registran. El equipo VPN se había actualizado tras el aviso del fabricante.</div>
+            </div>
+          </div>
+
+          <div class="csf-story-step" style="--story-color: #8B5CF6;">
+            <span class="csf-story-tag">PROTEGER · PR.AA-01 · PR.DS-11</span>
+            <h3 class="csf-story-title">Credenciales y respaldos</h3>
+            <div class="csf-story-grid">
+              <div class="csf-story-col col-bad"><span>Sin el resultado</span>Las cuentas administrativas no tienen MFA y los respaldos están en el mismo dominio: el ransomware los cifra junto con todo lo demás.</div>
+              <div class="csf-story-col col-good"><span>Con el resultado</span>Las identidades se gestionan con MFA y los respaldos se crean, protegen y prueban periódicamente, con una copia aislada que el atacante no alcanza.</div>
+            </div>
+          </div>
+
+          <div class="csf-story-step" style="--story-color: #F97316;">
+            <span class="csf-story-tag">DETECTAR · DE.CM-01 · DE.AE-08</span>
+            <h3 class="csf-story-title">Las señales previas</h3>
+            <div class="csf-story-grid">
+              <div class="csf-story-col col-bad"><span>Sin el resultado</span>Durante 9 días hubo movimientos laterales y descargas masivas, pero nadie revisaba los registros. El lunes lo descubren los pacientes.</div>
+              <div class="csf-story-col col-good"><span>Con el resultado</span>La red se monitorea y existen criterios para declarar un incidente. El SOC detecta el escaneo interno el miércoles y declara el incidente antes del cifrado.</div>
+            </div>
+          </div>
+
+          <div class="csf-story-step" style="--story-color: #EF4444;">
+            <span class="csf-story-tag">RESPONDER · RS.MA-01 · RS.MI-01 · RS.CO-02</span>
+            <h3 class="csf-story-title">Contener, analizar y avisar</h3>
+            <div class="csf-story-grid">
+              <div class="csf-story-col col-bad"><span>Sin el resultado</span>Apagan servidores al azar, se pierde la evidencia en memoria y nadie notifica a la autoridad dentro de los plazos legales.</div>
+              <div class="csf-story-col col-good"><span>Con el resultado</span>Se ejecuta el plan de respuesta, se contiene el incidente segmentando la red, se preserva evidencia y se notifica a las partes interesadas internas y externas.</div>
+            </div>
+          </div>
+
+          <div class="csf-story-step" style="--story-color: #22C55E;">
+            <span class="csf-story-tag">RECUPERAR · RC.RP-03 · RC.CO-03</span>
+            <h3 class="csf-story-title">Volver a atender pacientes</h3>
+            <div class="csf-story-grid">
+              <div class="csf-story-col col-bad"><span>Sin el resultado</span>Restauran un respaldo sin revisarlo y reinstalan el malware. La operación tarda tres semanas en normalizarse.</div>
+              <div class="csf-story-col col-good"><span>Con el resultado</span>Antes de restaurar se verifica la integridad de los respaldos y el avance se comunica a pacientes, personal y autoridades. Fichas clínicas operativas en 36 horas.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="clause-card" style="margin-top: 1.5rem;">
+          <div class="clause-header">
+            <span class="clause-num">LECTURA DEL CASO</span>
+            <h3 class="clause-title">Por qué las 6 Funciones operan juntas en un incidente real</h3>
+          </div>
+          <div class="perspectives-grid">
+            <div class="perspective-box box-specialist">
+              <div class="perspective-label">Perspectiva Especialista</div>
+              <p class="perspective-text">
+                Ninguna defensa técnica aislada resuelve el ataque por completo: la telemetría (DE.CM) sirve poco sin un playbook aprobado (RS.MA-01), y los respaldos (PR.DS-11) fallan si no se verifica su integridad antes de restaurar (RC.RP-03). El incidente demuestra además por qué NIST unificó las mejoras posteriores en ID.IM-03: cada falla detectada en Responder y Recuperar vuelve a alimentar Identificar y Proteger.
+              </p>
+            </div>
+            <div class="perspective-box box-executive">
+              <div class="perspective-label">Perspectiva Ejecutiva</div>
+              <p class="perspective-text">
+                La diferencia entre tres semanas sin operar y 36 horas de recuperación se decide meses antes del ataque en la Función Gobernar (GV). Cuando el directorio define de antemano el apetito de riesgo (GV.RM-02), las facultades para aislar redes y la política frente a extorsiones, la gerencia gana horas críticas y reduce el impacto financiero, regulatorio y reputacional.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 4: TIERS -->
+      <section class="iso-section-block" id="tiers">
+        <div class="iso-section-header">
+          <span class="iso-section-code">SECCIÓN 04 // CSF TIERS</span>
+          <h2 class="iso-section-heading">Los 4 Tiers: el rigor con que se gobierna y gestiona el riesgo</h2>
+        </div>
+
+        <p class="iso-section-intro">
+          Los Tiers caracterizan qué tan formal, integrada y adaptable es la gobernanza y la gestión del riesgo de ciberseguridad. NIST aclara que no todas las organizaciones necesitan el Tier 4: el nivel adecuado depende de su contexto, sus amenazas y sus recursos.
+        </p>
+
+        <div class="tier-ladder">
+          <div class="tier-step">
+            <span class="tier-num">TIER 1</span>
+            <span class="tier-name">Parcial</span>
+            <p class="tier-desc">Gestión ad hoc y reactiva, caso a caso. Conciencia limitada del riesgo a nivel organizacional y poca colaboración con terceros.</p>
+          </div>
+          <div class="tier-step">
+            <span class="tier-num">TIER 2</span>
+            <span class="tier-name">Informado por el Riesgo</span>
+            <p class="tier-desc">La gerencia aprueba prácticas de gestión de riesgo, pero pueden no estar establecidas como política para toda la organización.</p>
+          </div>
+          <div class="tier-step">
+            <span class="tier-num">TIER 3</span>
+            <span class="tier-name">Repetible</span>
+            <p class="tier-desc">Prácticas aprobadas formalmente y expresadas como política, actualizadas con regularidad según cambios en el negocio y en las amenazas.</p>
+          </div>
+          <div class="tier-step">
+            <span class="tier-num">TIER 4</span>
+            <span class="tier-name">Adaptativo</span>
+            <p class="tier-desc">La organización ajusta sus prácticas a partir de lecciones aprendidas e indicadores predictivos, con una cultura de riesgo instalada en toda la empresa.</p>
+          </div>
+        </div>
+
+        <div class="clause-card" style="margin-top: 1.25rem;">
+          <div class="clause-header">
+            <span class="clause-num">CÓMO USAR LOS TIERS</span>
+            <h3 class="clause-title">Un Tier no es una nota de colegio</h3>
+          </div>
+          <div class="perspectives-grid">
+            <div class="perspective-box box-specialist">
+              <div class="perspective-label">Perspectiva Especialista</div>
+              <p class="perspective-text">
+                El Tier se evalúa sobre dos ejes: gobernanza del riesgo y gestión del riesgo, incluido el riesgo de terceros. Es un juicio sobre procesos, no sobre la cantidad de herramientas instaladas. Una empresa puede tener EDR y SIEM de última generación y seguir en Tier 1 si nadie define criterios de riesgo, si las decisiones dependen de una sola persona y si las lecciones de cada incidente no se incorporan.
+              </p>
+            </div>
+            <div class="perspective-box box-executive">
+              <div class="perspective-label">Perspectiva Ejecutiva</div>
+              <p class="perspective-text">
+                Para el directorio, el Tier responde una pregunta simple: si mañana cambia el equipo de TI, ¿la ciberseguridad sigue funcionando igual? Pasar de Tier 1 a Tier 3 suele exigir más decisiones de gestión (responsables, políticas, presupuesto recurrente y métricas) que compras de tecnología. Apuntar a Tier 4 en todos los frentes puede ser un gasto innecesario para una organización de bajo riesgo.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 5: PERFIL -->
+      <section class="iso-section-block" id="perfil">
+        <div class="iso-section-header">
+          <span class="iso-section-code">SECCIÓN 05 // PERFILES ORGANIZACIONALES</span>
+          <h2 class="iso-section-heading">Autoevaluación: tu Perfil Actual frente a tu Perfil Objetivo</h2>
+        </div>
+
+        <p class="iso-section-intro">
+          Un Perfil Organizacional describe la postura de ciberseguridad en términos de los resultados del núcleo. El Perfil Actual indica qué se logra hoy; el Perfil Objetivo, qué se quiere lograr. Este ejercicio usa una escala simplificada de 1 a 4 por Función (inspirada en el lenguaje de los Tiers) para visualizar la brecha. Es una herramienta pedagógica: NIST no prescribe una escala numérica y un perfil real se construye a nivel de Subcategoría.
+        </p>
+
+        <div class="profile-grid">
+          <div class="profile-controls" id="profileControls">
+            <div class="profile-controls-header">
+              <span>1. Selecciona tu nivel actual y objetivo por cada Función</span>
+              <span style="color: var(--slate-text); font-size: 0.68rem;">Escala 1 (Parcial) a 4 (Adaptativo)</span>
+            </div>
+          </div>
+
+          <div class="profile-results-grid">
+            <div class="profile-radar-box">
+              <span class="sim-invest-title" style="color: var(--ivory-primary);">2. Mapa de radar: Perfil Actual vs. Objetivo</span>
+              <svg class="profile-radar-svg" id="profileRadar" viewBox="0 0 360 340" role="img" aria-label="Radar de Perfil Actual versus Perfil Objetivo"></svg>
+              <div class="growth-legend" style="margin-top: 0;">
+                <div class="legend-item"><span class="legend-swatch" style="background: #D91E36;"></span><span>Perfil Actual</span></div>
+                <div class="legend-item"><span class="legend-swatch" style="background: #10B981;"></span><span>Perfil Objetivo</span></div>
+              </div>
+            </div>
+
+            <div class="sim-invest-breakdown" style="margin-top: 0; display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <span class="sim-invest-title">3. Brechas priorizadas (mayor a menor)</span>
+                <ul class="profile-gap-list" id="profileGaps"></ul>
+              </div>
+              <div style="margin-top: 0.75rem; padding-top: 0.65rem; border-top: 1px solid rgba(16, 185, 129, 0.2); font-size: 0.78rem; color: var(--ivory-muted); line-height: 1.5;" id="profileSummaryNote"></div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="clause-title" style="margin: 1.75rem 0 0.85rem;">Los 5 pasos que propone NIST para crear y usar un Perfil (NIST CSWP 29 y SP 1301)</h3>
+        <div class="profile-steps">
+          <div class="profile-step"><div class="profile-step-title">Definir el alcance</div>Toda la organización, una filial, un sistema o un servicio crítico.</div>
+          <div class="profile-step"><div class="profile-step-title">Reunir información</div>Políticas, inventarios, análisis de riesgo, requisitos legales y prioridades del negocio.</div>
+          <div class="profile-step"><div class="profile-step-title">Crear el Perfil</div>Documentar el Perfil Actual y el Perfil Objetivo con los resultados del núcleo.</div>
+          <div class="profile-step"><div class="profile-step-title">Analizar brechas y planificar</div>Comparar ambos perfiles, priorizar por riesgo y armar un plan de acción con responsables.</div>
+          <div class="profile-step"><div class="profile-step-title">Implementar y actualizar</div>Ejecutar el plan, medir avances y volver a actualizar el Perfil de forma periódica.</div>
+        </div>
+
+        <div class="clause-card" style="margin-top: 1.25rem;">
+          <div class="clause-header">
+            <span class="clause-num">APLICACIÓN PRÁCTICA · NIST SP 1301</span>
+            <h3 class="clause-title">Cómo traducir el Perfil en presupuesto y hoja de ruta</h3>
+          </div>
+          <div class="perspectives-grid">
+            <div class="perspective-box box-specialist">
+              <div class="perspective-label">Perspectiva Especialista</div>
+              <p class="perspective-text">
+                En el trabajo de campo, el Perfil Organizacional se construye en una planilla o herramienta GRC seleccionando las Subcategorías aplicables al alcance definido y vinculando cada brecha con controles concretos mediante Referencias Informativas (por ejemplo, CIS Controls v8 o ISO/IEC 27001:2022 Anexo A). También puedes partir desde un Perfil Comunitario publicado en el portal NCCoE de NIST para tu sector.
+              </p>
+            </div>
+            <div class="perspective-box box-executive">
+              <div class="perspective-label">Perspectiva Ejecutiva</div>
+              <p class="perspective-text">
+                El Perfil convierte una discusión técnica abstracta en un mapa de inversión: muestra dónde está hoy la organización, adónde necesita llegar según su apetito de riesgo y cuánto cuesta cerrar las brechas prioritarias en 6, 12 o 24 meses. Así el directorio aprueba un plan de acción atado a riesgos del negocio en lugar de compras aisladas.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 6: CAMBIOS -->
+      <section class="iso-section-block" id="cambios">
+        <div class="iso-section-header">
+          <span class="iso-section-code">SECCIÓN 06 // EVOLUCIÓN DEL MARCO</span>
+          <h2 class="iso-section-heading">Qué cambió de la versión 1.1 (2018) a la 2.0 (2024)</h2>
+        </div>
+
+        <p class="iso-section-intro">
+          Si tu organización ya trabajaba con la versión 1.1, estos son los cambios estructurales que conviene revisar al migrar.
+        </p>
+
+        <div class="iso-table-wrap">
+          <table class="iso-table">
+            <thead>
+              <tr>
+                <th>Aspecto</th>
+                <th>CSF 1.1 (abril 2018)</th>
+                <th>CSF 2.0 (febrero 2024)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Título y alcance</td>
+                <td>Framework for Improving Critical Infrastructure Cybersecurity, centrado en infraestructura crítica.</td>
+                <td>The NIST Cybersecurity Framework (CSF) 2.0, pensado para organizaciones de todo tipo y tamaño.</td>
+              </tr>
+              <tr>
+                <td>Funciones</td>
+                <td>5: Identify, Protect, Detect, Respond, Recover.</td>
+                <td>6: se agrega Govern (GV) como Función central.</td>
+              </tr>
+              <tr>
+                <td>Estructura del núcleo</td>
+                <td>23 Categorías y 108 Subcategorías.</td>
+                <td>22 Categorías y 106 Subcategorías, con resultados reordenados.</td>
+              </tr>
+              <tr>
+                <td>Cadena de suministro</td>
+                <td>Categoría ID.SC dentro de Identificar.</td>
+                <td>Categoría GV.SC con 10 Subcategorías dentro de Gobernar.</td>
+              </tr>
+              <tr>
+                <td>Protección</td>
+                <td>PR.AC, PR.IP, PR.MA y PR.PT, entre otras.</td>
+                <td>PR.AA (identidad y acceso), PR.PS (plataformas) y PR.IR (resiliencia de infraestructura).</td>
+              </tr>
+              <tr>
+                <td>Mejora continua</td>
+                <td>Repartida en RS.IM y RC.IM.</td>
+                <td>Unificada en ID.IM (Mejora) dentro de Identificar.</td>
+              </tr>
+              <tr>
+                <td>Material de apoyo</td>
+                <td>Referencias Informativas en el propio documento.</td>
+                <td>Recursos en línea: Ejemplos de Implementación, Guías de Inicio Rápido, Perfiles Comunitarios y la herramienta de referencia CSF 2.0.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 7: FUENTES -->
+      <section class="iso-section-block" id="fuentes-nist">
+        <div class="iso-section-header">
+          <span class="iso-section-code">SECCIÓN 07 // TRANSPARENCIA Y VERIFICACIÓN</span>
+          <h2 class="iso-section-heading">Documentos oficiales para contrastar esta guía</h2>
+        </div>
+
+        <p class="iso-section-intro">
+          Las definiciones de Funciones, los códigos de Categorías y Subcategorías y la descripción de Tiers y Perfiles provienen del documento oficial. Las traducciones al español de esta página son propias; ante cualquier diferencia prevalece el texto de NIST.
+        </p>
+
+        <div class="iso-table-wrap">
+          <table class="iso-table">
+            <thead>
+              <tr>
+                <th>Recurso</th>
+                <th>Qué contiene</th>
+                <th>Enlace</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>NIST CSWP 29: The NIST Cybersecurity Framework (CSF) 2.0</td>
+                <td>Documento oficial publicado el 26 de febrero de 2024 con el núcleo completo, Tiers y Perfiles (Apéndice A: las 106 Subcategorías).</td>
+                <td><a href="https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf" target="_blank" rel="noopener noreferrer" class="btn-contact" style="display: inline-block; font-size: 0.75rem; padding: 0.35rem 0.7rem;">Leer PDF oficial ↗</a></td>
+              </tr>
+              <tr>
+                <td>Portal NIST Cybersecurity Framework</td>
+                <td>Página principal del marco, traducciones, novedades y material de apoyo.</td>
+                <td><a href="https://www.nist.gov/cyberframework" target="_blank" rel="noopener noreferrer" class="btn-contact" style="display: inline-block; font-size: 0.75rem; padding: 0.35rem 0.7rem;">Ir a NIST.gov ↗</a></td>
+              </tr>
+              <tr>
+                <td>CSF 2.0 Reference Tool</td>
+                <td>Buscador oficial de las 106 Subcategorías con Ejemplos de Implementación y Referencias Informativas.</td>
+                <td><a href="https://csrc.nist.gov/Projects/Cybersecurity-Framework/Filters#/csf/filters" target="_blank" rel="noopener noreferrer" class="btn-contact" style="display: inline-block; font-size: 0.75rem; padding: 0.35rem 0.7rem;">Abrir herramienta ↗</a></td>
+              </tr>
+              <tr>
+                <td>Guías de Inicio Rápido (Quick-Start Guides · NIST SP 1300–1308)</td>
+                <td>Guías breves para pequeñas empresas, Perfiles Organizacionales (SP 1301), Tiers (SP 1302) y cadena de suministro (SP 1305).</td>
+                <td><a href="https://www.nist.gov/cyberframework/online-learning/quick-start-guides" target="_blank" rel="noopener noreferrer" class="btn-contact" style="display: inline-block; font-size: 0.75rem; padding: 0.35rem 0.7rem;">Ver guías ↗</a></td>
+              </tr>
+              <tr>
+                <td>NIST OLIR (Online Informative References)</td>
+                <td>Correspondencias oficiales entre el CSF y otros marcos, como CIS Controls o ISO/IEC 27001.</td>
+                <td><a href="https://csrc.nist.gov/projects/olir" target="_blank" rel="noopener noreferrer" class="btn-contact" style="display: inline-block; font-size: 0.75rem; padding: 0.35rem 0.7rem;">Ir a OLIR ↗</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Pie de Página -->
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-left">
+        <img src="./assets/logo.png" alt="Logo Brecha Informada" class="footer-logo" loading="lazy" decoding="async" />
+        <div>
+          <div class="footer-brand-name">Brecha Informada · Lic. Camilo Vásquez</div>
+          <div class="footer-brand-sub">Ingeniero y Licenciado en Ciberseguridad · Santiago de Chile</div>
+        </div>
+      </div>
+      <ul class="footer-links">
+        <li><a href="./index.html">Inicio</a></li>
+        <li><a href="./sobre-mi.html">Sobre mí</a></li>
+        <li><a href="./iso-27001.html">Normativas</a></li>
+        <li><a href="./recursos.html">Recursos</a></li>
+        <li><a href="./contacto.html">Contacto</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // ---------- Selector de modo ----------
+      const guideContainer = document.getElementById('guideContainer');
+      const modeBtns = document.querySelectorAll('.mode-btn');
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          guideContainer.setAttribute('data-mode', btn.getAttribute('data-set-mode'));
+          modeBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
+      });
+
+      // ---------- Datos oficiales del núcleo CSF 2.0 (NIST CSWP 29) ----------
+      const FUNCS = {
+        GV: {
+          name: 'Gobernar', en: 'GOVERN', color: '#EAB308', subs: 31,
+          official: 'The organization\u2019s cybersecurity risk management strategy, expectations, and policy are established, communicated, and monitored.',
+          es: 'La estrategia, las expectativas y la política de gestión del riesgo de ciberseguridad de la organización se establecen, comunican y supervisan.',
+          cats: [
+            ['GV.OC', 'Contexto Organizacional (Organizational Context)', '01–05 · 5 subcat.'],
+            ['GV.RM', 'Estrategia de Gestión de Riesgos (Risk Management Strategy)', '01–07 · 7 subcat.'],
+            ['GV.RR', 'Roles, Responsabilidades y Autoridades', '01–04 · 4 subcat.'],
+            ['GV.PO', 'Política (Policy)', '01–02 · 2 subcat.'],
+            ['GV.OV', 'Supervisión (Oversight)', '01–03 · 3 subcat.'],
+            ['GV.SC', 'Gestión del Riesgo de la Cadena de Suministro (C-SCRM)', '01–10 · 10 subcat.']
+          ],
+          spec: 'Traduce el negocio en requisitos de seguridad: misión y dependencias (GV.OC), apetito y tolerancia al riesgo (GV.RM-02), matrices de responsabilidad (GV.RR), políticas revisadas periódicamente (GV.PO) y gestión de proveedores durante todo el ciclo de vida del contrato (GV.SC). Es la Función que conecta el CSF con ISO/IEC 27001 cláusulas 4, 5 y 6.',
+          exec: 'Es la Función del directorio. Responde quién es responsable del riesgo digital, cuánto riesgo está dispuesta a aceptar la empresa, qué se exige a los proveedores y cómo se rinde cuenta. GV.RR-01 establece que el liderazgo es responsable y rinde cuentas por el riesgo de ciberseguridad: no se delega por completo en TI.'
+        },
+        ID: {
+          name: 'Identificar', en: 'IDENTIFY', color: '#3B82F6', subs: 21,
+          official: 'The organization\u2019s current cybersecurity risks are understood.',
+          es: 'Se comprenden los riesgos de ciberseguridad actuales de la organización.',
+          cats: [
+            ['ID.AM', 'Gestión de Activos (Asset Management)', '01–05, 07, 08 · 7 subcat.'],
+            ['ID.RA', 'Evaluación de Riesgos (Risk Assessment)', '01–10 · 10 subcat.'],
+            ['ID.IM', 'Mejora (Improvement)', '01–04 · 4 subcat.']
+          ],
+          spec: 'Inventarios de hardware, software, servicios y flujos de datos (ID.AM), vulnerabilidades identificadas y registradas (ID.RA-01), inteligencia de amenazas, estimación de probabilidad e impacto y priorización de respuestas al riesgo. ID.IM concentra la mejora continua: lecciones de evaluaciones, pruebas e incidentes reales.',
+          exec: 'No se puede proteger lo que no se sabe que existe. Esta Función entrega al directorio un mapa de qué activos sostienen los ingresos, cuáles son los riesgos más probables y costosos, y en qué conviene invertir primero.'
+        },
+        PR: {
+          name: 'Proteger', en: 'PROTECT', color: '#8B5CF6', subs: 22,
+          official: 'Safeguards to manage the organization\u2019s cybersecurity risks are used.',
+          es: 'Se utilizan salvaguardas para gestionar los riesgos de ciberseguridad de la organización.',
+          cats: [
+            ['PR.AA', 'Gestión de Identidad, Autenticación y Control de Acceso', '01–06 · 6 subcat.'],
+            ['PR.AT', 'Concientización y Capacitación (Awareness and Training)', '01–02 · 2 subcat.'],
+            ['PR.DS', 'Seguridad de los Datos (Data Security)', '01, 02, 10, 11 · 4 subcat.'],
+            ['PR.PS', 'Seguridad de Plataformas (Platform Security)', '01–06 · 6 subcat.'],
+            ['PR.IR', 'Resiliencia de la Infraestructura Tecnológica', '01–04 · 4 subcat.']
+          ],
+          spec: 'Identidades y credenciales gestionadas (PR.AA-01), autenticación acorde al riesgo, mínimo privilegio, protección de datos en reposo (PR.DS-01), en tránsito (PR.DS-02) y en uso (PR.DS-10), respaldos probados (PR.DS-11), gestión de configuración y parches (PR.PS) y segmentación de redes (PR.IR-01). Aquí se apoyan con mayor fuerza los CIS Controls v8.',
+          exec: 'Es donde se concentra gran parte del presupuesto técnico. La pregunta ejecutiva no es "qué herramienta compramos", sino si las salvaguardas actuales cubren los riesgos priorizados en Identificar y si las personas saben cómo actuar ante un correo malicioso.'
+        },
+        DE: {
+          name: 'Detectar', en: 'DETECT', color: '#F97316', subs: 11,
+          official: 'Possible cybersecurity attacks and compromises are found and analyzed.',
+          es: 'Se encuentran y analizan posibles ataques y compromisos de ciberseguridad.',
+          cats: [
+            ['DE.CM', 'Monitoreo Continuo (Continuous Monitoring)', '01–03, 06, 09 · 5 subcat.'],
+            ['DE.AE', 'Análisis de Eventos Adversos (Adverse Event Analysis)', '02–04, 06–08 · 6 subcat.']
+          ],
+          spec: 'Monitoreo de redes (DE.CM-01), entorno físico (DE.CM-02), actividad de personal y proveedores (DE.CM-03, DE.CM-06) y hardware/software de cómputo (DE.CM-09), correlación de eventos desde múltiples fuentes, estimación de impacto y criterios definidos para declarar un incidente (DE.AE-08). Es el territorio del SIEM, EDR/XDR y del SOC.',
+          exec: 'Cada día que un atacante pasa sin ser detectado aumenta el costo del incidente. Esta Función reduce el tiempo entre el ingreso del intruso y la reacción de la empresa, y le da al directorio métricas como el tiempo medio de detección.'
+        },
+        RS: {
+          name: 'Responder', en: 'RESPOND', color: '#EF4444', subs: 13,
+          official: 'Actions regarding a detected cybersecurity incident are taken.',
+          es: 'Se toman acciones respecto de un incidente de ciberseguridad detectado.',
+          cats: [
+            ['RS.MA', 'Gestión de Incidentes (Incident Management)', '01–05 · 5 subcat.'],
+            ['RS.AN', 'Análisis de Incidentes (Incident Analysis)', '03, 06–08 · 4 subcat.'],
+            ['RS.CO', 'Reporte y Comunicación de la Respuesta', '02–03 · 2 subcat.'],
+            ['RS.MI', 'Mitigación de Incidentes (Incident Mitigation)', '01–02 · 2 subcat.']
+          ],
+          spec: 'Ejecución del plan de respuesta en coordinación con terceros relevantes (RS.MA-01), triage, categorización y priorización, análisis de causa raíz (RS.AN-03), preservación de la integridad de lo registrado durante una investigación (RS.AN-06, RS.AN-07), contención (RS.MI-01) y erradicación (RS.MI-02). En Chile se conecta con los plazos de reporte al CSIRT Nacional de la Ley N° 21.663.',
+          exec: 'Define cómo se comporta la empresa en sus peores horas: quién habla con la prensa, quién notifica a reguladores y clientes, y cuándo se escala al directorio. RS.CO-02 exige notificar a las partes interesadas internas y externas.'
+        },
+        RC: {
+          name: 'Recuperar', en: 'RECOVER', color: '#22C55E', subs: 8,
+          official: 'Assets and operations affected by a cybersecurity incident are restored.',
+          es: 'Se restauran los activos y las operaciones afectados por un incidente de ciberseguridad.',
+          cats: [
+            ['RC.RP', 'Ejecución del Plan de Recuperación de Incidentes', '01–06 · 6 subcat.'],
+            ['RC.CO', 'Comunicación de la Recuperación de Incidentes', '03–04 · 2 subcat.']
+          ],
+          spec: 'Ejecución de la parte de recuperación del plan (RC.RP-01), selección y priorización de acciones de recuperación (RC.RP-02), verificación de la integridad de respaldos y otros activos antes de restaurar (RC.RP-03), confirmación de la operación normal (RC.RP-05) y declaración del fin de la recuperación (RC.RP-06).',
+          exec: 'Mide la resiliencia real del negocio: cuánto tarda la empresa en volver a facturar o atender. Incluye comunicar de forma oportuna y honesta el avance a partes interesadas internas y externas (RC.CO-03) y compartir actualizaciones públicas (RC.CO-04) para proteger la confianza.'
+        }
+      };
+      const ORDER_RING = ['ID', 'PR', 'DE', 'RS', 'RC'];
+
+      // ---------- Construcción de la rueda SVG ----------
+      const svg = document.getElementById('csfWheel');
+      const NS = 'http://www.w3.org/2000/svg';
+      const cx = 160, cy = 160, rOut = 152, rIn = 70;
+
+      function polar(r, deg) {
+        const rad = (deg - 90) * Math.PI / 180;
+        return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)];
+      }
+
+      function arcPath(a0, a1) {
+        const [x0, y0] = polar(rOut, a0);
+        const [x1, y1] = polar(rOut, a1);
+        const [x2, y2] = polar(rIn, a1);
+        const [x3, y3] = polar(rIn, a0);
+        const large = a1 - a0 > 180 ? 1 : 0;
+        return 'M' + x0 + ' ' + y0 + ' A' + rOut + ' ' + rOut + ' 0 ' + large + ' 1 ' + x1 + ' ' + y1 +
+               ' L' + x2 + ' ' + y2 + ' A' + rIn + ' ' + rIn + ' 0 ' + large + ' 0 ' + x3 + ' ' + y3 + ' Z';
+      }
+
+      const segEls = {};
+      ORDER_RING.forEach((key, i) => {
+        const a0 = i * 72 + 1.5, a1 = (i + 1) * 72 - 1.5;
+        const g = document.createElementNS(NS, 'g');
+        g.setAttribute('class', 'csf-seg');
+        g.setAttribute('tabindex', '0');
+        g.setAttribute('role', 'button');
+        g.setAttribute('aria-label', FUNCS[key].name);
+        const p = document.createElementNS(NS, 'path');
+        p.setAttribute('d', arcPath(a0, a1));
+        p.setAttribute('fill', FUNCS[key].color);
+        g.appendChild(p);
+        const [tx, ty] = polar((rOut + rIn) / 2, (a0 + a1) / 2);
+        const t1 = document.createElementNS(NS, 'text');
+        t1.setAttribute('x', tx); t1.setAttribute('y', ty - 2);
+        t1.setAttribute('class', 'csf-seg-label'); t1.setAttribute('font-size', '15');
+        t1.textContent = key;
+        const t2 = document.createElementNS(NS, 'text');
+        t2.setAttribute('x', tx); t2.setAttribute('y', ty + 13);
+        t2.setAttribute('class', 'csf-seg-label'); t2.setAttribute('font-size', '8.5');
+        t2.setAttribute('font-weight', '400');
+        t2.textContent = FUNCS[key].en;
+        g.appendChild(t1); g.appendChild(t2);
+        svg.appendChild(g);
+        segEls[key] = g;
+      });
+
+      // Centro: Gobernar
+      const gc = document.createElementNS(NS, 'g');
+      gc.setAttribute('class', 'csf-seg');
+      gc.setAttribute('tabindex', '0');
+      gc.setAttribute('role', 'button');
+      gc.setAttribute('aria-label', 'Gobernar');
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', cx); c.setAttribute('cy', cy); c.setAttribute('r', rIn - 6);
+      c.setAttribute('fill', FUNCS.GV.color);
+      gc.appendChild(c);
+      const ct1 = document.createElementNS(NS, 'text');
+      ct1.setAttribute('x', cx); ct1.setAttribute('y', cy + 1);
+      ct1.setAttribute('class', 'csf-seg-label'); ct1.setAttribute('font-size', '20');
+      ct1.setAttribute('fill', '#1C1917');
+      ct1.style.fill = '#1C1917';
+      ct1.textContent = 'GV';
+      const ct2 = document.createElementNS(NS, 'text');
+      ct2.setAttribute('x', cx); ct2.setAttribute('y', cy + 17);
+      ct2.setAttribute('class', 'csf-seg-label'); ct2.setAttribute('font-size', '9');
+      ct2.style.fill = '#1C1917';
+      ct2.textContent = 'GOVERN';
+      gc.appendChild(ct1); gc.appendChild(ct2);
+      svg.appendChild(gc);
+      segEls.GV = gc;
+
+      const panel = document.getElementById('csfPanel');
+
+      function renderPanel(key) {
+        const f = FUNCS[key];
+        Object.keys(segEls).forEach((k) => segEls[k].classList.toggle('active', k === key));
+        panel.style.borderTopColor = f.color;
+        const catsHtml = f.cats.map((cat) =>
+          '<li class="csf-cat-item"><span class="csf-cat-code" style="color:' + f.color + '">' + cat[0] +
+          '</span><span>' + cat[1] + '</span><span class="csf-cat-count">' + cat[2] + '</span></li>'
+        ).join('');
+        panel.innerHTML =
+          '<span class="csf-panel-code" style="color:' + f.color + '">FUNCIÓN ' + key + ' · ' + f.en + ' · ' + f.cats.length + ' CATEGORÍAS · ' + f.subs + ' SUBCATEGORÍAS</span>' +
+          '<h3 class="csf-panel-title">' + f.name + '</h3>' +
+          '<div class="csf-official"><span>Definición oficial (NIST CSWP 29)</span>"' + f.official + '"<br>' + f.es + '</div>' +
+          '<ul class="csf-cat-list">' + catsHtml + '</ul>' +
+          '<div class="perspectives-grid">' +
+            '<div class="perspective-box box-specialist"><div class="perspective-label">Perspectiva Especialista</div><p class="perspective-text">' + f.spec + '</p></div>' +
+            '<div class="perspective-box box-executive"><div class="perspective-label">Perspectiva Ejecutiva</div><p class="perspective-text">' + f.exec + '</p></div>' +
+          '</div>';
+      }
+
+      Object.keys(segEls).forEach((k) => {
+        segEls[k].addEventListener('click', () => renderPanel(k));
+        segEls[k].addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); renderPanel(k); }
+        });
+      });
+      renderPanel('GV');
+
+      // ---------- Autoevaluación de Perfil (radar) ----------
+      const PROFILE_KEYS = ['GV', 'ID', 'PR', 'DE', 'RS', 'RC'];
+      const LEVELS = ['1 · Parcial', '2 · Informado', '3 · Repetible', '4 · Adaptativo'];
+      const defaults = { GV: [1, 3], ID: [2, 3], PR: [2, 3], DE: [1, 3], RS: [1, 3], RC: [2, 3] };
+      const controls = document.getElementById('profileControls');
+      const state = {};
+
+      function makeSelect(value) {
+        const s = document.createElement('select');
+        s.className = 'sim-select';
+        LEVELS.forEach((lbl, i) => {
+          const o = document.createElement('option');
+          o.value = i + 1; o.textContent = lbl;
+          if (i + 1 === value) o.selected = true;
+          s.appendChild(o);
+        });
+        return s;
+      }
+
+      PROFILE_KEYS.forEach((k) => {
+        state[k] = { cur: defaults[k][0], tgt: defaults[k][1] };
+        const row = document.createElement('div');
+        row.className = 'profile-row';
+        const lbl = document.createElement('span');
+        lbl.innerHTML = '<span style="font-family:var(--font-mono);font-weight:700;color:' + FUNCS[k].color + '">' + k + '</span> ' + FUNCS[k].name;
+        const wrapCur = document.createElement('div');
+        wrapCur.className = 'profile-field-wrap';
+        wrapCur.innerHTML = '<span class="profile-row-head">Actual</span>';
+        const sCur = makeSelect(state[k].cur);
+        wrapCur.appendChild(sCur);
+
+        const wrapTgt = document.createElement('div');
+        wrapTgt.className = 'profile-field-wrap';
+        wrapTgt.innerHTML = '<span class="profile-row-head">Objetivo</span>';
+        const sTgt = makeSelect(state[k].tgt);
+        wrapTgt.appendChild(sTgt);
+
+        sCur.setAttribute('aria-label', 'Nivel actual ' + FUNCS[k].name);
+        sTgt.setAttribute('aria-label', 'Nivel objetivo ' + FUNCS[k].name);
+        sCur.addEventListener('change', () => { state[k].cur = +sCur.value; drawRadar(); });
+        sTgt.addEventListener('change', () => { state[k].tgt = +sTgt.value; drawRadar(); });
+        row.appendChild(lbl); row.appendChild(wrapCur); row.appendChild(wrapTgt);
+        controls.appendChild(row);
+      });
+
+      const radar = document.getElementById('profileRadar');
+      const RX = 180, RY = 170, RMAX = 120;
+
+      function rp(i, v) {
+        const ang = (-90 + i * 60) * Math.PI / 180;
+        const r = (v / 4) * RMAX;
+        return [RX + r * Math.cos(ang), RY + r * Math.sin(ang)];
+      }
+
+      function drawRadar() {
+        let html = '';
+        for (let lvl = 1; lvl <= 4; lvl++) {
+          const pts = PROFILE_KEYS.map((_, i) => rp(i, lvl).join(',')).join(' ');
+          html += '<polygon points="' + pts + '" fill="none" stroke="rgba(255,255,255,' + (lvl === 4 ? 0.18 : 0.08) + ')" stroke-width="1"/>';
+        }
+        PROFILE_KEYS.forEach((k, i) => {
+          const [x, y] = rp(i, 4);
+          html += '<line x1="' + RX + '" y1="' + RY + '" x2="' + x + '" y2="' + y + '" stroke="rgba(255,255,255,0.08)"/>';
+          const [lx, ly] = rp(i, 4.75);
+          html += '<text x="' + lx + '" y="' + (ly + 4) + '" fill="' + FUNCS[k].color + '" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" text-anchor="middle">' + k + '</text>';
+        });
+        const tgtPts = PROFILE_KEYS.map((k, i) => rp(i, state[k].tgt).join(',')).join(' ');
+        const curPts = PROFILE_KEYS.map((k, i) => rp(i, state[k].cur).join(',')).join(' ');
+        html += '<polygon points="' + tgtPts + '" fill="rgba(16,185,129,0.14)" stroke="#10B981" stroke-width="2" stroke-dasharray="5 3"/>';
+        html += '<polygon points="' + curPts + '" fill="rgba(217,30,54,0.22)" stroke="#D91E36" stroke-width="2.2"/>';
+        PROFILE_KEYS.forEach((k, i) => {
+          const [x, y] = rp(i, state[k].cur);
+          html += '<circle cx="' + x + '" cy="' + y + '" r="3.5" fill="#D91E36" stroke="#090B10" stroke-width="1.5"/>';
+        });
+        radar.innerHTML = html;
+
+        const gaps = PROFILE_KEYS
+          .map((k) => ({ k: k, gap: state[k].tgt - state[k].cur }))
+          .sort((a, b) => b.gap - a.gap);
+        const list = document.getElementById('profileGaps');
+        list.innerHTML = gaps.map((g) => {
+          let msg, color;
+          if (g.gap > 0) { msg = 'Brecha de ' + g.gap + ' nivel' + (g.gap > 1 ? 'es' : '') + ': priorizar en el plan de acción.'; color = g.gap >= 2 ? '#F87171' : '#FBBF24'; }
+          else if (g.gap === 0) { msg = 'Objetivo alcanzado: mantener y medir.'; color = '#34D399'; }
+          else { msg = 'Por sobre el objetivo: revisar si el esfuerzo es proporcional al riesgo.'; color = '#94A3B8'; }
+          return '<li class="profile-gap-item"><span><span style="font-family:var(--font-mono);font-weight:700;color:' + FUNCS[g.k].color + '">' + g.k + '</span> ' + FUNCS[g.k].name + '</span><span style="font-family:var(--font-mono);font-size:0.8rem;color:' + color + '">' + msg + '</span></li>';
+        }).join('');
+        const openCount = gaps.filter((g) => g.gap > 0).length;
+        const avgCur = (PROFILE_KEYS.reduce((s, k) => s + state[k].cur, 0) / 6).toFixed(1);
+        const avgTgt = (PROFILE_KEYS.reduce((s, k) => s + state[k].tgt, 0) / 6).toFixed(1);
+        const noteEl = document.getElementById('profileSummaryNote');
+        if (noteEl) {
+          noteEl.textContent = 'Promedio actual: ' + avgCur + ' / 4 · Promedio objetivo: ' + avgTgt + ' / 4 · Funciones con brecha abierta: ' + openCount + ' de 6.';
+        }
+      }
+      drawRadar();
+    })();
+  </script>
+
+  <script src="./src/site.js" defer></script>
+</body>
+</html>

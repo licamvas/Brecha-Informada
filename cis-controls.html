@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CIS Critical Security Controls v8 | Brecha Informada</title>
+  <meta
+    name="description"
+    content="Guía completa de CIS Critical Security Controls v8: Grupos de Implementación IG1, IG2 e IG3 y análisis técnico y ejecutivo de los 18 controles críticos."
+  />
+  <link rel="canonical" href="https://brechainformada.com/cis-controls.html" />
+
+  <!-- Open Graph / LinkedIn / WhatsApp -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://brechainformada.com/cis-controls.html" />
+  <meta property="og:site_name" content="Brecha Informada" />
+  <meta property="og:locale" content="es_CL" />
+  <meta property="og:title" content="CIS Critical Security Controls v8 | Brecha Informada" />
+  <meta property="og:description" content="Los 18 controles críticos de CIS v8 y los Grupos de Implementación IG1, IG2 e IG3 explicados en enfoque Especialista y Ejecutivo." />
+  <meta property="og:image" content="https://brechainformada.com/assets/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="CIS Critical Security Controls v8 | Brecha Informada" />
+  <meta name="twitter:description" content="Guía interactiva de los 18 controles CIS v8 y grupos IG1, IG2 e IG3." />
+  <meta name="twitter:image" content="https://brechainformada.com/assets/logo.png" />
+
+  <!-- Fuentes: Space Grotesk + Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body data-view-mode="specialist">
+
+  <!-- Barra de Navegación Superior -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="./index.html" class="brand">
+        <img src="./assets/logo.png" alt="Logo Brecha Informada" class="brand-mini-logo" />
+        <div class="brand-text-wrap">
+          <span class="brand-name">Brecha Informada</span>
+          <span class="brand-status">
+            <span class="status-dot"></span>
+            La información es poder
+          </span>
+        </div>
+      </a>
+
+      <nav aria-label="Navegación principal">
+        <ul class="nav-menu">
+          <li>
+            <a href="./index.html" class="nav-link">
+              <span class="nav-link-code">01.</span> Enfoque
+            </a>
+          </li>
+          <li class="nav-item-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger">
+              <span class="nav-link-code">02.</span> Sobre mí <span class="dropdown-caret">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu">
+              <li>
+                <a href="./sobre-mi.html" class="dropdown-link">
+                  <span class="dropdown-link-code">PERFIL &amp; TRAYECTORIA</span>
+                  <span class="dropdown-link-title">Carta de Presentación</span>
+                  <span class="dropdown-link-sub">Lic. Camilo Vásquez · Formación y experiencia</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./ensayos.html" class="dropdown-link">
+                  <span class="dropdown-link-code">PUBLICACIONES</span>
+                  <span class="dropdown-link-title">Artículos y Ensayos</span>
+                  <span class="dropdown-link-sub">Análisis en LinkedIn Pulse y columnas de opinión</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger" style="color: var(--ivory-primary);">
+              <span class="nav-link-code">03.</span> Normativas <span class="dropdown-caret">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu">
+              <li>
+                <a href="./iso-27001.html" class="dropdown-link">
+                  <span class="dropdown-link-code">ESTÁNDAR INTERNACIONAL</span>
+                  <span class="dropdown-link-title">ISO 27.001:2022</span>
+                  <span class="dropdown-link-sub">Guía completa: Cláusulas 4–10 y 93 Controles</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./ley-21663.html" class="dropdown-link">
+                  <span class="dropdown-link-code">LEGISLACIÓN CHILENA</span>
+                  <span class="dropdown-link-title">Ley N° 21.663 (Ley Marco)</span>
+                  <span class="dropdown-link-sub">ANCI, Servicios Esenciales, OIV y reporte de incidentes</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./ley-21719.html" class="dropdown-link">
+                  <span class="dropdown-link-code">LEGISLACIÓN CHILENA</span>
+                  <span class="dropdown-link-title">Ley N° 21.719 (Datos Personales)</span>
+                  <span class="dropdown-link-sub">Derechos ARSOP+, Agencia de Datos y obligaciones</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./cis-controls.html" class="dropdown-link">
+                  <span class="dropdown-link-code">MARCO TÉCNICO</span>
+                  <span class="dropdown-link-title">CIS Controls v8</span>
+                  <span class="dropdown-link-sub">Los 18 controles críticos y grupos IG1, IG2 e IG3</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./nist-csf.html" class="dropdown-link">
+                  <span class="dropdown-link-code">MARCO DE GESTIÓN DE RIESGO</span>
+                  <span class="dropdown-link-title">NIST CSF 2.0</span>
+                  <span class="dropdown-link-sub">6 Funciones, Tiers y Perfiles: guía didáctica interactiva</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger">
+              <span class="nav-link-code">04.</span> Recursos <span class="dropdown-caret">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu">
+              <li>
+                <a href="./recursos.html" class="dropdown-link">
+                  <span class="dropdown-link-code">DIRECTORIO</span>
+                  <span class="dropdown-link-title">Sitios de Interés</span>
+                  <span class="dropdown-link-sub">Leyes chilenas, universidades, laboratorios y comunidad</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./herramientas.html" class="dropdown-link">
+                  <span class="dropdown-link-code">STACK TÉCNICO</span>
+                  <span class="dropdown-link-title">Herramientas de Trabajo</span>
+                  <span class="dropdown-link-sub">Utilidades que uso en el día a día para analizar y defender</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./costo-ciberseguridad.html" class="dropdown-link">
+                  <span class="dropdown-link-code">ANÁLISIS ECONÓMICO</span>
+                  <span class="dropdown-link-title">El Costo de la Ciberseguridad</span>
+                  <span class="dropdown-link-sub">Invertir en prevención vs. pagar rescates de ransomware</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger">
+              <span class="nav-link-code">05.</span> Inversiones <span class="dropdown-caret">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu">
+              <li>
+                <a href="./interes-compuesto.html" class="dropdown-link">
+                  <span class="dropdown-link-code">BONUS // FINANZAS PERSONALES</span>
+                  <span class="dropdown-link-title">La Magia del Interés Compuesto</span>
+                  <span class="dropdown-link-sub">Curva exponencial, simulador de patrimonio y fuentes oficiales</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./bitcoin.html" class="dropdown-link">
+                  <span class="dropdown-link-code">PROTOCOLO &amp; CRIPTOGRAFÍA</span>
+                  <span class="dropdown-link-title">Bitcoin: Técnica, Filosofía y Uso</span>
+                  <span class="dropdown-link-sub">Arquitectura SHA-256, origen Cypherpunk, Halving y autocustodia</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <a href="./contacto.html" class="nav-cta">Contacto →</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Cabecera de Página Normativa -->
+    <section class="iso-hero">
+      <!-- Subnavegación rápida dentro de Normativas -->
+      <div class="subpage-tabs" aria-label="Subsecciones de Normativas">
+        <a href="./iso-27001.html" class="subpage-tab-link">01. ISO/IEC 27001:2022</a>
+        <a href="./ley-21663.html" class="subpage-tab-link">02. Ley N° 21.663 (Ley Marco)</a>
+        <a href="./ley-21719.html" class="subpage-tab-link">03. Ley N° 21.719 (Datos Personales)</a>
+        <a href="./cis-controls.html" class="subpage-tab-link active">04. CIS Controls v8</a>
+        <a href="./nist-csf.html" class="subpage-tab-link">05. NIST CSF 2.0</a>
+      </div>
+
+      <div class="iso-hero-inner">
+        <div class="iso-breadcrumb">
+          <a href="./index.html">INICIO</a>
+          <span>/</span>
+          <span>NORMATIVAS</span>
+          <span>/</span>
+          <span style="color: var(--crimson-bright);">CIS CONTROLS V8</span>
+        </div>
+
+        <h1 class="iso-title">
+          CIS Critical Security <span>Controls v8</span>
+        </h1>
+
+        <p class="iso-lead">
+          El marco del Center for Internet Security (CIS) agrupa y prioriza las defensas técnicas con mayor retorno de mitigación frente a los vectores de ataque reales documentados en reportes forenses. A diferencia de los estándares de gestión documental, CIS v8 entrega 18 controles prescriptivos y 153 salvaguardas medibles, escalonadas en tres Grupos de Implementación (IG1, IG2 e IG3) según el perfil de riesgo y madurez de la organización.
+        </p>
+
+        <div class="iso-stats-row">
+          <div class="iso-stat-badge">
+            <span class="stat-num">18</span>
+            <span class="stat-txt">Controles Críticos Priorizados</span>
+          </div>
+          <div class="iso-stat-badge">
+            <span class="stat-num">153</span>
+            <span class="stat-txt">Salvaguardas Técnicas (Safeguards)</span>
+          </div>
+          <div class="iso-stat-badge">
+            <span class="stat-num">IG1 · IG2 · IG3</span>
+            <span class="stat-txt">Grupos de Implementación Acumulativos</span>
+          </div>
+          <div class="iso-stat-badge">
+            <span class="stat-num">56</span>
+            <span class="stat-txt">Salvaguardas en Higiene Cibernética Esencial (IG1)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Barra Pegajosa de Conmutación: Especialista vs Ejecutivo -->
+    <div class="audience-switcher-bar">
+      <div class="audience-switcher-inner">
+        <div class="audience-switcher-label">
+          <span>MODO DE LECTURA //</span> Selecciona el enfoque según tu rol en la organización:
+        </div>
+        <div class="audience-toggle-group" role="group" aria-label="Selector de audiencia">
+          <button type="button" class="audience-btn active" data-mode="specialist">
+            Enfoque Especialista / Técnico
+          </button>
+          <button type="button" class="audience-btn" data-mode="executive">
+            Enfoque Ejecutivo / Alta Dirección
+          </button>
+          <button type="button" class="audience-btn" data-mode="both">
+            Comparar Ambos
+          </button>
+        </div>
+        <button type="button" class="btn-print-guide" onclick="window.print()">
+          Imprimir / PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- Layout Principal con Índice Lateral -->
+    <div class="iso-layout">
+
+      <!-- Sidebar TOC -->
+      <aside class="iso-sidebar" aria-label="Índice de la norma">
+        <div class="iso-toc-card">
+          <div class="iso-toc-title">ESTRUCTURA DE LA GUÍA</div>
+          <ul class="iso-toc-list">
+            <li><a href="#grupos-ig" class="iso-toc-link"><span>01</span> Grupos IG1, IG2 e IG3</a></li>
+            <li><a href="#explorador-18" class="iso-toc-link"><span>02</span> Los 18 Controles CIS v8</a></li>
+            <li><a href="#mapeo-normativo" class="iso-toc-link"><span>03</span> Relación con ISO 27001 y Ley 21.663</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Contenido Principal -->
+      <div class="iso-content">
+
+        <!-- SECCIÓN 1: GRUPOS DE IMPLEMENTACIÓN (IG1, IG2, IG3) -->
+        <section class="iso-section-block" id="grupos-ig">
+          <span class="iso-section-kicker">Priorización Basada en Capacidad y Riesgo</span>
+          <h2 class="iso-section-heading">1. Grupos de Implementación: IG1, IG2 e IG3</h2>
+          <p class="iso-section-intro">
+            Para evitar que las organizaciones pequeñas o medianas abandonen el marco por falta de presupuesto o personal dedicado, CIS v8 divide sus 153 salvaguardas en tres niveles acumulativos. Cada grupo suma las salvaguardas del grupo anterior.
+          </p>
+
+          <div class="clause-grid">
+            <!-- IG1 -->
+            <article class="clause-card">
+              <div class="clause-header">
+                <div class="clause-Title-wrap">
+                  <span class="clause-number">IG1 // 56 SALVAGUARDAS</span>
+                  <h3 class="clause-title">Grupo de Implementación 1: Higiene Cibernética Esencial</h3>
+                </div>
+                <span class="clause-tag">Base Mínima Obligatoria</span>
+              </div>
+              <div class="clause-body">
+                <div class="perspective-box specialist">
+                  <div class="perspective-label">Enfoque Especialista (CISO / Ingeniero / Auditor)</div>
+                  <p class="perspective-text">
+                    Reúne 56 salvaguardas diseñadas para implementarse con herramientas comerciales estándar o nativas del sistema operativo sin requerir un equipo SOC dedicado. Cubre inventario básico de hardware y software, parches automatizados, MFA en accesos remotos y administrativos, antimalware gestionado, copias de seguridad aisladas (3-2-1) y deshabilitación de cuentas por defecto.
+                  </p>
+                </div>
+                <div class="perspective-box executive">
+                  <div class="perspective-label">Enfoque Ejecutivo (Directorio / Gerencia General)</div>
+                  <p class="perspective-text">
+                    El estándar CIS define a IG1 como el piso mínimo de higiene cibernética exigible a cualquier empresa con operación digital. Detiene ataques oportunistas masivos, ransomware automatizado y robo básico de credenciales con baja inversión de capital.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- IG2 -->
+            <article class="clause-card">
+              <div class="clause-header">
+                <div class="clause-Title-wrap">
+                  <span class="clause-number">IG2 // +74 SALVAGUARDAS (130 EN TOTAL)</span>
+                  <h3 class="clause-title">Grupo de Implementación 2: Organizaciones con Riesgo Operacional y Regulatorio</h3>
+                </div>
+                <span class="clause-tag">Infraestructura Departamental y Datos Sensibles</span>
+              </div>
+              <div class="clause-body">
+                <div class="perspective-box specialist">
+                  <div class="perspective-label">Enfoque Especialista (CISO / Ingeniero / Auditor)</div>
+                  <p class="perspective-text">
+                    Suma 74 salvaguardas adicionales orientadas a organizaciones con administradores de TI/Seguridad dedicados e infraestructura híbrida (on-premise y nube). Incorpora descubrimiento activo automatizado de activos, centralización de logs en SIEM, escaneo continuo de vulnerabilidades, segmentación de red por VLAN/subredes, endurecimiento mediante plantillas CIS Benchmarks y pruebas anuales de respuesta a incidentes.
+                  </p>
+                </div>
+                <div class="perspective-box executive">
+                  <div class="perspective-label">Enfoque Ejecutivo (Directorio / Gerencia General)</div>
+                  <p class="perspective-text">
+                    Es la meta recomendada para medianas y grandes empresas en Chile sujetas a la Ley N° 21.719 (Datos Personales) o calificadas como Prestadores de Servicios Esenciales bajo la Ley N° 21.663. Permite detectar intrusiones en curso antes de que paralicen la operación.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- IG3 -->
+            <article class="clause-card">
+              <div class="clause-header">
+                <div class="clause-Title-wrap">
+                  <span class="clause-number">IG3 // +23 SALVAGUARDAS (153 EN TOTAL)</span>
+                  <h3 class="clause-title">Grupo de Implementación 3: Alta Madurez y Amenazas Dirigidas</h3>
+                </div>
+                <span class="clause-tag">OIV e Infraestructura Crítica</span>
+              </div>
+              <div class="clause-body">
+                <div class="perspective-box specialist">
+                  <div class="perspective-label">Enfoque Especialista (CISO / Ingeniero / Auditor)</div>
+                  <p class="perspective-text">
+                    Completa las 153 salvaguardas con las 23 medidas más exigentes del marco. Incluye control de ejecución de aplicaciones por listas blancas (allowlisting), gestión de acceso privilegiado con sesión grabada (PAM), control de acceso a la red 802.1X (NAC), análisis de seguridad en pipelines CI/CD (SAST/DAST), caza activa de amenazas y ejercicios de Red Team frente a adversarios persistentes.
+                  </p>
+                </div>
+                <div class="perspective-box executive">
+                  <div class="perspective-label">Enfoque Ejecutivo (Directorio / Gerencia General)</div>
+                  <p class="perspective-text">
+                    Orientado a bancos, telecomunicaciones, energía, salud crítica y Operadores de Importancia Vital (OIV) que enfrentan atacantes sofisticados capaces de eludir defensas convencionales.
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- SECCIÓN 2: EXPLORADOR DE LOS 18 CONTROLES -->
+        <section class="iso-section-block" id="explorador-18">
+          <span class="iso-section-kicker">Catálogo Completo CIS v8</span>
+          <h2 class="iso-section-heading">2. Explorador de los 18 Controles Críticos</h2>
+          <p class="iso-section-intro">
+            Filtra los 18 controles por categoría funcional o utiliza el buscador para revisar qué exige cada control en el plano técnico y qué pregunta de gobierno responde ante el directorio.
+          </p>
+
+          <!-- Barra de Filtro y Búsqueda -->
+          <div class="annex-filter-bar">
+            <div class="annex-domain-tabs" role="tablist" aria-label="Filtrar controles CIS por categoría">
+              <button type="button" class="annex-tab-btn active" data-cis-cat="all">
+                Todos <span class="tab-count-pill">18</span>
+              </button>
+              <button type="button" class="annex-tab-btn" data-cis-cat="Activos e Identidad">
+                Activos, Datos e Identidad (01–06) <span class="tab-count-pill">6</span>
+              </button>
+              <button type="button" class="annex-tab-btn" data-cis-cat="Infraestructura y Operaciones">
+                Vulnerabilidades, Logs y Red (07–13) <span class="tab-count-pill">7</span>
+              </button>
+              <button type="button" class="annex-tab-btn" data-cis-cat="Gobernanza, Apps y Respuesta">
+                Personas, Proveedores, Apps e IR (14–18) <span class="tab-count-pill">5</span>
+              </button>
+            </div>
+
+            <div class="annex-search-row">
+              <input
+                type="search"
+                id="cisSearchInput"
+                class="annex-search-input"
+                placeholder="Buscar por número o tema (ej: CIS 01, activos, MFA, logs, backups, pentesting, proveedores)..."
+                aria-label="Buscar controles CIS v8"
+              />
+              <div id="cisCountDisplay" class="annex-count-badge">
+                Mostrando 18 de 18 controles
+              </div>
+            </div>
+          </div>
+
+          <!-- Grilla de los 18 Controles renderizada por JS -->
+          <div id="cisControlsGrid" class="annex-controls-grid"></div>
+        </section>
+
+        <!-- SECCIÓN 3: MAPEO CON ISO 27001 Y LEY 21.663 -->
+        <section class="iso-section-block" id="mapeo-normativo">
+          <span class="iso-section-kicker">Convergencia de Marcos</span>
+          <h2 class="iso-section-heading">3. Cómo se articula CIS Controls v8 con ISO 27001 y la Ley N° 21.663</h2>
+          <p class="iso-section-intro">
+            En la práctica profesional, CIS Controls v8 e ISO/IEC 27001:2022 cumplen funciones complementarias: CIS detalla la configuración técnica y la norma ISO estructura el sistema de gestión auditable.
+          </p>
+
+          <div class="iso-table-wrap">
+            <table class="iso-table">
+              <thead>
+                <tr>
+                  <th>Dimensión</th>
+                  <th>CIS Controls v8</th>
+                  <th>ISO/IEC 27001:2022</th>
+                  <th>Ley N° 21.663 / Ley N° 21.719</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Propósito Central</strong></td>
+                  <td>Definir qué configurar y en qué orden técnico para reducir la superficie de ataque desde el primer mes (IG1 → IG2 → IG3).</td>
+                  <td>Establecer el Sistema de Gestión (SGSI), gobierno de riesgos, políticas y mejora continua certificable.</td>
+                  <td>Establecer deberes legales obligatorios, plazos de notificación de incidentes (3h/72h/15d) y régimen sancionatorio en Chile.</td>
+                </tr>
+                <tr>
+                  <td><strong>Nivel de Prescripción</strong></td>
+                  <td>Prescriptivo y medible (fija plazos de escaneo, frecuencia de respaldos y cobertura de MFA).</td>
+                  <td>Basado en riesgo: exige el control en el Anexo A y deja a la organización definir la métrica específica en su SoA.</td>
+                  <td>Exige medidas técnicas y organizativas proporcionales al riesgo y faculta a la ANCI para dictar estándares técnicos vinculantes.</td>
+                </tr>
+                <tr>
+                  <td><strong>Uso Recomendado</strong></td>
+                  <td>Guía de ingeniería para equipos de TI, SecOps y Blue Team (partiendo por las 56 salvaguardas de IG1).</td>
+                  <td>Marco rector del SGSI para auditoría externa, comité de seguridad y cumplimiento ante clientes e inversionistas.</td>
+                  <td>Marco de cumplimiento regulatorio nacional cuya evidencia técnica se construye con CIS v8 e ISO 27001.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Pie de Página -->
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-left">
+        <img src="./assets/logo.png" alt="Logo Brecha Informada" class="footer-logo" loading="lazy" decoding="async" />
+        <div>
+          <div class="footer-brand-name">Brecha Informada · Lic. Camilo Vásquez</div>
+          <div class="footer-brand-sub">Ingeniero y Licenciado en Ciberseguridad · Santiago de Chile</div>
+        </div>
+      </div>
+      <ul class="footer-links">
+        <li><a href="./index.html">Inicio</a></li>
+        <li><a href="./sobre-mi.html">Sobre mí</a></li>
+        <li><a href="./iso-27001.html">Normativas</a></li>
+        <li><a href="./recursos.html">Recursos</a></li>
+        <li><a href="./contacto.html">Contacto</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Script de los 18 Controles CIS v8 + Conmutador de Audiencia -->
+  <script>
+    const CIS_CONTROLS = [
+      {
+        code: "CIS 01",
+        category: "Activos e Identidad",
+        safeguards: "5 Salvaguardas (IG1: 2 · IG2: 2 · IG3: 1)",
+        title: "Inventario y Control de Activos Empresariales",
+        tech: "Mantener un inventario preciso y actualizado de todos los activos físicos, virtuales, remotos y en nube conectados a la red (servidores, estaciones, equipos IoT/OT). Incluye descubrimiento pasivo/activo en red, revisión periódica y control de acceso a red (NAC 802.1X en IG3) para aislar equipos no autorizados.",
+        exec: "Permite saber con exactitud qué equipos están conectados a la red de la empresa e impide que dispositivos ajenos o sin soporte accedan a recursos internos."
+      },
+      {
+        code: "CIS 02",
+        category: "Activos e Identidad",
+        safeguards: "7 Salvaguardas (IG1: 3 · IG2: 3 · IG3: 1)",
+        title: "Inventario y Control de Activos de Software",
+        tech: "Inventariar todo el software (sistemas operativos, aplicaciones y librerías) instalado en el parque empresarial. Exige eliminar software sin soporte del fabricante (EoL/EoS) y aplicar listas blancas de ejecución (application allowlisting) de binarios y scripts en IG2/IG3.",
+        exec: "Evita brechas originadas en programas obsoletos sin parches o software no autorizado instalado por usuarios, y ayuda a ordenar los costos de licenciamiento."
+      },
+      {
+        code: "CIS 03",
+        category: "Activos e Identidad",
+        safeguards: "14 Salvaguardas (IG1: 6 · IG2: 6 · IG3: 2)",
+        title: "Protección de Datos",
+        tech: "Identificar, clasificar, manipular, retener y eliminar datos según su sensibilidad. Exige cifrado en tránsito (TLS 1.2/1.3) y en reposo (BitLocker/FileVault/LUKS y bases de datos), listas de control de acceso (ACL) con mínimo privilegio, separación de datos de producción respecto a ambientes de prueba y herramientas DLP en IG3.",
+        exec: "Reduce el impacto legal y financiero ante el extravío de equipos o fugas de información y respalda el cumplimiento de la Ley N° 21.719 de Protección de Datos Personales."
+      },
+      {
+        code: "CIS 04",
+        category: "Activos e Identidad",
+        safeguards: "12 Salvaguardas (IG1: 7 · IG2: 4 · IG3: 1)",
+        title: "Configuración Segura de Activos y Software",
+        tech: "Establecer y mantener líneas base de endurecimiento (hardening) basadas en CIS Benchmarks o guías del fabricante para sistemas operativos, servidores, dispositivos de red y nube. Incluye desactivar servicios innecesarios, cambiar credenciales por defecto, bloqueo automático de sesión y gestión automatizada de deriva de configuración (drift).",
+        exec: "Gran parte de los incidentes aprovecha servicios abiertos o claves de fábrica. Estandarizar la configuración de los equipos disminuye la superficie expuesta sin costo adicional en licencias."
+      },
+      {
+        code: "CIS 05",
+        category: "Activos e Identidad",
+        safeguards: "6 Salvaguardas (IG1: 4 · IG2: 2 · IG3: 0)",
+        title: "Gestión de Cuentas",
+        tech: "Inventariar todas las cuentas de usuario, administrador y de servicio. Exige contraseñas extensas (mínimo 14 caracteres cuando no hay MFA o 8 con MFA), deshabilitar cuentas por defecto (root/admin local), revocación inmediata en bajas laborales, cuentas separadas para tareas administrativas y auditoría trimestral de cuentas inactivas.",
+        exec: "El uso de credenciales válidas de exempleados o proveedores inactivos es una de las formas de intrusión más frecuentes. Auditar y dar de baja cuentas a tiempo cierra ese acceso."
+      },
+      {
+        code: "CIS 06",
+        category: "Activos e Identidad",
+        safeguards: "8 Salvaguardas (IG1: 5 · IG2: 2 · IG3: 1)",
+        title: "Gestión del Control de Acceso",
+        tech: "Otorgar y revocar permisos bajo el principio de mínimo privilegio. Exige autenticación multifactor (MFA) obligatoria en todas las aplicaciones expuestas a internet, accesos remotos (VPN/ZTNA) y cuentas administrativas, centralización de identidad mediante SSO/IdP y gestión de acceso privilegiado (PAM) en IG2/IG3.",
+        exec: "Incluso si un colaborador cae en un engaño de phishing y entrega su clave, el uso obligatorio de MFA y privilegios acotados frena la toma de control y el movimiento lateral."
+      },
+      {
+        code: "CIS 07",
+        category: "Infraestructura y Operaciones",
+        safeguards: "7 Salvaguardas (IG1: 4 · IG2: 3 · IG3: 0)",
+        title: "Gestión Continua de Vulnerabilidades",
+        tech: "Aplicar parches automatizados mensuales (o más frecuentes ante vulnerabilidades explotadas activamente como CISA KEV) tanto al sistema operativo como a aplicaciones de terceros. En IG2/IG3 incorpora escaneos autenticados e inautenticados periódicos y priorización de remediación basada en riesgo (CVSS + EPSS).",
+        exec: "Acorta el tiempo que transcurre entre la publicación de una falla técnica y su corrección, lo que previene ataques sobre vulnerabilidades ya conocidas."
+      },
+      {
+        code: "CIS 08",
+        category: "Infraestructura y Operaciones",
+        safeguards: "12 Salvaguardas (IG1: 3 · IG2: 8 · IG3: 1)",
+        title: "Gestión de Registros de Auditoría (Audit Logs)",
+        tech: "Habilitar, recolectar, sincronizar por NTP y retener registros de eventos (autenticación, cambios de privilegios, ejecución de procesos, tráfico DNS y firewall) por un mínimo de 90 días. En IG2/IG3 exige centralización en SIEM y revisión periódica de alertas para correlación forense.",
+        exec: "Sin registros de auditoría es imposible responder en el plazo legal de 3 y 72 horas de la Ley N° 21.663 qué ocurrió, cómo entró el atacante y qué información fue comprometida."
+      },
+      {
+        code: "CIS 09",
+        category: "Infraestructura y Operaciones",
+        safeguards: "7 Salvaguardas (IG1: 2 · IG2: 4 · IG3: 1)",
+        title: "Protecciones de Correo Electrónico y Navegador Web",
+        tech: "Usar únicamente navegadores y clientes de correo con soporte activo, bloqueo por DNS de dominios maliciosos conocidos, autenticación de correo saliente y entrante mediante SPF, DKIM y DMARC (con política de rechazo o cuarentena), bloqueo de adjuntos ejecutables y desactivación de extensiones no autorizadas.",
+        exec: "El correo electrónico y la navegación web concentran la mayoría de las infecciones iniciales de malware y fraude ejecutivo (BEC). Estas medidas filtran enlaces y remitentes falsos antes de que lleguen al usuario."
+      },
+      {
+        code: "CIS 10",
+        category: "Infraestructura y Operaciones",
+        safeguards: "7 Salvaguardas (IG1: 3 · IG2: 4 · IG3: 0)",
+        title: "Defensas contra Malware",
+        tech: "Desplegar y mantener actualizado software antimalware o EDR gestionado centralmente en todos los endpoints y servidores, con análisis heurístico/comportamental activo, bloqueo de ejecución automática desde medios extraíbles (USB) e integración de telemetría con el SIEM.",
+        exec: "Permite detectar y detener la ejecución de ransomware, troyanos y herramientas de robo de credenciales en los equipos de trabajo y servidores."
+      },
+      {
+        code: "CIS 11",
+        category: "Infraestructura y Operaciones",
+        safeguards: "5 Salvaguardas (IG1: 4 · IG2: 1 · IG3: 0)",
+        title: "Recuperación de Datos (Backups)",
+        tech: "Ejecutar respaldos automatizados semanales o diarios de todos los activos en alcance, cifrar las copias en tránsito y en reposo, mantener al menos una copia aislada (inmutable, offline o en cuenta cloud segregada con credenciales independientes) y realizar pruebas trimestrales reales de restauración.",
+        exec: "Es la base de la continuidad operacional: si un ataque de ransomware cifra los servidores principales, contar con copias aisladas y probadas permite restaurar los sistemas sin pagar extorsiones."
+      },
+      {
+        code: "CIS 12",
+        category: "Infraestructura y Operaciones",
+        safeguards: "8 Salvaguardas (IG1: 2 · IG2: 5 · IG3: 1)",
+        title: "Gestión de Infraestructura de Red",
+        tech: "Mantener actualizado el firmware de routers, switches y firewalls, eliminar protocolos inseguros (Telnet, HTTP, SNMPv1/v2), segmentar la red separando usuarios, servidores críticos e invitados (Wi-Fi), administrar equipos mediante saltos dedicados (jump hosts) con MFA y desplegar arquitectura AAA/RADIUS.",
+        exec: "Impide que el compromiso de un equipo de oficina común permita al atacante alcanzar directamente los servidores financieros, industriales o bases de datos centrales."
+      },
+      {
+        code: "CIS 13",
+        category: "Infraestructura y Operaciones",
+        safeguards: "11 Salvaguardas (IG1: 0 · IG2: 6 · IG3: 5)",
+        title: "Monitoreo y Defensa de la Red",
+        tech: "Centralizar alertas de seguridad, desplegar sensores IDS/IPS de red y host (HIDS/NIDS), monitorear flujos de red (NetFlow/IPFIX), filtrar tráfico entre segmentos internos y ajustar umbrales de alerta para detectar exfiltración de datos, comando y control (C2) y movimientos laterales.",
+        exec: "Entrega visibilidad sobre lo que circula dentro de la red corporativa para contener incidentes en horas en lugar de descubrirlos meses después."
+      },
+      {
+        code: "CIS 14",
+        category: "Gobernanza, Apps y Respuesta",
+        safeguards: "9 Salvaguardas (IG1: 8 · IG2: 1 · IG3: 0)",
+        title: "Concientización y Entrenamiento de Habilidades de Seguridad",
+        tech: "Ejecutar un programa anual y de inducción para todo el personal que cubra reconocimiento de ingeniería social/phishing, uso de MFA y gestores de contraseñas, manejo de datos sensibles, riesgos de trabajo remoto, notificación temprana de incidentes y formación específica según rol técnico.",
+        exec: "Disminuye la tasa de éxito de los engaños por correo o teléfono y logra que el personal reporte a tiempo los intentos de fraude al equipo de seguridad."
+      },
+      {
+        code: "CIS 15",
+        category: "Gobernanza, Apps y Respuesta",
+        safeguards: "7 Salvaguardas (IG1: 1 · IG2: 3 · IG3: 3)",
+        title: "Gestión de Proveedores de Servicios",
+        tech: "Mantener un inventario de proveedores que procesan datos sensibles o administran infraestructura, clasificarlos por impacto, incorporar cláusulas contractuales de seguridad y notificación de brechas, evaluar su postura anualmente y revocar accesos de forma inmediata al término del contrato.",
+        exec: "Mitiga el riesgo de ataques a la cadena de suministro (requisito expreso del Art. 8 de la Ley N° 21.663 y del contrato de encargo en la Ley N° 21.719)."
+      },
+      {
+        code: "CIS 16",
+        category: "Gobernanza, Apps y Respuesta",
+        safeguards: "14 Salvaguardas (IG1: 0 · IG2: 11 · IG3: 3)",
+        title: "Seguridad del Software de Aplicaciones",
+        tech: "Establecer un ciclo de desarrollo seguro (SSDLC) para software propio o adquirido: separar ambientes de desarrollo y producción, mantener inventario de componentes y librerías de terceros (SBOM/SCA), aplicar análisis estático y dinámico (SAST/DAST), modelado de amenazas y capacitación en codificación segura (OWASP).",
+        exec: "Previene que los portales web, APIs o aplicaciones móviles desarrolladas por la empresa contengan fallas de diseño que expongan datos de clientes a través de internet."
+      },
+      {
+        code: "CIS 17",
+        category: "Gobernanza, Apps y Respuesta",
+        safeguards: "9 Salvaguardas (IG1: 3 · IG2: 5 · IG3: 1)",
+        title: "Gestión de Respuesta a Incidentes",
+        tech: "Designar responsables y suplentes para la conducción de incidentes, mantener información de contacto fuera de banda (CSIRT Nacional, reguladores, soporte forense, legal), documentar playbooks por escenario, realizar ejercicios anuales de simulación (tabletop) y ejecutar revisiones post-incidente.",
+        exec: "Permite una reacción coordinada técnica, legal y comunicacional bajo presión y el cumplimiento de la alerta temprana en 3 horas exigida por la Ley Marco de Ciberseguridad."
+      },
+      {
+        code: "CIS 18",
+        category: "Gobernanza, Apps y Respuesta",
+        safeguards: "5 Salvaguardas (IG1: 0 · IG2: 3 · IG3: 2)",
+        title: "Pruebas de Penetración (Penetration Testing)",
+        tech: "Establecer un programa periódico de pruebas de penetración externas e internas ejecutadas por especialistas calificados para validar la efectividad real de los controles desplegados. Estas pruebas combinan distintos hallazgos técnicos para evaluar el alcance de una intrusión y priorizar su corrección.",
+        exec: "Valida con pruebas reales de intrusión controlada si las inversiones realizadas en los 17 controles anteriores resisten un ataque dirigido antes de que lo intente un adversario real."
+      }
+    ];
+
+    (function () {
+      const grid = document.getElementById("cisControlsGrid");
+      const searchInput = document.getElementById("cisSearchInput");
+      const countDisplay = document.getElementById("cisCountDisplay");
+      const tabButtons = document.querySelectorAll("[data-cis-cat]");
+      let activeCat = "all";
+
+      function renderCIS() {
+        const query = (searchInput.value || "").trim().toLowerCase();
+        const filtered = CIS_CONTROLS.filter((item) => {
+          const matchCat = activeCat === "all" || item.category === activeCat;
+          const matchQuery =
+            !query ||
+            item.code.toLowerCase().includes(query) ||
+            item.title.toLowerCase().includes(query) ||
+            item.tech.toLowerCase().includes(query) ||
+            item.exec.toLowerCase().includes(query);
+          return matchCat && matchQuery;
+        });
+
+        countDisplay.textContent = `Mostrando ${filtered.length} de ${CIS_CONTROLS.length} controles`;
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `<div class="annex-empty">No se encontraron controles CIS que coincidan con la búsqueda.</div>`;
+          return;
+        }
+
+        grid.innerHTML = filtered
+          .map(
+            (c) => `
+          <article class="control-card">
+            <div class="control-card-top">
+              <span class="control-code">${c.code}</span>
+              <span class="control-domain-pill">${c.safeguards}</span>
+            </div>
+            <h3 class="control-title">${c.title}</h3>
+            <div class="control-perspectives">
+              <div class="perspective-box specialist">
+                <div class="perspective-label">Implementación Técnica (Especialista)</div>
+                <p class="perspective-text">${c.tech}</p>
+              </div>
+              <div class="perspective-box executive">
+                <div class="perspective-label">Valor de Negocio y Gobierno (Ejecutivo)</div>
+                <p class="perspective-text">${c.exec}</p>
+              </div>
+            </div>
+          </article>
+        `
+          )
+          .join("");
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCat = btn.getAttribute("data-cis-cat");
+          tabButtons.forEach((b) => b.classList.toggle("active", b === btn));
+          renderCIS();
+        });
+      });
+
+      searchInput.addEventListener("input", renderCIS);
+
+      const modeButtons = document.querySelectorAll(".audience-btn");
+      modeButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const mode = btn.getAttribute("data-mode");
+          document.body.setAttribute("data-view-mode", mode);
+          modeButtons.forEach((b) => {
+            b.classList.toggle("active", b.getAttribute("data-mode") === mode);
+          });
+        });
+      });
+
+      renderCIS();
+    })();
+  </script>
+
+  <script src="./src/site.js" defer></script>
+</body>
+</html>

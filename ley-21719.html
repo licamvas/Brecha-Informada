@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ley N° 21.719 (Protección de Datos Personales) | Brecha Informada</title>
+  <meta
+    name="description"
+    content="Guía completa de la Ley N° 21.719 de Protección de Datos Personales en Chile: principios, bases de licitud, derechos ARSOP+, Agencia de Protección de Datos, DPO y sanciones."
+  />
+  <link rel="canonical" href="https://brechainformada.com/ley-21719.html" />
+
+  <!-- Open Graph / LinkedIn / WhatsApp -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://brechainformada.com/ley-21719.html" />
+  <meta property="og:site_name" content="Brecha Informada" />
+  <meta property="og:locale" content="es_CL" />
+  <meta property="og:title" content="Ley N° 21.719 (Protección de Datos Personales) | Brecha Informada" />
+  <meta property="og:description" content="Guía práctica de la nueva Ley de Datos Personales en Chile: principios, derechos ARSOP+, seguridad técnica, DPIA, Agencia de Datos y multas." />
+  <meta property="og:image" content="https://brechainformada.com/assets/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Ley N° 21.719 (Protección de Datos Personales) | Brecha Informada" />
+  <meta name="twitter:description" content="Derechos ARSOP+, Agencia de Protección de Datos Personales, DPO y obligaciones." />
+  <meta name="twitter:image" content="https://brechainformada.com/assets/logo.png" />
+
+  <!-- Fuentes: Space Grotesk + Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body data-view-mode="specialist">
+
+  <!-- Barra de Navegación Superior -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="./index.html" class="brand">
+        <img src="./assets/logo.png" alt="Logo Brecha Informada" class="brand-mini-logo" />
+        <div class="brand-text-wrap">
+          <span class="brand-name">Brecha Informada</span>
+          <span class="brand-status">
+            <span class="status-dot"></span>
+            La información es poder
+          </span>
+        </div>
+      </a>
+
+      <nav aria-label="Navegación principal">
+        <ul class="nav-menu">
+          <li>
+            <a href="./index.html" class="nav-link">
+              <span class="nav-link-code">01.</span> Enfoque
+            </a>
+          </li>
+          <li class="nav-item-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger">
+              <span class="nav-link-code">02.</span> Sobre mí <span class="dropdown-caret">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu">
+              <li>
+                <a href="./sobre-mi.html" class="dropdown-link">
+                  <span class="dropdown-link-code">PERFIL &amp; TRAYECTORIA</span>
+                  <span class="dropdown-link-title">Carta de Presentación</span>
+                  <span class="dropdown-link-sub">Lic. Camilo Vásquez · Formación y experiencia</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./ensayos.html" class="dropdown-link">
+                  <span class="dropdown-link-code">PUBLICACIONES</span>
+                  <span class="dropdown-link-title">Artículos y Ensayos</span>
+                  <span class="dropdown-link-sub">Análisis en LinkedIn Pulse y columnas de opinión</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger" style="color: var(--ivory-primary);">
+              <span class="nav-link-code">03.</span> Normativas <span class="dropdown-caret">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu">
+              <li>
+                <a href="./iso-27001.html" class="dropdown-link">
+                  <span class="dropdown-link-code">ESTÁNDAR INTERNACIONAL</span>
+                  <span class="dropdown-link-title">ISO 27.001:2022</span>
+                  <span class="dropdown-link-sub">Guía completa: Cláusulas 4–10 y 93 Controles</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./ley-21663.html" class="dropdown-link">
+                  <span class="dropdown-link-code">LEGISLACIÓN CHILENA</span>
+                  <span class="dropdown-link-title">Ley N° 21.663 (Ley Marco)</span>
+                  <span class="dropdown-link-sub">ANCI, Servicios Esenciales, OIV y reporte de incidentes</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./ley-21719.html" class="dropdown-link">
+                  <span class="dropdown-link-code">LEGISLACIÓN CHILENA</span>
+                  <span class="dropdown-link-title">Ley N° 21.719 (Datos Personales)</span>
+                  <span class="dropdown-link-sub">Derechos ARSOP+, Agencia de Datos y obligaciones</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./cis-controls.html" class="dropdown-link">
+                  <span class="dropdown-link-code">MARCO TÉCNICO</span>
+                  <span class="dropdown-link-title">CIS Controls v8</span>
+                  <span class="dropdown-link-sub">Los 18 controles críticos y grupos IG1, IG2 e IG3</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./nist-csf.html" class="dropdown-link">
+                  <span class="dropdown-link-code">MARCO DE GESTIÓN DE RIESGO</span>
+                  <span class="dropdown-link-title">NIST CSF 2.0</span>
+                  <span class="dropdown-link-sub">6 Funciones, Tiers y Perfiles: guía didáctica interactiva</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger">
+              <span class="nav-link-code">04.</span> Recursos <span class="dropdown-caret">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu">
+              <li>
+                <a href="./recursos.html" class="dropdown-link">
+                  <span class="dropdown-link-code">DIRECTORIO</span>
+                  <span class="dropdown-link-title">Sitios de Interés</span>
+                  <span class="dropdown-link-sub">Leyes chilenas, universidades, laboratorios y comunidad</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./herramientas.html" class="dropdown-link">
+                  <span class="dropdown-link-code">STACK TÉCNICO</span>
+                  <span class="dropdown-link-title">Herramientas de Trabajo</span>
+                  <span class="dropdown-link-sub">Utilidades que uso en el día a día para analizar y defender</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./costo-ciberseguridad.html" class="dropdown-link">
+                  <span class="dropdown-link-code">ANÁLISIS ECONÓMICO</span>
+                  <span class="dropdown-link-title">El Costo de la Ciberseguridad</span>
+                  <span class="dropdown-link-sub">Invertir en prevención vs. pagar rescates de ransomware</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger">
+              <span class="nav-link-code">05.</span> Inversiones <span class="dropdown-caret">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu">
+              <li>
+                <a href="./interes-compuesto.html" class="dropdown-link">
+                  <span class="dropdown-link-code">BONUS // FINANZAS PERSONALES</span>
+                  <span class="dropdown-link-title">La Magia del Interés Compuesto</span>
+                  <span class="dropdown-link-sub">Curva exponencial, simulador de patrimonio y fuentes oficiales</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./bitcoin.html" class="dropdown-link">
+                  <span class="dropdown-link-code">PROTOCOLO &amp; CRIPTOGRAFÍA</span>
+                  <span class="dropdown-link-title">Bitcoin: Técnica, Filosofía y Uso</span>
+                  <span class="dropdown-link-sub">Arquitectura SHA-256, origen Cypherpunk, Halving y autocustodia</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <a href="./contacto.html" class="nav-cta">Contacto →</a>
+    </div>
+  </header>
+
+  <main class="norm-page-wrapper">
+
+    <!-- Subnavegación rápida dentro de Normativas -->
+    <div class="subpage-tabs" aria-label="Subsecciones de Normativas">
+      <a href="./iso-27001.html" class="subpage-tab-link">01. ISO/IEC 27001:2022</a>
+      <a href="./ley-21663.html" class="subpage-tab-link">02. Ley N° 21.663 (Ley Marco)</a>
+      <a href="./ley-21719.html" class="subpage-tab-link active">03. Ley N° 21.719 (Datos Personales)</a>
+      <a href="./cis-controls.html" class="subpage-tab-link">04. CIS Controls v8</a>
+      <a href="./nist-csf.html" class="subpage-tab-link">05. NIST CSF 2.0</a>
+    </div>
+
+    <!-- Banner Hero con Selector Especialista / Ejecutivo -->
+    <section class="norm-hero-banner">
+      <div class="norm-top-bar">
+        <div class="norm-breadcrumb" style="margin-bottom: 0;">
+          <span>Normativas</span>
+          <span>→</span>
+          <span class="current">Ley N° 21.719 · Protección de Datos Personales (Chile)</span>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
+          <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--slate-text); text-transform: uppercase;">
+            Enfoque de lectura:
+          </span>
+          <div class="audience-switcher" role="group" aria-label="Selector de enfoque Especialista o Ejecutivo">
+            <button type="button" class="audience-btn active" data-mode="specialist">
+              Especialista
+            </button>
+            <button type="button" class="audience-btn" data-mode="executive">
+              Ejecutivo
+            </button>
+            <button type="button" class="audience-btn" data-mode="both">
+              Comparar Ambos
+            </button>
+          </div>
+          <button type="button" class="btn-print-guide" onclick="window.print()">
+            Imprimir / PDF
+          </button>
+        </div>
+      </div>
+
+      <h1 class="norm-hero-title">
+        Ley N° 21.719 · Protección y Tratamiento de los Datos Personales
+      </h1>
+
+      <p class="norm-hero-lead">
+        Publicada en diciembre de 2024 para actualizar la Ley N° 19.628 de 1999 y alinear la legislación chilena con el estándar europeo (RGPD / GDPR). Crea la Agencia de Protección de Datos Personales, exige seguridad desde el diseño, obliga a reportar vulneraciones de datos y establece multas de hasta 20.000 UTM.
+      </p>
+
+      <div class="norm-QuickStats">
+        <div class="norm-stat-box">
+          <div class="norm-stat-num">Dic. 2026</div>
+          <div class="norm-stat-label">Entrada en Vigencia</div>
+          <div class="norm-stat-sub">24 meses de vacancia legal tras su publicación en diciembre 2024.</div>
+        </div>
+
+        <div class="norm-stat-box">
+          <div class="norm-stat-num">ARSOP+</div>
+          <div class="norm-stat-label">Derechos del Titular</div>
+          <div class="norm-stat-sub">Acceso, Rectificación, Supresión, Oposición, Portabilidad y Decisiones Automatizadas.</div>
+        </div>
+
+        <div class="norm-stat-box">
+          <div class="norm-stat-num">APDP</div>
+          <div class="norm-stat-label">Nueva Agencia</div>
+          <div class="norm-stat-sub">Agencia de Protección de Datos Personales con potestad sancionatoria.</div>
+        </div>
+
+        <div class="norm-stat-box">
+          <div class="norm-stat-num">20.000 UTM</div>
+          <div class="norm-stat-label">Multas Gravísimas</div>
+          <div class="norm-stat-sub">Aumentables en reincidencia hasta el 4% de los ingresos anuales.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="iso-layout-grid">
+
+      <!-- Índice Lateral Fijo -->
+      <aside class="iso-toc-sidebar" aria-label="Índice de la Ley 21.719">
+        <div class="iso-toc-title">// Modo de Vista</div>
+        <div class="audience-switcher" style="width: 100%; display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 1.15rem;">
+          <button type="button" class="audience-btn active" data-mode="specialist" style="text-align: center; padding: 0.4rem;">
+            Especialista
+          </button>
+          <button type="button" class="audience-btn" data-mode="executive" style="text-align: center; padding: 0.4rem;">
+            Ejecutivo
+          </button>
+        </div>
+
+        <div class="iso-toc-title">// Contenido de la Ley</div>
+        <ul class="iso-toc-list">
+          <li><a href="#principios-licitud" class="iso-toc-link">01. Principios y Bases de Licitud</a></li>
+          <li><a href="#derechos-arsop" class="iso-toc-link">02. Derechos ARSOP+</a></li>
+          <li><a href="#seguridad-brechas" class="iso-toc-link">03. Seguridad, EIPD y Brechas</a></li>
+          <li><a href="#datos-sensibles" class="iso-toc-link">04. Datos Sensibles y Salud</a></li>
+          <li><a href="#agencia-sanciones" class="iso-toc-link">05. Agencia, DPO y Multas</a></li>
+        </ul>
+      </aside>
+
+      <!-- Columna de Contenido -->
+      <div class="iso-content-column">
+
+        <!-- SECCIÓN 1: PRINCIPIOS Y BASES DE LICITUD -->
+        <section class="iso-section-block" id="principios-licitud">
+          <span class="iso-section-kicker">Título Preliminar y Título II</span>
+          <h2 class="iso-section-heading">1. Principios del Tratamiento y Bases de Licitud</h2>
+          <p class="iso-section-intro">
+            La ley termina con la idea de que "lo que está en fuentes públicas se puede usar libremente" e introduce el principio de responsabilidad proactiva y demostrada (accountability).
+          </p>
+
+          <div class="subclauses-list">
+            <div class="subclause-card">
+              <div class="subclause-header">
+                <h3 class="subclause-title">
+                  <span class="subclause-num">Art. 3</span>
+                  Principios rectores de la protección de datos
+                </h3>
+              </div>
+              <p class="subclause-official">
+                Todo tratamiento de datos personales debe respetar los principios de licitud y lealtad, finalidad (recolectar datos solo para fines específicos, explícitos y lícitos), proporcionalidad (minimización de datos al mínimo necesario), calidad (datos exactos y actualizados), responsabilidad, seguridad, transparencia e información, y confidencialidad.
+              </p>
+              <div class="subclause-dual-boxes">
+                <div class="box-specialist view-only-specialist">
+                  <span class="box-specialist-title">// Criterio Especialista</span>
+                  El principio de proporcionalidad y protección desde el diseño y por defecto (Art. 14 ter) obliga a revisar formularios, bases de datos y APIs para eliminar campos que se pedían "por si acaso" y establecer plazos técnicos de retención y borrado o anonimización automática una vez cumplida la finalidad.
+                </div>
+                <div class="box-plain view-only-executive">
+                  <span class="box-plain-title">// Lectura Ejecutiva</span>
+                  La organización solo puede pedir los datos estrictamente necesarios para el servicio que presta, debe informar con claridad para qué los usará y tiene que poder demostrar ante la Agencia que cumple con la ley.
+                </div>
+              </div>
+            </div>
+
+            <div class="subclause-card">
+              <div class="subclause-header">
+                <h3 class="subclause-title">
+                  <span class="subclause-num">Art. 12 y 13</span>
+                  Bases de Licitud del Tratamiento
+                </h3>
+              </div>
+              <p class="subclause-official">
+                El tratamiento solo es lícito si cuenta con el consentimiento libre, informado, específico e inequívoco del titular, o bien si se funda en una de las causales legales: ejecución de un contrato con el titular, cumplimiento de una obligación legal, defensa de derechos ante tribunales o satisfacción de un interés legítimo del responsable (siempre que no prevalezcan los derechos del titular).
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECCIÓN 2: DERECHOS ARSOP+ -->
+        <section class="iso-section-block" id="derechos-arsop">
+          <span class="iso-section-kicker">Título I · Artículos 4 al 11</span>
+          <h2 class="iso-section-heading">2. Derechos del Titular (ARSOP+)</h2>
+          <p class="iso-section-intro">
+            Los titulares tienen derechos irrenunciables que el responsable de datos debe responder de manera gratuita dentro de un plazo legal máximo de 30 días corridos.
+          </p>
+
+          <div class="pillars-strip" style="max-width: 100%; margin-bottom: 0;">
+            <div class="pillar-item">
+              <span class="pillar-code">ACCESO Y RECTIFICACIÓN</span>
+              <div class="pillar-name">Saber y Corregir</div>
+              <div class="pillar-sub">Confirmar qué datos se tratan, su origen, cesiones a terceros y corregir datos inexactos o incompletos.</div>
+            </div>
+            <div class="pillar-item">
+              <span class="pillar-code">SUPRESIÓN Y BLOQUEO</span>
+              <div class="pillar-name">Eliminación</div>
+              <div class="pillar-sub">Exigir el borrado cuando los datos ya no sean necesarios, se revoque el consentimiento o el tratamiento sea ilícito.</div>
+            </div>
+            <div class="pillar-item">
+              <span class="pillar-code">OPOSICIÓN Y DECISIONES IA</span>
+              <div class="pillar-name">Límite al Perfilamiento</div>
+              <div class="pillar-sub">Oponerse a usos de marketing o perfilamiento y a decisiones automatizadas con efectos jurídicos sin intervención humana.</div>
+            </div>
+            <div class="pillar-item">
+              <span class="pillar-code">PORTABILIDAD</span>
+              <div class="pillar-name">Formato Estructurado</div>
+              <div class="pillar-sub">Solicitar copia de sus datos en un formato electrónico estructurado y de uso común para transferirlos a otro proveedor.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECCIÓN 3: SEGURIDAD TÉCNICA Y BRECHAS -->
+        <section class="iso-section-block" id="seguridad-brechas">
+          <span class="iso-section-kicker">Título II · Artículos 14 bis al 15 ter</span>
+          <h2 class="iso-section-heading">3. Deber de Seguridad, Reporte de Brechas y Evaluación de Impacto (EIPD)</h2>
+          <p class="iso-section-intro">
+            Donde la Ley 21.719 se cruza directamente con el equipo de ciberseguridad e ingeniería TI.
+          </p>
+
+          <div class="subclauses-list">
+            <div class="subclause-card">
+              <div class="subclause-header">
+                <h3 class="subclause-title">
+                  <span class="subclause-num">Art. 14 quinquies y 14 sexies</span>
+                  Medidas técnicas de seguridad y notificación de vulneraciones
+                </h3>
+              </div>
+              <div class="subclause-dual-boxes">
+                <div class="box-specialist view-only-specialist">
+                  <span class="box-specialist-title">// Controles Técnicos Exigidos y Gestión de Brechas</span>
+                  El responsable y el encargado (proveedor/procesador) deben implementar cifrado, seudonimización, control de accesos por rol, aseguramiento de confidencialidad, integridad, disponibilidad y resiliencia, además de pruebas periódicas de efectividad (alineado con ISO 27001 / ISO 27701). Ante una vulneración de medidas de seguridad que ocasione destrucción, filtración, pérdida o acceso no autorizado, se debe reportar a la Agencia por los medios más expeditos posibles y sin dilación indebida; si afecta datos sensibles, de menores o financieros con riesgo alto, también se debe notificar a los titulares afectados.
+                </div>
+                <div class="box-plain view-only-executive">
+                  <span class="box-plain-title">// Lectura Ejecutiva</span>
+                  El cumplimiento exige aplicar controles técnicos verificables (cifrado, respaldos, control de accesos) y establecerlos por contrato con los proveedores tecnológicos. Si ocurre una filtración de datos, es obligatorio registrarla y reportarla a la Agencia.
+                </div>
+              </div>
+            </div>
+
+            <div class="subclause-card">
+              <div class="subclause-header">
+                <h3 class="subclause-title">
+                  <span class="subclause-num">Art. 15 ter</span>
+                  Evaluación de Impacto en Protección de Datos (EIPD / DPIA)
+                </h3>
+              </div>
+              <p class="subclause-official">
+                Antes de iniciar un tratamiento que por su naturaleza, alcance o uso de nuevas tecnologías (como sistemas de inteligencia artificial, biometría, geolocalización masiva o tratamiento a gran escala de datos sensibles) pueda producir un alto riesgo para los derechos de las personas, el responsable debe realizar una Evaluación de Impacto en Protección de Datos.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECCIÓN 4: DATOS SENSIBLES Y SALUD -->
+        <section class="iso-section-block" id="datos-sensibles">
+          <span class="iso-section-kicker">Título III · Artículos 16 al 16 quáter</span>
+          <h2 class="iso-section-heading">4. Datos Personales Sensibles, Biometría y Datos de Salud</h2>
+          <p class="iso-section-intro">
+            Los datos sensibles gozan de un régimen de protección reforzado y su regla general es la prohibición de tratamiento salvo consentimiento expreso o excepciones legales tasadas.
+          </p>
+
+          <div class="subclauses-list">
+            <div class="subclause-card">
+              <div class="subclause-header">
+                <h3 class="subclause-title">
+                  <span class="subclause-num">Art. 16 bis y 16 ter</span>
+                  Datos de salud, perfil biológico humano y datos biométricos
+                </h3>
+              </div>
+              <div class="subclause-dual-boxes">
+                <div class="box-specialist view-only-specialist">
+                  <span class="box-specialist-title">// Criterio Especialista (Sector Salud y Biometría)</span>
+                  El tratamiento de fichas clínicas, resultados de laboratorio, prescripciones y datos genéticos está sujeto a secreto profesional y solo puede realizarse para prevención médica, diagnóstico, asistencia sanitaria, gestión de sistemas de salud o investigaciones históricas/estadísticas/científicas previa anonimización o seudonimización. En datos biométricos (huella, rostro, iris, voz), el responsable debe informar específicamente el sistema utilizado, el plazo de conservación y cómo se almacenan las plantillas biométricas cifradas.
+                </div>
+                <div class="box-plain view-only-executive">
+                  <span class="box-plain-title">// Lectura Ejecutiva</span>
+                  Tratar datos clínicos, biométricos o de menores de edad sin base legal ni medidas reforzadas de seguridad constituye una infracción grave o gravísima. Las instituciones de salud y empresas que usen control biométrico deben custodiar estos datos bajo estándares estrictos de acceso y cifrado.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECCIÓN 5: AGENCIA, DPO Y MULTAS -->
+        <section class="iso-section-block" id="agencia-sanciones">
+          <span class="iso-section-kicker">Títulos VI, VII y VIII · Agencia, Sanciones y Modelo de Prevención</span>
+          <h2 class="iso-section-heading">5. Agencia de Protección de Datos, DPO y Escala de Multas</h2>
+          <p class="iso-section-intro">
+            La ley crea la Agencia de Protección de Datos Personales y permite a las organizaciones adoptar un Modelo de Prevención de Infracciones con un Delegado de Protección de Datos (DPO) como atenuante de responsabilidad.
+          </p>
+
+          <div class="iso-table-wrap">
+            <table class="iso-table">
+              <thead>
+                <tr>
+                  <th>Categoría de Infracción</th>
+                  <th>Ejemplos de Incumplimiento (Art. 34 bis a 34 quáter)</th>
+                  <th>Multa Legal</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Infracciones Leves</strong></td>
+                  <td>No responder solicitudes del titular en plazo, omitir información en la política de privacidad o incumplir instrucciones generales de la Agencia que no califiquen como graves.</td>
+                  <td>Amonestación escrita o multa de hasta 5.000 UTM</td>
+                </tr>
+                <tr>
+                  <td><strong>Infracciones Graves</strong></td>
+                  <td>Tratar datos sin base de licitud ni consentimiento, vulnerar el deber de seguridad o confidencialidad, omitir el reporte de brechas de seguridad a la Agencia o comunicar datos sin autorización.</td>
+                  <td>Multa de hasta 10.000 UTM</td>
+                </tr>
+                <tr>
+                  <td><strong>Infracciones Gravísimas</strong></td>
+                  <td>Tratar de forma fraudulenta o maliciosa datos personales o datos sensibles/de menores, destinar datos a una finalidad ilícita o entregar información falsa en fiscalizaciones.</td>
+                  <td>Multa de hasta 20.000 UTM</td>
+                </tr>
+                <tr>
+                  <td><strong>Reincidencia / Gran Escala</strong></td>
+                  <td>En caso de reincidencia en infracciones graves o gravísimas, la Agencia puede triplicar la multa o aplicar un porcentaje de los ingresos anuales en empresas de mayor tamaño.</td>
+                  <td>Hasta 3 veces la multa o entre el 2% y el 4% de los ingresos anuales</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Pie de Página -->
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-left">
+        <img src="./assets/logo.png" alt="Logo Brecha Informada" class="footer-logo" loading="lazy" decoding="async" />
+        <div>
+          <div class="footer-brand-name">Brecha Informada · Lic. Camilo Vásquez</div>
+          <div class="footer-brand-sub">Ingeniero y Licenciado en Ciberseguridad · Santiago de Chile</div>
+        </div>
+      </div>
+      <ul class="footer-links">
+        <li><a href="./index.html">Inicio</a></li>
+        <li><a href="./sobre-mi.html">Sobre mí</a></li>
+        <li><a href="./iso-27001.html">Normativas</a></li>
+        <li><a href="./recursos.html">Recursos</a></li>
+        <li><a href="./contacto.html">Contacto</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Script del Conmutador Especialista / Ejecutivo -->
+  <script>
+    (function () {
+      const modeButtons = document.querySelectorAll(".audience-btn");
+      modeButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const mode = btn.getAttribute("data-mode");
+          document.body.setAttribute("data-view-mode", mode);
+          modeButtons.forEach((b) => {
+            b.classList.toggle("active", b.getAttribute("data-mode") === mode);
+          });
+        });
+      });
+    })();
+  </script>
+
+  <script src="./src/site.js" defer></script>
+</body>
+</html>

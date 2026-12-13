@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ley N° 21.663 (Ley Marco de Ciberseguridad) | Brecha Informada</title>
+  <meta
+    name="description"
+    content="Guía completa de la Ley N° 21.663 (Ley Marco de Ciberseguridad de Chile): ANCI, CSIRT Nacional, Servicios Esenciales, Operadores de Importancia Vital (OIV), reporte en 3 horas y multas."
+  />
+  <link rel="canonical" href="https://brechainformada.com/ley-21663.html" />
+
+  <!-- Open Graph / LinkedIn / WhatsApp -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://brechainformada.com/ley-21663.html" />
+  <meta property="og:site_name" content="Brecha Informada" />
+  <meta property="og:locale" content="es_CL" />
+  <meta property="og:title" content="Ley N° 21.663 (Ley Marco de Ciberseguridad) | Brecha Informada" />
+  <meta property="og:description" content="Guía práctica de la Ley Marco de Ciberseguridad de Chile: ANCI, Servicios Esenciales, OIV, reporte de incidentes en 3 horas y escala de multas en UTM." />
+  <meta property="og:image" content="https://brechainformada.com/assets/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Ley N° 21.663 (Ley Marco de Ciberseguridad) | Brecha Informada" />
+  <meta name="twitter:description" content="ANCI, Servicios Esenciales, OIV, plazos de reporte al CSIRT Nacional y sanciones." />
+  <meta name="twitter:image" content="https://brechainformada.com/assets/logo.png" />
+
+  <!-- Fuentes: Space Grotesk + Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body data-view-mode="specialist">
+
+  <!-- Barra de Navegación Superior -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="./index.html" class="brand">
+        <img src="./assets/logo.png" alt="Logo Brecha Informada" class="brand-mini-logo" />
+        <div class="brand-text-wrap">
+          <span class="brand-name">Brecha Informada</span>
+          <span class="brand-status">
+            <span class="status-dot"></span>
+            La información es poder
+          </span>
+        </div>
+      </a>
+
+      <nav aria-label="Navegación principal">
+        <ul class="nav-menu">
+          <li>
+            <a href="./index.html" class="nav-link">
+              <span class="nav-link-code">01.</span> Enfoque
+            </a>
+          </li>
+          <li class="nav-item-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger">
+              <span class="nav-link-code">02.</span> Sobre mí <span class="dropdown-caret">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu">
+              <li>
+                <a href="./sobre-mi.html" class="dropdown-link">
+                  <span class="dropdown-link-code">PERFIL &amp; TRAYECTORIA</span>
+                  <span class="dropdown-link-title">Carta de Presentación</span>
+                  <span class="dropdown-link-sub">Lic. Camilo Vásquez · Formación y experiencia</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./ensayos.html" class="dropdown-link">
+                  <span class="dropdown-link-code">PUBLICACIONES</span>
+                  <span class="dropdown-link-title">Artículos y Ensayos</span>
+                  <span class="dropdown-link-sub">Análisis en LinkedIn Pulse y columnas de opinión</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger" style="color: var(--ivory-primary);">
+              <span class="nav-link-code">03.</span> Normativas <span class="dropdown-caret">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu">
+              <li>
+                <a href="./iso-27001.html" class="dropdown-link">
+                  <span class="dropdown-link-code">ESTÁNDAR INTERNACIONAL</span>
+                  <span class="dropdown-link-title">ISO 27.001:2022</span>
+                  <span class="dropdown-link-sub">Guía completa: Cláusulas 4–10 y 93 Controles</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./ley-21663.html" class="dropdown-link">
+                  <span class="dropdown-link-code">LEGISLACIÓN CHILENA</span>
+                  <span class="dropdown-link-title">Ley N° 21.663 (Ley Marco)</span>
+                  <span class="dropdown-link-sub">ANCI, Servicios Esenciales, OIV y reporte de incidentes</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./ley-21719.html" class="dropdown-link">
+                  <span class="dropdown-link-code">LEGISLACIÓN CHILENA</span>
+                  <span class="dropdown-link-title">Ley N° 21.719 (Datos Personales)</span>
+                  <span class="dropdown-link-sub">Derechos ARSOP+, Agencia de Datos y obligaciones</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./cis-controls.html" class="dropdown-link">
+                  <span class="dropdown-link-code">MARCO TÉCNICO</span>
+                  <span class="dropdown-link-title">CIS Controls v8</span>
+                  <span class="dropdown-link-sub">Los 18 controles críticos y grupos IG1, IG2 e IG3</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./nist-csf.html" class="dropdown-link">
+                  <span class="dropdown-link-code">MARCO DE GESTIÓN DE RIESGO</span>
+                  <span class="dropdown-link-title">NIST CSF 2.0</span>
+                  <span class="dropdown-link-sub">6 Funciones, Tiers y Perfiles: guía didáctica interactiva</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger">
+              <span class="nav-link-code">04.</span> Recursos <span class="dropdown-caret">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu">
+              <li>
+                <a href="./recursos.html" class="dropdown-link">
+                  <span class="dropdown-link-code">DIRECTORIO</span>
+                  <span class="dropdown-link-title">Sitios de Interés</span>
+                  <span class="dropdown-link-sub">Leyes chilenas, universidades, laboratorios y comunidad</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./herramientas.html" class="dropdown-link">
+                  <span class="dropdown-link-code">STACK TÉCNICO</span>
+                  <span class="dropdown-link-title">Herramientas de Trabajo</span>
+                  <span class="dropdown-link-sub">Utilidades que uso en el día a día para analizar y defender</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./costo-ciberseguridad.html" class="dropdown-link">
+                  <span class="dropdown-link-code">ANÁLISIS ECONÓMICO</span>
+                  <span class="dropdown-link-title">El Costo de la Ciberseguridad</span>
+                  <span class="dropdown-link-sub">Invertir en prevención vs. pagar rescates de ransomware</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger">
+              <span class="nav-link-code">05.</span> Inversiones <span class="dropdown-caret">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu">
+              <li>
+                <a href="./interes-compuesto.html" class="dropdown-link">
+                  <span class="dropdown-link-code">BONUS // FINANZAS PERSONALES</span>
+                  <span class="dropdown-link-title">La Magia del Interés Compuesto</span>
+                  <span class="dropdown-link-sub">Curva exponencial, simulador de patrimonio y fuentes oficiales</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./bitcoin.html" class="dropdown-link">
+                  <span class="dropdown-link-code">PROTOCOLO &amp; CRIPTOGRAFÍA</span>
+                  <span class="dropdown-link-title">Bitcoin: Técnica, Filosofía y Uso</span>
+                  <span class="dropdown-link-sub">Arquitectura SHA-256, origen Cypherpunk, Halving y autocustodia</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <a href="./contacto.html" class="nav-cta">Contacto →</a>
+    </div>
+  </header>
+
+  <main class="norm-page-wrapper">
+
+    <!-- Subnavegación rápida dentro de Normativas -->
+    <div class="subpage-tabs" aria-label="Subsecciones de Normativas">
+      <a href="./iso-27001.html" class="subpage-tab-link">01. ISO/IEC 27001:2022</a>
+      <a href="./ley-21663.html" class="subpage-tab-link active">02. Ley N° 21.663 (Ley Marco)</a>
+      <a href="./ley-21719.html" class="subpage-tab-link">03. Ley N° 21.719 (Datos Personales)</a>
+      <a href="./cis-controls.html" class="subpage-tab-link">04. CIS Controls v8</a>
+      <a href="./nist-csf.html" class="subpage-tab-link">05. NIST CSF 2.0</a>
+    </div>
+
+    <!-- Banner Hero con Selector Especialista / Ejecutivo -->
+    <section class="norm-hero-banner">
+      <div class="norm-top-bar">
+        <div class="norm-breadcrumb" style="margin-bottom: 0;">
+          <span>Normativas</span>
+          <span>→</span>
+          <span class="current">Ley N° 21.663 · Ley Marco de Ciberseguridad (Chile)</span>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
+          <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--slate-text); text-transform: uppercase;">
+            Enfoque de lectura:
+          </span>
+          <div class="audience-switcher" role="group" aria-label="Selector de enfoque Especialista o Ejecutivo">
+            <button type="button" class="audience-btn active" data-mode="specialist">
+              Especialista
+            </button>
+            <button type="button" class="audience-btn" data-mode="executive">
+              Ejecutivo
+            </button>
+            <button type="button" class="audience-btn" data-mode="both">
+              Comparar Ambos
+            </button>
+          </div>
+          <button type="button" class="btn-print-guide" onclick="window.print()">
+            Imprimir / PDF
+          </button>
+        </div>
+      </div>
+
+      <h1 class="norm-hero-title">
+        Ley N° 21.663 · Ley Marco de Ciberseguridad e Infraestructura Crítica de la Información
+      </h1>
+
+      <p class="norm-hero-lead">
+        Publicada en el Diario Oficial en abril de 2024, esta ley crea la Agencia Nacional de Ciberseguridad (ANCI), fija obligaciones técnicas para organismos públicos y empresas privadas de sectores estratégicos, exige reportar incidentes significativos en un máximo de 3 horas y establece sanciones que pueden llegar hasta las 40.000 UTM.
+      </p>
+
+      <div class="norm-QuickStats">
+        <div class="norm-stat-box">
+          <div class="norm-stat-num">ANCI</div>
+          <div class="norm-stat-label">Autoridad Reguladora</div>
+          <div class="norm-stat-sub">Dicta instrucciones obligatorias, fiscaliza y aplica multas.</div>
+        </div>
+
+        <div class="norm-stat-box">
+          <div class="norm-stat-num">SE y OIV</div>
+          <div class="norm-stat-label">Sujetos Obligados</div>
+          <div class="norm-stat-sub">Servicios Esenciales y Operadores de Importancia Vital.</div>
+        </div>
+
+        <div class="norm-stat-box">
+          <div class="norm-stat-num">3 Horas</div>
+          <div class="norm-stat-label">Alerta Temprana</div>
+          <div class="norm-stat-sub">Plazo máximo al CSIRT Nacional tras conocer un incidente.</div>
+        </div>
+
+        <div class="norm-stat-box">
+          <div class="norm-stat-num">40.000 UTM</div>
+          <div class="norm-stat-label">Tope Sancionatorio</div>
+          <div class="norm-stat-sub">Hasta 20.000 UTM en faltas gravísimas (duplicable por reincidencia).</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="iso-layout-grid">
+
+      <!-- Índice Lateral Fijo -->
+      <aside class="iso-toc-sidebar" aria-label="Índice de la Ley 21.663">
+        <div class="iso-toc-title">// Modo de Vista</div>
+        <div class="audience-switcher" style="width: 100%; display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 1.15rem;">
+          <button type="button" class="audience-btn active" data-mode="specialist" style="text-align: center; padding: 0.4rem;">
+            Especialista
+          </button>
+          <button type="button" class="audience-btn" data-mode="executive" style="text-align: center; padding: 0.4rem;">
+            Ejecutivo
+          </button>
+        </div>
+
+        <div class="iso-toc-title">// Contenido de la Ley</div>
+        <ul class="iso-toc-list">
+          <li><a href="#alcance-sujetos" class="iso-toc-link">01. ¿A quiénes aplica? (SE y OIV)</a></li>
+          <li><a href="#institucionalidad" class="iso-toc-link">02. ANCI y CSIRT Nacional</a></li>
+          <li><a href="#deberes-oiv" class="iso-toc-link">03. Deberes Generales y de OIV</a></li>
+          <li><a href="#reporte-incidentes" class="iso-toc-link">04. Reporte 3h / 72h / 15 días</a></li>
+          <li><a href="#infracciones-multas" class="iso-toc-link">05. Infracciones y Multas (UTM)</a></li>
+        </ul>
+      </aside>
+
+      <!-- Columna de Contenido -->
+      <div class="iso-content-column">
+
+        <!-- SECCIÓN 1: SUJETOS OBLIGADOS -->
+        <section class="iso-section-block" id="alcance-sujetos">
+          <span class="iso-section-kicker">Título I · Artículos 4 y 5</span>
+          <h2 class="iso-section-heading">1. Ámbito de aplicación: Servicios Esenciales y OIV</h2>
+          <p class="iso-section-intro">
+            La ley distingue dos niveles de exigencia según el impacto que tendría una interrupción o brecha informática de la institución sobre el funcionamiento del país.
+          </p>
+
+          <div class="subclauses-list">
+            <div class="subclause-card">
+              <div class="subclause-header">
+                <h3 class="subclause-title">
+                  <span class="subclause-num">Art. 4</span>
+                  Instituciones que prestan Servicios Esenciales (SE)
+                </h3>
+              </div>
+              <p class="subclause-official">
+                Son esenciales todos los órganos de la Administración del Estado, el Coordinador Eléctrico Nacional, las empresas públicas y las instituciones privadas que operen en sectores estratégicos: energía, agua potable y saneamiento, transporte, telecomunicaciones, infraestructura digital y servicios cloud/datacenter, banca, servicios financieros y medios de pago, salud (hospitales, clínicas, laboratorios), industria farmacéutica y provisión de insumos críticos al Estado.
+              </p>
+              <div class="subclause-dual-boxes">
+                <div class="box-specialist view-only-specialist">
+                  <span class="box-specialist-title">// Criterio Especialista</span>
+                  La condición de Servicio Esencial opera por el solo ministerio de la ley al pertenecer a los sectores listados o desarrollar actividades bajo concesión de servicio público. Exige aplicar de forma permanente medidas para prevenir, reportar y resolver incidentes (Art. 7) y cumplir con el deber de notificación al CSIRT Nacional (Art. 9).
+                </div>
+                <div class="box-plain view-only-executive">
+                  <span class="box-plain-title">// Lectura Ejecutiva</span>
+                  Si tu organización es un organismo público o una empresa privada en salud, banca, energía, telecomunicaciones, transporte, agua o servicios TI/Cloud, ya estás dentro del alcance base de la ley y tienes obligación legal de reportar incidentes significativos.
+                </div>
+              </div>
+            </div>
+
+            <div class="subclause-card">
+              <div class="subclause-header">
+                <h3 class="subclause-title">
+                  <span class="subclause-num">Art. 5 y 6</span>
+                  Operadores de Importancia Vital (OIV)
+                </h3>
+              </div>
+              <p class="subclause-official">
+                La ANCI califica mediante resolución fundada qué prestadores de servicios esenciales (o qué otras instituciones privadas cuyo rol sea indispensable) pasan a ser Operadores de Importancia Vital (OIV) cuando su provisión depende de redes y sistemas informáticos y una afectación a estos tendría un impacto significativo en la seguridad, el orden público, el abastecimiento de la población o la economía.
+              </p>
+              <div class="subclause-dual-boxes">
+                <div class="box-specialist view-only-specialist">
+                  <span class="box-specialist-title">// Criterio Especialista</span>
+                  La nómina de OIV se revisa al menos cada 3 años mediante un procedimiento con consulta previa de 30 días. Ser designado OIV activa las obligaciones reforzadas del Artículo 8: implementar un SGSI continuo, mantener certificaciones reconocidas por la ANCI, designar un Delegado de Ciberseguridad y someterse a auditorías y simulacros periódicos.
+                </div>
+                <div class="box-plain view-only-executive">
+                  <span class="box-plain-title">// Lectura Ejecutiva</span>
+                  Los OIV son el grupo con mayor regulación: además de reportar incidentes, deben tener un Sistema de Gestión de Seguridad de la Información auditado, planes de continuidad probados, un encargado formal ante la ANCI y enfrentan el doble de multa en caso de incumplimiento.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECCIÓN 2: INSTITUCIONALIDAD -->
+        <section class="iso-section-block" id="institucionalidad">
+          <span class="iso-section-kicker">Títulos II y III · Artículos 10 al 26</span>
+          <h2 class="iso-section-heading">2. Nueva Institucionalidad: ANCI y CSIRT Nacional</h2>
+          <p class="iso-section-intro">
+            La ley crea un servicio público descentralizado con facultades normativas, fiscalizadoras y sancionatorias, articulado con los equipos de respuesta a incidentes.
+          </p>
+
+          <div class="pillars-strip" style="max-width: 100%; margin-bottom: 0;">
+            <div class="pillar-item">
+              <span class="pillar-code">ART. 10 AL 21</span>
+              <div class="pillar-name">ANCI</div>
+              <div class="pillar-sub">Agencia Nacional de Ciberseguridad: regula, dicta protocolos obligatorios, fiscaliza e instruye procedimientos sancionatorios.</div>
+            </div>
+            <div class="pillar-item">
+              <span class="pillar-code">ART. 22 Y 23</span>
+              <div class="pillar-name">CSIRT Nacional</div>
+              <div class="pillar-sub">Responde a incidentes de gran impacto, recibe los reportes obligatorios, coordina con CSIRT sectoriales y emite alertas tempranas.</div>
+            </div>
+            <div class="pillar-item">
+              <span class="pillar-code">ART. 24</span>
+              <div class="pillar-name">Autoridades Sectoriales</div>
+              <div class="pillar-sub">Reguladores como la CMF, SUBTEL, Superintendencia de Salud o SEC coordinan su fiscalización técnica junto con la ANCI.</div>
+            </div>
+            <div class="pillar-item">
+              <span class="pillar-code">ART. 26</span>
+              <div class="pillar-name">Red Segura del Estado</div>
+              <div class="pillar-sub">Red de Conectividad Segura (RCS) que interconecta a los organismos del Estado bajo monitoreo ante ciberataques.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECCIÓN 3: DEBERES ESPECÍFICOS -->
+        <section class="iso-section-block" id="deberes-oiv">
+          <span class="iso-section-kicker">Título I · Artículos 7 y 8</span>
+          <h2 class="iso-section-heading">3. Deberes Generales y Obligaciones de los OIV</h2>
+          <p class="iso-section-intro">
+            Desglose de los controles de gestión y técnicos que la ley exige implementar de forma demostrable.
+          </p>
+
+          <div class="subclauses-list">
+            <div class="subclause-card">
+              <div class="subclause-header">
+                <h3 class="subclause-title">
+                  <span class="subclause-num">Art. 8</span>
+                  Los 6 deberes obligatorios de los Operadores de Importancia Vital (OIV)
+                </h3>
+              </div>
+              <div class="subclause-dual-boxes">
+                <div class="box-specialist view-only-specialist">
+                  <span class="box-specialist-title">// Implementación Técnica y Evidencia (Art. 8)</span>
+                  1. <strong>SGSI continuo:</strong> Identificar y gestionar riesgos de redes, sistemas y cadena de suministro.<br />
+                  2. <strong>Registro de acciones:</strong> Mantener bitácoras y evidencias de las medidas ejecutadas.<br />
+                  3. <strong>Planes de continuidad y recuperación:</strong> Elaborar e implementar BCP/DRP y planes de respuesta a incidentes.<br />
+                  4. <strong>Simulacros y revisiones:</strong> Ejecutar pruebas de penetración, ejercicios de respuesta y auditorías.<br />
+                  5. <strong>Certificaciones:</strong> Obtener las certificaciones de ciberseguridad que determine la ANCI (como ISO/IEC 27001).<br />
+                  6. <strong>Delegado de Ciberseguridad:</strong> Designar una contraparte con facultades reales para reportar a la ANCI y a la alta dirección.
+                </div>
+                <div class="box-plain view-only-executive">
+                  <span class="box-plain-title">// Responsabilidad del Directorio y Alta Gerencia</span>
+                  La ley establece expresamente que los planes de continuidad, ciberseguridad y mitigación de un OIV deben ser aprobados formalmente por el órgano directivo (Directorio o máxima autoridad), quien además debe asegurar capacitación continua para los trabajadores.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECCIÓN 4: REPORTE DE INCIDENTES -->
+        <section class="iso-section-block" id="reporte-incidentes">
+          <span class="iso-section-kicker">Artículo 9 · Deber de Reportar</span>
+          <h2 class="iso-section-heading">4. Cronograma obligatorio de reporte de incidentes al CSIRT Nacional</h2>
+          <p class="iso-section-intro">
+            Toda institución que preste Servicios Esenciales y todo OIV tiene la obligación de notificar al CSIRT Nacional los ciberataques e incidentes de ciberseguridad que puedan tener efectos significativos, dentro de tres etapas con plazos definidos:
+          </p>
+
+          <div class="iso-table-wrap">
+            <table class="iso-table">
+              <thead>
+                <tr>
+                  <th>Etapa del Reporte</th>
+                  <th>Plazo Máximo</th>
+                  <th>Contenido Exigido por el Artículo 9</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Alerta Temprana</strong></td>
+                  <td>Máximo 3 horas desde que se tiene conocimiento del incidente</td>
+                  <td>Notificación inicial que informa la ocurrencia del incidente, si es de origen presuntamente ilícito o malicioso y si puede afectar la provisión del servicio o a terceros.</td>
+                </tr>
+                <tr>
+                  <td><strong>2. Actualización Técnica</strong></td>
+                  <td>Máximo 72 horas (o 24 horas si afecta la prestación de un servicio esencial de un OIV)</td>
+                  <td>Evaluación inicial del incidente, su gravedad e impacto, además de los indicadores de compromiso (IoC) disponibles hasta ese momento.</td>
+                </tr>
+                <tr>
+                  <td><strong>3. Informe Final</strong></td>
+                  <td>Máximo 15 días corridos desde la alerta temprana (o plazo fijado por el CSIRT)</td>
+                  <td>Descripción detallada del incidente: gravedad e impacto final, tipo de amenaza o causa raíz que lo desencadenó, medidas de mitigación aplicadas y consecuencias transfronterizas si las hubo.</td>
+                </tr>
+                <tr>
+                  <td><strong>4. Aviso a Afectados</strong></td>
+                  <td>En cuanto sea necesario para evitar o mitigar el impacto</td>
+                  <td>Los OIV deben informar a los destinatarios de sus servicios cuando la provisión se vea afectada e indicar las medidas o remedios que estos pueden aplicar.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECCIÓN 5: INFRACCIONES Y MULTAS -->
+        <section class="iso-section-block" id="infracciones-multas">
+          <span class="iso-section-kicker">Título VII · Artículos 38 al 41</span>
+          <h2 class="iso-section-heading">5. Infracciones y escala de multas en UTM</h2>
+          <p class="iso-section-intro">
+            La ANCI o la autoridad sectorial respectiva fiscaliza y sanciona las infracciones según tres niveles de gravedad: leves, graves y gravísimas. Para los OIV, los topes máximos de multa son el doble de los aplicables a un prestador de servicio esencial común.
+          </p>
+
+          <div class="iso-table-wrap">
+            <table class="iso-table">
+              <thead>
+                <tr>
+                  <th>Gravedad</th>
+                  <th>Conductas Típicas (Art. 38 a 40)</th>
+                  <th>Tope Servicios Esenciales</th>
+                  <th>Tope OIV</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Infracciones Leves</strong></td>
+                  <td>Entregar fuera de plazo la información que no sea necesaria para la gestión inmediata de un incidente o incumplir instrucciones generales de la ANCI sin riesgo grave.</td>
+                  <td>Hasta 5.000 UTM</td>
+                  <td>Hasta 10.000 UTM</td>
+                </tr>
+                <tr>
+                  <td><strong>Infracciones Graves</strong></td>
+                  <td>No reportar un incidente significativo dentro de los plazos del Art. 9, no implementar los protocolos obligatorios para prevenir o resolver incidentes o no subsanar una falta leve.</td>
+                  <td>Hasta 10.000 UTM</td>
+                  <td>Hasta 20.000 UTM</td>
+                </tr>
+                <tr>
+                  <td><strong>Infracciones Gravísimas</strong></td>
+                  <td>Entregar información falsa o manifiestamente errónea a la ANCI/CSIRT, incumplir órdenes directas durante la gestión de un incidente con impacto significativo o reincidir en faltas graves.</td>
+                  <td>Hasta 20.000 UTM</td>
+                  <td>Hasta 40.000 UTM</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Pie de Página -->
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-left">
+        <img src="./assets/logo.png" alt="Logo Brecha Informada" class="footer-logo" loading="lazy" decoding="async" />
+        <div>
+          <div class="footer-brand-name">Brecha Informada · Lic. Camilo Vásquez</div>
+          <div class="footer-brand-sub">Ingeniero y Licenciado en Ciberseguridad · Santiago de Chile</div>
+        </div>
+      </div>
+      <ul class="footer-links">
+        <li><a href="./index.html">Inicio</a></li>
+        <li><a href="./sobre-mi.html">Sobre mí</a></li>
+        <li><a href="./iso-27001.html">Normativas</a></li>
+        <li><a href="./recursos.html">Recursos</a></li>
+        <li><a href="./contacto.html">Contacto</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Script del Conmutador Especialista / Ejecutivo -->
+  <script>
+    (function () {
+      const modeButtons = document.querySelectorAll(".audience-btn");
+      modeButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const mode = btn.getAttribute("data-mode");
+          document.body.setAttribute("data-view-mode", mode);
+          modeButtons.forEach((b) => {
+            b.classList.toggle("active", b.getAttribute("data-mode") === mode);
+          });
+        });
+      });
+    })();
+  </script>
+
+  <script src="./src/site.js" defer></script>
+</body>
+</html>
