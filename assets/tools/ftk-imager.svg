@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Exterro / FTK Imager Digital Forensics Emblem -->
+  <rect x="6" y="6" width="52" height="52" rx="12" fill="#0F172A" stroke="#0EA5E9" stroke-width="2.5"/>
+  <!-- Drive platter / bit-stream ring -->
+  <circle cx="32" cy="30" r="14" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="6 3"/>
+  <circle cx="32" cy="30" r="5" fill="#0EA5E9"/>
+  <!-- Forensic magnifying / hash badge -->
+  <rect x="14" y="43" width="36" height="11" rx="3" fill="#0284C7"/>
+  <text x="32" y="51.2" font-family="monospace, sans-serif" font-size="8.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">FTK</text>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- VeraCrypt Geometric V Emblem -->
+  <!-- Left wing (blue shades) -->
+  <polygon points="6,12 20,12 32,44 24,54" fill="#0078D4"/>
+  <polygon points="20,12 27,24 32,44" fill="#005A9E"/>
+  <!-- Right upper wing (teal/green) -->
+  <polygon points="44,12 58,12 43,38 35,28" fill="#10B981"/>
+  <!-- Right lower wing & inner V (cyan/turquoise) -->
+  <polygon points="32,44 24,54 38,54 48,38 40,28" fill="#06B6D4"/>
+  <polygon points="28,34 35,28 43,38 38,54 32,44" fill="#0284C7"/>
+</svg>
