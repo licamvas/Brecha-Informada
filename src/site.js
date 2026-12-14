@@ -1,8 +1,71 @@
 /* ==========================================================================
-   Brecha Informada · Mejoras globales de navegación, lectura y accesibilidad
+   Brecha Informada · Mejoras globales de navegación, móvil y accesibilidad
    ========================================================================== */
 (function () {
   "use strict";
+
+  // 0. Menú móvil accesible (hamburguesa + acordeón táctil <= 960px)
+  var navbar = document.querySelector(".navbar");
+  var navbarInner = navbar ? navbar.querySelector(".navbar-inner") : null;
+  var mainNav = navbarInner ? navbarInner.querySelector("nav") : null;
+  var mobileToggle = null;
+
+  function isMobileViewport() {
+    return window.matchMedia("(max-width: 960px)").matches;
+  }
+
+  function setMobileMenuOpen(open) {
+    if (!navbar || !mobileToggle) return;
+    navbar.classList.toggle("is-mobile-open", open);
+    mobileToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    mobileToggle.setAttribute(
+      "aria-label",
+      open ? "Cerrar menú de navegación" : "Abrir menú de navegación"
+    );
+    if (!open) {
+      closeAllDropdowns(null);
+    }
+  }
+
+  if (navbar && navbarInner && mainNav) {
+    if (!mainNav.id) {
+      mainNav.id = "primaryNavMenu";
+    }
+
+    mobileToggle = document.createElement("button");
+    mobileToggle.type = "button";
+    mobileToggle.className = "nav-mobile-toggle";
+    mobileToggle.setAttribute("aria-controls", mainNav.id);
+    mobileToggle.setAttribute("aria-expanded", "false");
+    mobileToggle.setAttribute("aria-label", "Abrir menú de navegación");
+    mobileToggle.innerHTML =
+      '<span class="nav-toggle-bars" aria-hidden="true">' +
+      "<span></span><span></span><span></span>" +
+      '</span><span class="nav-toggle-text">Menú</span>';
+
+    // Insertar justo después del enlace Contacto o al final de .navbar-inner
+    navbarInner.appendChild(mobileToggle);
+
+    mobileToggle.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      setMobileMenuOpen(!navbar.classList.contains("is-mobile-open"));
+    });
+
+    // Cerrar menú móvil al tocar cualquier enlace de navegación real
+    mainNav.addEventListener("click", function (e) {
+      var anchor = e.target.closest("a[href]");
+      if (anchor && isMobileViewport()) {
+        setMobileMenuOpen(false);
+      }
+    });
+
+    window.addEventListener("resize", function () {
+      if (!isMobileViewport() && navbar.classList.contains("is-mobile-open")) {
+        setMobileMenuOpen(false);
+      }
+    });
+  }
 
   // 1. Menús desplegables accesibles (táctil, teclado, aria-expanded y Escape)
   var dropdowns = document.querySelectorAll(".nav-item-dropdown");
@@ -37,18 +100,76 @@
     if (!e.target.closest(".nav-item-dropdown")) {
       closeAllDropdowns(null);
     }
+    if (
+      navbar &&
+      navbar.classList.contains("is-mobile-open") &&
+      !e.target.closest(".navbar")
+    ) {
+      setMobileMenuOpen(false);
+    }
   });
 
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
       closeAllDropdowns(null);
+      if (navbar && navbar.classList.contains("is-mobile-open")) {
+        setMobileMenuOpen(false);
+        if (mobileToggle) mobileToggle.focus();
+      }
     }
+  });
+
+  // 1b. Índice lateral colapsable en pantallas móviles (<= 960px)
+  var tocContainers = document.querySelectorAll(
+    ".iso-toc-card, .iso-toc-sidebar, .sidebar-card"
+  );
+
+  tocContainers.forEach(function (container) {
+    var list = container.querySelector(".iso-toc-list, .toc-list, .sidebar-nav");
+    if (!list) return;
+
+    var titleEl =
+      list.previousElementSibling &&
+      (list.previousElementSibling.classList.contains("iso-toc-title") ||
+        list.previousElementSibling.classList.contains("sidebar-title"))
+        ? list.previousElementSibling
+        : container.querySelector(".iso-toc-title, .sidebar-title");
+    if (!titleEl) return;
+
+    container.classList.add("has-mobile-toc");
+    titleEl.classList.add("toc-mobile-replaced-title");
+    var labelText = titleEl.textContent.trim().replace(/^\/\/\s*/, "") || "Índice de la guía";
+
+    var tocBtn = document.createElement("button");
+    tocBtn.type = "button";
+    tocBtn.className = "toc-mobile-toggle";
+    tocBtn.setAttribute("aria-expanded", "false");
+    tocBtn.innerHTML =
+      '<span class="toc-mobile-label">' +
+      labelText +
+      '</span><span class="toc-mobile-caret" aria-hidden="true">▾</span>';
+
+    titleEl.parentNode.insertBefore(tocBtn, titleEl);
+
+    tocBtn.addEventListener("click", function () {
+      var willOpen = !container.classList.contains("is-toc-open");
+      container.classList.toggle("is-toc-open", willOpen);
+      tocBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+    });
+
+    list.addEventListener("click", function (e) {
+      if (e.target.closest("a") && isMobileViewport()) {
+        container.classList.remove("is-toc-open");
+        tocBtn.setAttribute("aria-expanded", "false");
+      }
+    });
   });
 
   // 2. Barra de progreso de lectura (solo en páginas extensas)
   var hasToc =
     document.querySelector(".iso-toc-list") ||
-    document.querySelector(".toc-list");
+    document.querySelector(".toc-list") ||
+    document.querySelector(".sidebar-nav");
 
   var progressBar = null;
   if (hasToc) {
@@ -70,9 +191,11 @@
   });
   document.body.appendChild(backBtn);
 
-  // 4. Scroll-spy para índices laterales (.iso-toc-link / .toc-link)
+  // 4. Scroll-spy para índices laterales (.iso-toc-link / .toc-link / .sidebar-nav a)
   var tocLinks = Array.prototype.slice.call(
-    document.querySelectorAll('.iso-toc-link[href^="#"], .toc-link[href^="#"]')
+    document.querySelectorAll(
+      '.iso-toc-link[href^="#"], .toc-link[href^="#"], .sidebar-nav a[href^="#"]'
+    )
   );
   var tocTargets = tocLinks
     .map(function (link) {
