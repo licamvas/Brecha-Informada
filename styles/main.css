@@ -699,8 +699,9 @@ body {
 
 .portrait-img {
   width: 100%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
+  object-position: center 15%;
   border-radius: 8px;
   display: block;
   border: 1px solid rgba(251, 246, 235, 0.12);
