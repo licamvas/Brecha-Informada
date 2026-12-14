@@ -2149,7 +2149,14 @@ body[data-view-mode="executive"] .control-perspectives {
   .profile-controls,
   .profile-radar-box,
   .profile-step,
-  .sim-invest-breakdown {
+  .sim-invest-breakdown,
+  .p26-speed-card,
+  .p26-dual-panel,
+  .p26-matrix-wrap,
+  .p26-matrix-detail,
+  .p26-agenda-card,
+  .p26-butterfly-panel,
+  .p26-callout {
     background: #FFFFFF !important;
     color: #111827 !important;
     border: 1px solid #D1D5DB !important;
@@ -2158,6 +2165,20 @@ body[data-view-mode="executive"] .control-perspectives {
     page-break-inside: avoid;
     margin-bottom: 10pt !important;
     padding: 10pt 12pt !important;
+  }
+
+  .p26-chart-tabs,
+  .p26-matrix-sliders {
+    display: none !important;
+  }
+
+  .p26-svg-wrap {
+    background: #F9FAFB !important;
+    border: 1px solid #D1D5DB !important;
+  }
+
+  .p26-svg-wrap text {
+    fill: #111827 !important;
   }
 
   .csf-official,
@@ -3682,6 +3703,678 @@ select:focus-visible,
 
 .directory-empty-state.is-visible {
   display: block;
+}
+
+/* ==========================================================================
+   PÁGINA: PANORAMA DE CIBERSEGURIDAD 2026 (GRÁFICOS SVG Y WIDGETS)
+   ========================================================================== */
+
+.p26-callout {
+  background: linear-gradient(135deg, rgba(124, 1, 14, 0.14), rgba(16, 20, 29, 0.9));
+  border: 1px solid var(--border-crimson);
+  border-left: 3px solid var(--crimson-bright);
+  border-radius: 10px;
+  padding: 1.1rem 1.35rem;
+  margin-bottom: 1.5rem;
+}
+
+.p26-callout-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--crimson-bright);
+  margin-bottom: 0.35rem;
+}
+
+.p26-callout p {
+  font-size: 0.92rem;
+  color: var(--ivory-muted);
+  line-height: 1.65;
+}
+
+/* Pestañas internas dentro de tarjetas de gráfico */
+.p26-chart-tabs {
+  display: inline-flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.15rem;
+}
+
+.p26-tab-btn {
+  background: rgba(9, 11, 16, 0.85);
+  color: var(--slate-text);
+  border: 1px solid var(--border-subtle);
+  padding: 0.48rem 0.9rem;
+  border-radius: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.p26-tab-btn:hover {
+  color: var(--ivory-primary);
+  border-color: var(--border-crimson);
+}
+
+.p26-tab-btn.active {
+  background: var(--crimson-primary);
+  color: var(--ivory-primary);
+  border-color: var(--crimson-bright);
+}
+
+.p26-chart-pane {
+  display: none;
+}
+
+.p26-chart-pane.active {
+  display: block;
+}
+
+/* Contenedor de gráficos SVG responsivos */
+.p26-svg-wrap {
+  background: rgba(9, 11, 16, 0.86);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 1rem 1.1rem 0.85rem;
+  overflow-x: auto;
+}
+
+.p26-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  min-width: 520px;
+}
+
+.p26-svg-compact {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.p26-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.1rem;
+  margin-top: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--slate-text);
+}
+
+.p26-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.p26-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* Tarjetas de compresión temporal (El fin del reloj humano) */
+.p26-speed-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 1.35rem 0;
+}
+
+.p26-speed-card {
+  background: rgba(9, 11, 16, 0.85);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 1.15rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.p26-speed-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--slate-text);
+}
+
+.p26-speed-shift {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.p26-speed-old {
+  font-size: 0.98rem;
+  color: var(--slate-dim);
+  text-decoration: line-through;
+}
+
+.p26-speed-arrow {
+  font-family: var(--font-mono);
+  color: var(--crimson-bright);
+  font-size: 0.9rem;
+}
+
+.p26-speed-new {
+  font-size: 1.55rem;
+  color: var(--crimson-bright);
+  line-height: 1.1;
+}
+
+.p26-speed-new.is-amber {
+  color: #FBBF24;
+}
+
+.p26-speed-desc {
+  font-size: 0.83rem;
+  color: var(--ivory-muted);
+  line-height: 1.55;
+}
+
+.p26-speed-src {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--slate-dim);
+  margin-top: auto;
+  padding-top: 0.45rem;
+  border-top: 1px dashed rgba(255, 255, 255, 0.08);
+}
+
+/* Rejilla dual para gráficos combinados */
+.p26-dual-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  margin-top: 1rem;
+}
+
+.p26-dual-panel {
+  background: rgba(9, 11, 16, 0.82);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 1.15rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.p26-panel-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ivory-primary);
+}
+
+.p26-panel-sub {
+  font-size: 0.8rem;
+  color: var(--slate-text);
+  line-height: 1.5;
+}
+
+/* Barras compactas internas */
+.p26-mini-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+}
+
+.p26-mini-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.p26-mini-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.81rem;
+  color: var(--ivory-muted);
+}
+
+.p26-mini-val {
+  font-family: var(--font-mono);
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: var(--ivory-primary);
+  white-space: nowrap;
+}
+
+.p26-mini-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.p26-mini-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.p26-fill-crimson {
+  background: linear-gradient(90deg, var(--crimson-deep), var(--crimson-bright));
+}
+
+.p26-fill-amber {
+  background: linear-gradient(90deg, #B45309, #FBBF24);
+}
+
+.p26-fill-green {
+  background: linear-gradient(90deg, #047857, #34D399);
+}
+
+.p26-fill-blue {
+  background: linear-gradient(90deg, #1D4ED8, #60A5FA);
+}
+
+.p26-fill-slate {
+  background: linear-gradient(90deg, #334155, #94A3B8);
+}
+
+/* Comparativa asimétrica de ahorro con IA defensiva */
+.p26-ai-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.p26-ai-box {
+  background: rgba(9, 11, 16, 0.88);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 1.15rem 1.2rem;
+}
+
+.p26-ai-box.is-green {
+  border-color: rgba(52, 211, 153, 0.35);
+}
+
+.p26-ai-box.is-crimson {
+  border-color: var(--border-crimson);
+}
+
+.p26-ai-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+.p26-ai-num {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 0.35rem;
+}
+
+.p26-ai-meta {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ivory-muted);
+  margin-bottom: 0.55rem;
+}
+
+.p26-ai-desc {
+  font-size: 0.82rem;
+  color: var(--slate-text);
+  line-height: 1.55;
+}
+
+/* Mariposa: Mitigadores vs. Amplificadores de costo (IBM 2026) */
+.p26-butterfly-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  margin-top: 1rem;
+}
+
+.p26-butterfly-panel {
+  background: rgba(9, 11, 16, 0.85);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 1.15rem 1.25rem;
+}
+
+.p26-butterfly-head {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding-bottom: 0.65rem;
+  margin-bottom: 0.9rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Comparativa CEO vs CISO (WEF 2026) */
+.p26-agenda-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  margin: 1.2rem 0;
+}
+
+.p26-agenda-card {
+  background: rgba(9, 11, 16, 0.85);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 1.2rem 1.3rem;
+}
+
+.p26-agenda-card.is-ceo {
+  border-top: 3px solid #FBBF24;
+}
+
+.p26-agenda-card.is-ciso {
+  border-top: 3px solid var(--crimson-bright);
+}
+
+.p26-agenda-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ivory-primary);
+  margin-bottom: 0.25rem;
+}
+
+.p26-agenda-sub {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--slate-text);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.85rem;
+}
+
+.p26-rank-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.p26-rank-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  background: rgba(22, 27, 38, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 7px;
+  padding: 0.65rem 0.8rem;
+  font-size: 0.84rem;
+  color: var(--ivory-muted);
+  line-height: 1.45;
+}
+
+.p26-rank-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.12rem 0.42rem;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ivory-primary);
+  flex-shrink: 0;
+}
+
+/* Widget interactivo: Matriz de Resiliencia Activa (Mandiant 2026) */
+.p26-matrix-wrap {
+  background: rgba(9, 11, 16, 0.88);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 1.35rem;
+  margin-top: 1rem;
+}
+
+.p26-matrix-sliders {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.15rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.p26-slider-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.p26-slider-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.p26-slider-label {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ivory-primary);
+}
+
+.p26-slider-val {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--crimson-bright);
+  font-weight: 700;
+}
+
+.p26-range {
+  width: 100%;
+  accent-color: var(--crimson-bright);
+  cursor: pointer;
+}
+
+.p26-slider-hint {
+  font-size: 0.78rem;
+  color: var(--slate-text);
+  line-height: 1.45;
+}
+
+.p26-matrix-body {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.p26-quad-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+.p26-quad-btn {
+  text-align: left;
+  background: rgba(16, 20, 29, 0.85);
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  padding: 0.9rem 0.95rem;
+  color: var(--ivory-muted);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.p26-quad-btn:hover {
+  border-color: var(--border-crimson);
+  transform: translateY(-1px);
+}
+
+.p26-quad-btn.active {
+  background: rgba(124, 1, 14, 0.24);
+  border-color: var(--crimson-bright);
+  box-shadow: 0 0 0 1px rgba(217, 30, 54, 0.35);
+}
+
+.p26-quad-btn.is-target.active {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: #34D399;
+  box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.35);
+}
+
+.p26-quad-code {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--slate-text);
+}
+
+.p26-quad-name {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ivory-primary);
+}
+
+.p26-quad-axes {
+  font-size: 0.74rem;
+  color: var(--slate-text);
+  line-height: 1.4;
+}
+
+.p26-matrix-detail {
+  background: rgba(16, 20, 29, 0.92);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--crimson-bright);
+  border-radius: 10px;
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.p26-matrix-detail.is-active-resilience {
+  border-left-color: #34D399;
+}
+
+.p26-detail-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--crimson-bright);
+}
+
+.p26-matrix-detail.is-active-resilience .p26-detail-badge {
+  color: #34D399;
+}
+
+.p26-detail-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ivory-primary);
+}
+
+.p26-detail-summary {
+  font-size: 0.86rem;
+  color: var(--ivory-muted);
+  line-height: 1.6;
+}
+
+.p26-detail-actions {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 0.2rem;
+}
+
+.p26-detail-actions li {
+  font-size: 0.82rem;
+  color: var(--ivory-muted);
+  padding-left: 1.15rem;
+  position: relative;
+  line-height: 1.5;
+}
+
+.p26-detail-actions li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: var(--crimson-bright);
+}
+
+.p26-matrix-detail.is-active-resilience .p26-detail-actions li::before {
+  color: #34D399;
+}
+
+/* Paneles de Chile & LATAM */
+.p26-chile-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.9rem;
+  margin-bottom: 1.15rem;
+}
+
+.p26-chile-pill {
+  background: rgba(9, 11, 16, 0.86);
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  padding: 0.95rem 1.05rem;
+}
+
+.p26-chile-num {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--crimson-bright);
+  line-height: 1.1;
+  margin-bottom: 0.25rem;
+}
+
+.p26-chile-num.is-amber {
+  color: #FBBF24;
+}
+
+.p26-chile-lbl {
+  font-size: 0.8rem;
+  color: var(--ivory-muted);
+  line-height: 1.45;
+}
+
+@media (max-width: 960px) {
+  .p26-speed-grid,
+  .p26-dual-grid,
+  .p26-ai-split,
+  .p26-butterfly-grid,
+  .p26-agenda-grid,
+  .p26-matrix-sliders,
+  .p26-matrix-body,
+  .p26-chile-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .p26-quad-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
