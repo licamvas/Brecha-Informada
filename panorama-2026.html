@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panorama de Ciberseguridad 2026: El Fin del Reloj Humano | Brecha Informada</title>
+  <meta
+    name="description"
+    content="Síntesis orgánica de cinco informes clave de 2026 (IBM, Mandiant, WEF, Sophos Chile y Entel Digital): inteligencia artificial, velocidad de ataque, extorsión reputacional, Chile y resiliencia activa."
+  />
+  <link rel="canonical" href="https://brechainformada.com/panorama-2026.html" />
+
+  <!-- Open Graph / LinkedIn / WhatsApp -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://brechainformada.com/panorama-2026.html" />
+  <meta property="og:site_name" content="Brecha Informada" />
+  <meta property="og:locale" content="es_CL" />
+  <meta property="og:title" content="Panorama de Ciberseguridad 2026: El Fin del Reloj Humano | Brecha Informada" />
+  <meta property="og:description" content="Cinco reportes globales y chilenos de 2026 cruzados en un solo análisis con gráficos interactivos, perspectiva especialista y lectura ejecutiva." />
+  <meta property="og:image" content="https://brechainformada.com/assets/logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Panorama de Ciberseguridad 2026: El Fin del Reloj Humano | Brecha Informada" />
+  <meta name="twitter:description" content="IBM, Mandiant, WEF, Sophos Chile y Entel Digital: qué está cambiando de raíz en la ciberseguridad en 2026." />
+  <meta name="twitter:image" content="https://brechainformada.com/assets/logo.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Panorama de Ciberseguridad 2026: El Fin del Reloj Humano",
+    "description": "Síntesis comparada de los informes 2026 de IBM, Mandiant, Foro Económico Mundial, Sophos Chile y Entel Digital sobre el cambio de paradigma en ciberseguridad.",
+    "author": {
+      "@type": "Person",
+      "name": "Camilo Vásquez",
+      "jobTitle": "Ingeniero y Licenciado en Ciberseguridad"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Brecha Informada",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://brechainformada.com/assets/logo.png"
+      }
+    },
+    "inLanguage": "es-CL",
+    "mainEntityOfPage": "https://brechainformada.com/panorama-2026.html"
+  }
+  </script>
+
+  <!-- Fuentes: Space Grotesk + Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+
+  <!-- Barra de Navegación Superior -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="./index.html" class="brand">
+        <img src="./assets/logo.png" alt="Logo Brecha Informada" class="brand-mini-logo" />
+        <div class="brand-text-wrap">
+          <span class="brand-name">Brecha Informada</span>
+          <span class="brand-status">
+            <span class="status-dot"></span>
+            La información es poder
+          </span>
+        </div>
+      </a>
+
+      <nav aria-label="Navegación principal">
+        <ul class="nav-menu">
+          <li>
+            <a href="./index.html" class="nav-link">
+              <span class="nav-link-code">01.</span> Enfoque
+            </a>
+          </li>
+          <li class="nav-item-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger">
+              <span class="nav-link-code">02.</span> Sobre mí <span class="dropdown-caret">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu">
+              <li>
+                <a href="./sobre-mi.html" class="dropdown-link">
+                  <span class="dropdown-link-code">PERFIL &amp; TRAYECTORIA</span>
+                  <span class="dropdown-link-title">Carta de Presentación</span>
+                  <span class="dropdown-link-sub">Lic. Camilo Vásquez · Formación y experiencia</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./ensayos.html" class="dropdown-link">
+                  <span class="dropdown-link-code">PUBLICACIONES</span>
+                  <span class="dropdown-link-title">Artículos y Ensayos</span>
+                  <span class="dropdown-link-sub">Análisis en LinkedIn Pulse y columnas de opinión</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger">
+              <span class="nav-link-code">03.</span> Normativas <span class="dropdown-caret">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu">
+              <li>
+                <a href="./iso-27001.html" class="dropdown-link">
+                  <span class="dropdown-link-code">ESTÁNDAR INTERNACIONAL</span>
+                  <span class="dropdown-link-title">ISO 27.001:2022</span>
+                  <span class="dropdown-link-sub">Guía completa: Cláusulas 4–10 y 93 Controles</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./ley-21663.html" class="dropdown-link">
+                  <span class="dropdown-link-code">LEGISLACIÓN CHILENA</span>
+                  <span class="dropdown-link-title">Ley N° 21.663 (Ley Marco)</span>
+                  <span class="dropdown-link-sub">ANCI, Servicios Esenciales, OIV y reporte de incidentes</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./ley-21719.html" class="dropdown-link">
+                  <span class="dropdown-link-code">LEGISLACIÓN CHILENA</span>
+                  <span class="dropdown-link-title">Ley N° 21.719 (Datos Personales)</span>
+                  <span class="dropdown-link-sub">Derechos ARSOP+, Agencia de Datos y obligaciones</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./cis-controls.html" class="dropdown-link">
+                  <span class="dropdown-link-code">MARCO TÉCNICO</span>
+                  <span class="dropdown-link-title">CIS Controls v8</span>
+                  <span class="dropdown-link-sub">Los 18 controles críticos y grupos IG1, IG2 e IG3</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./nist-csf.html" class="dropdown-link">
+                  <span class="dropdown-link-code">MARCO DE GESTIÓN DE RIESGO</span>
+                  <span class="dropdown-link-title">NIST CSF 2.0</span>
+                  <span class="dropdown-link-sub">6 Funciones, Tiers y Perfiles: guía didáctica interactiva</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger" style="color: var(--ivory-primary);">
+              <span class="nav-link-code">04.</span> Recursos <span class="dropdown-caret">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu">
+              <li>
+                <a href="./recursos.html" class="dropdown-link">
+                  <span class="dropdown-link-code">DIRECTORIO</span>
+                  <span class="dropdown-link-title">Sitios de Interés</span>
+                  <span class="dropdown-link-sub">Leyes chilenas, universidades, laboratorios y comunidad</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./herramientas.html" class="dropdown-link">
+                  <span class="dropdown-link-code">STACK TÉCNICO</span>
+                  <span class="dropdown-link-title">Herramientas de Trabajo</span>
+                  <span class="dropdown-link-sub">Utilidades que uso en el día a día para analizar y defender</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./costo-ciberseguridad.html" class="dropdown-link">
+                  <span class="dropdown-link-code">ANÁLISIS ECONÓMICO</span>
+                  <span class="dropdown-link-title">El Costo de la Ciberseguridad</span>
+                  <span class="dropdown-link-sub">Invertir en prevención vs. pagar rescates de ransomware</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./panorama-2026.html" class="dropdown-link" style="background: rgba(124, 1, 14, 0.22); border-color: var(--border-crimson);">
+                  <span class="dropdown-link-code">ANÁLISIS ANUAL // 5 REPORTES</span>
+                  <span class="dropdown-link-title">Panorama Ciberseguridad 2026</span>
+                  <span class="dropdown-link-sub">IBM, Mandiant, WEF, Sophos Chile y Entel Digital</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger">
+              <span class="nav-link-code">05.</span> Inversiones <span class="dropdown-caret">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu">
+              <li>
+                <a href="./interes-compuesto.html" class="dropdown-link">
+                  <span class="dropdown-link-code">BONUS // FINANZAS PERSONALES</span>
+                  <span class="dropdown-link-title">La Magia del Interés Compuesto</span>
+                  <span class="dropdown-link-sub">Curva exponencial, simulador de patrimonio y fuentes oficiales</span>
+                </a>
+              </li>
+              <li style="margin-top: 0.25rem;">
+                <a href="./bitcoin.html" class="dropdown-link">
+                  <span class="dropdown-link-code">PROTOCOLO &amp; CRIPTOGRAFÍA</span>
+                  <span class="dropdown-link-title">Bitcoin: Técnica, Filosofía y Uso</span>
+                  <span class="dropdown-link-sub">Arquitectura SHA-256, origen Cypherpunk, Halving y autocustodia</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <a href="./contacto.html" class="nav-cta">Contacto →</a>
+    </div>
+  </header>
+
+  <!-- Hero Principal -->
+  <section class="iso-hero">
+    <div class="subpage-tabs" aria-label="Subsecciones de Recursos">
+      <a href="./recursos.html" class="subpage-tab-link">01. Sitios de Interés</a>
+      <a href="./herramientas.html" class="subpage-tab-link">02. Herramientas de Trabajo</a>
+      <a href="./costo-ciberseguridad.html" class="subpage-tab-link">03. El Costo de la Ciberseguridad</a>
+      <a href="./panorama-2026.html" class="subpage-tab-link active">04. Panorama 2026</a>
+    </div>
+
+    <div class="iso-hero-inner">
+      <div class="iso-breadcrumb">
+        <a href="./index.html">INICIO</a>
+        <span>/</span>
+        <span>04. RECURSOS</span>
+        <span>/</span>
+        <span style="color: var(--crimson-bright);">PANORAMA CIBERSEGURIDAD 2026</span>
+      </div>
+
+      <h1 class="iso-title">
+        Panorama de Ciberseguridad 2026: <span>El Fin del Reloj Humano</span>
+      </h1>
+
+      <p class="iso-lead">
+        Durante años, defender una organización se pareció a una carrera con reglas conocidas: aparecía una vulnerabilidad, el fabricante publicaba un parche y los equipos revisaban alertas mientras entrenaban al personal para desconfiar de correos mal escritos. Al cruzar los cinco estudios clave publicados en 2026 por IBM y Ponemon Institute, Mandiant (Google Cloud), el Foro Económico Mundial (WEF), Sophos Chile y el Centro de Ciberinteligencia de Entel Digital, queda claro que esa época terminó. Hoy los ataques se ejecutan en segundos, la voz suplantada y los fallos sin parche desplazaron al correo tradicional, la inteligencia artificial opera a la vez como acelerador ofensivo y fuga interna silenciosa, y el objetivo criminal cambió de cifrar discos a destruir la reputación y la capacidad real de recuperación.
+      </p>
+
+      <!-- Tarjetas KPI cruzadas (Global, Velocidad, IA, Chile) -->
+      <div class="cost-kpi-grid" id="senales-2026">
+        <div class="cost-kpi-card">
+          <div>
+            <div class="cost-kpi-tag">RÉCORD GLOBAL Y SALTO EN LATAM (IBM 2026)</div>
+            <div class="cost-kpi-value val-crimson">USD $4,99M</div>
+          </div>
+          <p class="cost-kpi-desc">
+            Costo promedio global de una brecha (+12% interanual). En América Latina la factura saltó un 22% en un solo año, llegando a USD $4,65 millones.
+          </p>
+          <a href="#reloj-humano" class="cost-verify-link">Ver serie 2019–2026 ↓</a>
+        </div>
+
+        <div class="cost-kpi-card kpi-amber">
+          <div>
+            <div class="cost-kpi-tag">VELOCIDAD DE TRASPASO (MANDIANT 2026)</div>
+            <div class="cost-kpi-value val-amber">22 seg.</div>
+          </div>
+          <p class="cost-kpi-desc">
+            Mediana de tiempo entre el acceso inicial y el traspaso criminal (frente a más de 8 horas en 2022). La explotación media ya ocurre 7 días antes del parche.
+          </p>
+          <a href="#nueva-puerta" class="cost-verify-link">Ver mutación de vectores ↓</a>
+        </div>
+
+        <div class="cost-kpi-card">
+          <div>
+            <div class="cost-kpi-tag">SHADOW AI Y GOBIERNO (IBM &amp; WEF 2026)</div>
+            <div class="cost-kpi-value val-crimson">43%</div>
+          </div>
+          <p class="cost-kpi-desc">
+            Proporción de organizaciones con incidentes ligados a IA no autorizada (se duplicó desde 20%). Además, el 92% de las brechas de IA carecía de controles de acceso.
+          </p>
+          <a href="#inflexion-ia" class="cost-verify-link">Ver mapa de riesgo IA ↓</a>
+        </div>
+
+        <div class="cost-kpi-card kpi-green">
+          <div>
+            <div class="cost-kpi-tag">PRESIÓN EN CHILE (ENTEL &amp; SOPHOS 2026)</div>
+            <div class="cost-kpi-value val-green">169.310</div>
+          </div>
+          <p class="cost-kpi-desc">
+            Equipos comprometidos en Chile (+34%, 5.º en LATAM), 37 víctimas de ransomware en nueve meses y un 84% de incidentes ligados a compromisos de identidad.
+          </p>
+          <a href="#chile-latam" class="cost-verify-link">Ver radiografía Chile ↓</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Layout Principal con Sidebar -->
+  <div class="iso-layout" id="guideContainer" data-mode="both">
+
+    <!-- Índice Lateral -->
+    <aside class="iso-sidebar" aria-label="Índice del Panorama 2026">
+      <div class="iso-toc-card">
+        <div class="iso-toc-title">ÍNDICE DEL INFORME</div>
+        <ul class="iso-toc-list">
+          <li><a href="#reloj-humano" class="iso-toc-link"><span>01</span> El Fin del Reloj Humano</a></li>
+          <li><a href="#nueva-puerta" class="iso-toc-link"><span>02</span> La Nueva Puerta de Entrada</a></li>
+          <li><a href="#inflexion-ia" class="iso-toc-link"><span>03</span> El Punto de Inflexión de la IA</a></li>
+          <li><a href="#extorsion-nhi" class="iso-toc-link"><span>04</span> Identidad, Reputación y Respaldos</a></li>
+          <li><a href="#chile-latam" class="iso-toc-link"><span>05</span> Radiografía de Chile y LATAM</a></li>
+          <li><a href="#resiliencia-activa" class="iso-toc-link"><span>06</span> Rumbo a la Resiliencia Activa</a></li>
+          <li><a href="#fuentes-2026" class="iso-toc-link"><span>07</span> Metodología y Fuentes 2026</a></li>
+        </ul>
+      </div>
+
+      <div class="iso-toc-card" style="margin-top: 1rem;">
+        <div class="iso-toc-title">5 REPORTES EN SÍNTESIS</div>
+        <p style="font-size: 0.81rem; color: var(--ivory-muted); line-height: 1.55;">
+          Cada dato de esta página se cruza de forma verificable desde cinco estudios publicados en 2026: IBM Security, Mandiant, World Economic Forum, Sophos Chile y Entel Digital.
+        </p>
+        <div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border-subtle); font-family: var(--font-mono); font-size: 0.72rem; color: var(--crimson-bright);">
+          602 brechas IBM · +500k hrs IR Mandiant · 804 líderes WEF · Chile (Sophos &amp; Entel)
+        </div>
+      </div>
+    </aside>
+
+    <!-- Contenido Editorial -->
+    <main class="iso-content">
+
+      <!-- Barra de modo de lectura e impresión -->
+      <div class="perspective-toolbar">
+        <div class="toolbar-label">
+          <strong>ENFOQUE DE LECTURA:</strong> Alterna entre profundidad técnica para equipos defensivos y lectura estratégica para gerencia y directorio.
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+          <div class="mode-buttons" role="group" aria-label="Selector de modo de lectura">
+            <button type="button" class="mode-btn" data-set-mode="specialist">Especialista</button>
+            <button type="button" class="mode-btn" data-set-mode="executive">Ejecutivo</button>
+            <button type="button" class="mode-btn active" data-set-mode="both">Comparar Ambos</button>
+          </div>
+          <button type="button" class="btn-print-guide" onclick="window.print()" title="Imprimir o guardar este panorama en PDF">
+            Imprimir / PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- ================================================================
+           SECCIÓN 01: EL FIN DEL RELOJ HUMANO
+           ================================================================ -->
+      <section class="iso-section-block" id="reloj-humano">
+        <div class="iso-section-header">
+          <span class="iso-section-code">SECCIÓN 01 // LA TESIS DE 2026</span>
+          <h2 class="iso-section-heading">El Fin del Reloj Humano: Por Qué Se Rompió Cinco Años de Mejora</h2>
+        </div>
+
+        <p class="iso-section-intro">
+          Si miramos únicamente los números de 2025, parecía que la industria comenzaba a ganar terreno: el costo promedio de una brecha había bajado a USD $4,44 millones y los tiempos de detección y contención acumulaban cinco años seguidos a la baja. En 2026 esa tendencia se quebró de golpe. El informe anual de IBM y Ponemon Institute registró un máximo histórico de USD $4,99 millones por incidente (un salto del 12% en doce meses, equivalente a unos USD $1.100 por hora de impacto acumulado), mientras el ciclo de vida total volvió a subir de 241 a 247 días (183 días para identificar la intrusión y 64 para contenerla).
+        </p>
+
+        <div class="p26-callout">
+          <div class="p26-callout-label">LECTURA CRUZADA // IBM + MANDIANT 2026</div>
+          <p>
+            ¿Por qué suben al mismo tiempo la factura y los días de exposición cuando las empresas gastan más que nunca en herramientas de seguridad? La respuesta aparece al cruzar el estudio económico de IBM con la telemetría forense de Mandiant: los adversarios dejaron de operar en escalas humanas. La ventana para parchear desapareció y el margen entre el primer clic y el compromiso total de la red se comprimió a segundos.
+          </p>
+        </div>
+
+        <!-- Tarjetas de compresión temporal -->
+        <div class="p26-speed-grid">
+          <div class="p26-speed-card">
+            <div class="p26-speed-kicker">TIEMPO MEDIO DE EXPLOTACIÓN (TTE)</div>
+            <div class="p26-speed-shift">
+              <span class="p26-speed-old">63 días (2018)</span>
+              <span class="p26-speed-arrow">→</span>
+              <span class="p26-speed-new">-7 días</span>
+            </div>
+            <p class="p26-speed-desc">
+              Las vulnerabilidades críticas ya se explotan en promedio una semana antes de que exista un parche oficial disponible (frente a -1 día en 2024).
+            </p>
+            <div class="p26-speed-src">Fuente: Mandiant M-Trends 2026</div>
+          </div>
+
+          <div class="p26-speed-card">
+            <div class="p26-speed-kicker">TRASPASO CRIMINAL (HAND-OFF)</div>
+            <div class="p26-speed-shift">
+              <span class="p26-speed-old">&gt;8 horas (2022)</span>
+              <span class="p26-speed-arrow">→</span>
+              <span class="p26-speed-new">22 seg.</span>
+            </div>
+            <p class="p26-speed-desc">
+              Es la mediana que transcurre desde que un bróker o malware captura un acceso inicial hasta que el operador siguiente ejecuta acciones en la red víctima.
+            </p>
+            <div class="p26-speed-src">Fuente: Mandiant M-Trends 2026</div>
+          </div>
+
+          <div class="p26-speed-card">
+            <div class="p26-speed-kicker">CICLO DE VIDA DE LA BRECHA</div>
+            <div class="p26-speed-shift">
+              <span class="p26-speed-old">241 días (2025)</span>
+              <span class="p26-speed-arrow">→</span>
+              <span class="p26-speed-new is-amber">247 días</span>
+            </div>
+            <p class="p26-speed-desc">
+              Rompe cinco años de caída. Cuando una brecha supera los 200 días de vida, su costo sube a USD $5,65M (frente a USD $4,32M por debajo de ese umbral).
+            </p>
+            <div class="p26-speed-src">Fuente: IBM Cost of a Data Breach 2026</div>
+          </div>
+        </div>
+
+        <!-- Gráfico 1 Interactivo: Serie histórica + Regiones + Sectores -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-card-title">Gráfico 1: La Curva Económica de las Brechas (2019–2026), Regiones y Sectores</div>
+              <div class="chart-card-sub">Alterna entre la trayectoria global histórica, el salto regional del 22% en Latinoamérica y los sectores con mayor impacto financiero.</div>
+            </div>
+            <span class="chart-source-pill">Fuente: IBM &amp; Ponemon 2026 (n = 602)</span>
+          </div>
+
+          <div class="p26-chart-tabs" role="tablist" aria-label="Vistas del Gráfico 1">
+            <button type="button" class="p26-tab-btn active" data-chart-group="g1" data-chart-target="g1-hist">Evolución 2019–2026</button>
+            <button type="button" class="p26-tab-btn" data-chart-group="g1" data-chart-target="g1-reg">Comparativa Regional</button>
+            <button type="button" class="p26-tab-btn" data-chart-group="g1" data-chart-target="g1-sec">Sectores más Costosos</button>
+          </div>
+
+          <!-- Pane A: Serie histórica SVG -->
+          <div class="p26-chart-pane active" id="g1-hist">
+            <div class="p26-svg-wrap">
+              <svg class="p26-svg" viewBox="0 0 680 280" role="img" aria-label="Evolución del costo promedio global de una brecha de datos de 2019 a 2026">
+                <defs>
+                  <linearGradient id="p26AreaGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#D91E36" stop-opacity="0.32" />
+                    <stop offset="100%" stop-color="#D91E36" stop-opacity="0.02" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Líneas guía horizontales -->
+                <line x1="58" y1="57" x2="650" y2="57" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 4" />
+                <line x1="58" y1="113" x2="650" y2="113" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 4" />
+                <line x1="58" y1="169" x2="650" y2="169" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 4" />
+                <line x1="58" y1="225" x2="650" y2="225" stroke="rgba(255,255,255,0.16)" />
+
+                <!-- Etiquetas eje Y -->
+                <text x="50" y="61" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">$5,0M</text>
+                <text x="50" y="117" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">$4,5M</text>
+                <text x="50" y="173" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">$4,0M</text>
+                <text x="50" y="229" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">$3,5M</text>
+
+                <!-- Referencia LATAM 2026 ($4,65M -> y=96) -->
+                <line x1="58" y1="96" x2="650" y2="96" stroke="#FBBF24" stroke-width="1.5" stroke-dasharray="6 4" />
+                <rect x="74" y="75" width="218" height="19" rx="4" fill="rgba(251, 191, 36, 0.14)" stroke="rgba(251, 191, 36, 0.4)" />
+                <text x="82" y="88" fill="#FBBF24" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">LATAM 2026: $4,65M (+22% YoY)</text>
+
+                <!-- Área bajo la curva -->
+                <polygon points="70,225 70,178 150,185 230,142 310,130 390,119 470,71 550,120 630,58 630,225" fill="url(#p26AreaGrad)" />
+
+                <!-- Curva principal -->
+                <polyline points="70,178 150,185 230,142 310,130 390,119 470,71 550,120 630,58" fill="none" stroke="#D91E36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+                <!-- Puntos y valores -->
+                <circle cx="70" cy="178" r="4.5" fill="#090B10" stroke="#D91E36" stroke-width="2.5" />
+                <text x="70" y="167" text-anchor="middle" fill="#D5CFC2" font-family="JetBrains Mono, monospace" font-size="10.5">$3,92M</text>
+                <text x="70" y="246" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">2019</text>
+
+                <circle cx="150" cy="185" r="4.5" fill="#090B10" stroke="#D91E36" stroke-width="2.5" />
+                <text x="150" y="203" text-anchor="middle" fill="#D5CFC2" font-family="JetBrains Mono, monospace" font-size="10.5">$3,86M</text>
+                <text x="150" y="246" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">2020</text>
+
+                <circle cx="230" cy="142" r="4.5" fill="#090B10" stroke="#D91E36" stroke-width="2.5" />
+                <text x="230" y="131" text-anchor="middle" fill="#D5CFC2" font-family="JetBrains Mono, monospace" font-size="10.5">$4,24M</text>
+                <text x="230" y="246" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">2021</text>
+
+                <circle cx="310" cy="130" r="4.5" fill="#090B10" stroke="#D91E36" stroke-width="2.5" />
+                <text x="310" y="119" text-anchor="middle" fill="#D5CFC2" font-family="JetBrains Mono, monospace" font-size="10.5">$4,35M</text>
+                <text x="310" y="246" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">2022</text>
+
+                <circle cx="390" cy="119" r="4.5" fill="#090B10" stroke="#D91E36" stroke-width="2.5" />
+                <text x="390" y="108" text-anchor="middle" fill="#D5CFC2" font-family="JetBrains Mono, monospace" font-size="10.5">$4,45M</text>
+                <text x="390" y="246" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">2023</text>
+
+                <circle cx="470" cy="71" r="4.5" fill="#090B10" stroke="#D91E36" stroke-width="2.5" />
+                <text x="470" y="60" text-anchor="middle" fill="#D5CFC2" font-family="JetBrains Mono, monospace" font-size="10.5">$4,88M</text>
+                <text x="470" y="246" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">2024</text>
+
+                <circle cx="550" cy="120" r="4.5" fill="#090B10" stroke="#94A3B8" stroke-width="2.5" />
+                <text x="550" y="138" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10.5">$4,44M</text>
+                <text x="550" y="246" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">2025</text>
+
+                <!-- Hito 2026 destacado -->
+                <circle cx="630" cy="58" r="9" fill="rgba(217,30,54,0.28)" />
+                <circle cx="630" cy="58" r="5.5" fill="#D91E36" stroke="#FBF6EB" stroke-width="2" />
+                <rect x="576" y="23" width="94" height="22" rx="5" fill="#7C010E" stroke="#D91E36" />
+                <text x="623" y="38" text-anchor="middle" fill="#FBF6EB" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">$4,99M (+12%)</text>
+                <text x="630" y="246" text-anchor="middle" fill="#FBF6EB" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">2026</text>
+              </svg>
+            </div>
+            <div class="p26-chart-legend">
+              <span class="p26-legend-item"><span class="p26-legend-dot" style="background:#D91E36;"></span>Promedio global IBM (USD millones)</span>
+              <span class="p26-legend-item"><span class="p26-legend-dot" style="background:#FBBF24;"></span>Referencia LATAM 2026 (México, Argentina, Chile y Colombia)</span>
+              <span class="p26-legend-item"><span class="p26-legend-dot" style="background:#94A3B8;"></span>63% del costo total se concentra en detección/escalamiento y pérdida de negocio</span>
+            </div>
+          </div>
+
+          <!-- Pane B: Comparativa Regional -->
+          <div class="p26-chart-pane" id="g1-reg">
+            <div class="p26-mini-bars">
+              <div class="p26-mini-row">
+                <div class="p26-mini-top"><span>Estados Unidos (#1 global · $10,22M en 2025)</span><span class="p26-mini-val">USD $11,50M</span></div>
+                <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-crimson" style="width: 100%;"></div></div>
+              </div>
+              <div class="p26-mini-row">
+                <div class="p26-mini-top"><span>Medio Oriente (#2)</span><span class="p26-mini-val">USD $8,00M</span></div>
+                <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-slate" style="width: 69.5%;"></div></div>
+              </div>
+              <div class="p26-mini-row">
+                <div class="p26-mini-top"><span>Benelux (#3)</span><span class="p26-mini-val">USD $7,37M</span></div>
+                <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-slate" style="width: 64%;"></div></div>
+              </div>
+              <div class="p26-mini-row">
+                <div class="p26-mini-top"><span>Canadá (#4)</span><span class="p26-mini-val">USD $5,20M</span></div>
+                <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-slate" style="width: 45.2%;"></div></div>
+              </div>
+              <div class="p26-mini-row">
+                <div class="p26-mini-top"><span>Alemania (#5)</span><span class="p26-mini-val">USD $4,93M</span></div>
+                <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-slate" style="width: 42.8%;"></div></div>
+              </div>
+              <div class="p26-mini-row">
+                <div class="p26-mini-top"><span style="color: #FBBF24;">América Latina (#6 · Incluye Chile · Subió desde $3,81M en 2025)</span><span class="p26-mini-val" style="color: #FBBF24;">USD $4,65M (+22%)</span></div>
+                <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-amber" style="width: 40.4%;"></div></div>
+              </div>
+              <div class="p26-mini-row">
+                <div class="p26-mini-top"><span>Reino Unido</span><span class="p26-mini-val">USD $4,17M</span></div>
+                <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-slate" style="width: 36.2%;"></div></div>
+              </div>
+              <div class="p26-mini-row">
+                <div class="p26-mini-top"><span>Brasil (medido por separado · $1,22M en 2025)</span><span class="p26-mini-val">USD $1,41M</span></div>
+                <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-blue" style="width: 12.2%;"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pane C: Sectores más costosos -->
+          <div class="p26-chart-pane" id="g1-sec">
+            <div class="p26-mini-bars">
+              <div class="p26-mini-row">
+                <div class="p26-mini-top"><span>Salud (13.º año en el primer lugar · bajó 10,5% desde $7,42M)</span><span class="p26-mini-val">USD $6,64M</span></div>
+                <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-crimson" style="width: 100%;"></div></div>
+              </div>
+              <div class="p26-mini-row">
+                <div class="p26-mini-top"><span>Servicios Financieros (subió desde $5,56M)</span><span class="p26-mini-val">USD $6,29M</span></div>
+                <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-crimson" style="width: 94.7%;"></div></div>
+              </div>
+              <div class="p26-mini-row">
+                <div class="p26-mini-top"><span>Manufactura Industrial y Tecnología (empate en 3.º lugar)</span><span class="p26-mini-val">USD $5,50M</span></div>
+                <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-amber" style="width: 82.8%;"></div></div>
+              </div>
+              <div class="p26-mini-row">
+                <div class="p26-mini-top"><span>Entretenimiento (+18% interanual)</span><span class="p26-mini-val">USD $5,38M</span></div>
+                <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-amber" style="width: 81%;"></div></div>
+              </div>
+              <div class="p26-mini-row">
+                <div class="p26-mini-top"><span>Farmacéutica ($5,25M) y Energía ($5,24M)</span><span class="p26-mini-val">USD $5,24M – $5,25M</span></div>
+                <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-blue" style="width: 79%;"></div></div>
+              </div>
+              <div class="p26-mini-row">
+                <div class="p26-mini-top"><span>Comunicaciones (+20% interanual)</span><span class="p26-mini-val">USD $4,71M</span></div>
+                <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-slate" style="width: 70.9%;"></div></div>
+              </div>
+              <div class="p26-mini-row">
+                <div class="p26-mini-top"><span>Sector Público (subió desde $2,86M)</span><span class="p26-mini-val">USD $3,50M</span></div>
+                <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-slate" style="width: 52.7%;"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="perspectives-grid">
+          <div class="perspective-box box-specialist">
+            <div class="perspective-label">Perspectiva Especialista (SOC / Ingeniería)</div>
+            <p class="perspective-text">
+              Los números de Mandiant desnudan una realidad incómoda para cualquier arquitectura centrada solo en parches mensuales y agentes EDR en estaciones de trabajo. Mientras la permanencia mediana global subió de 11 a 14 días (con un avance positivo: la detección interna pasó de 43% a 52%), los actores de espionaje mantienen un promedio de 122 días dentro de las redes y familias como BRICKSTORM (UNC6201) han permanecido más de 393 días en dispositivos de borde donde el EDR no llega. A esto se suma el rebote de brechas en infraestructura local (on-premise subió de 20% en 2024 a 30% en 2026 según IBM) y el mayor costo en entornos híbridos o multiubicación (USD $5,39M y 256 días).
+            </p>
+          </div>
+          <div class="perspective-box box-executive">
+            <div class="perspective-label">Perspectiva Ejecutiva (Directorio / Finanzas)</div>
+            <p class="perspective-text">
+              El salto del 22% en el costo promedio latinoamericano (hasta USD $4,65M) ya puso a la región prácticamente a la par de Alemania o Canadá, pero con presupuestos y equipos técnicos mucho más pequeños. Otro dato crítico para gerencia: aunque la recuperación total mejoró hasta el 42% (desde el 35% en 2025), el 58% de las organizaciones vulneradas sigue lidiando con secuelas operativas mucho tiempo después de cerrar el incidente. Detectar la brecha mediante un proveedor gestionado (MSSP, 31% de los casos) resultó ser el escenario menos costoso en IBM (USD $4,86M), frente a los USD $5,12M cuando quien avisa es el propio atacante.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SECCIÓN 02: LA NUEVA PUERTA DE ENTRADA
+           ================================================================ -->
+      <section class="iso-section-block" id="nueva-puerta">
+        <div class="iso-section-header">
+          <span class="iso-section-code">SECCIÓN 02 // MUTACIÓN DEL ACCESO INICIAL</span>
+          <h2 class="iso-section-heading">La Nueva Puerta de Entrada: Adiós al Correo Clásico, Bienvenido el Vishing</h2>
+        </div>
+
+        <p class="iso-section-intro">
+          Si el programa de concientización de tu empresa sigue basado en detectar faltas de ortografía en correos electrónicos, está entrenando a la gente para el enemigo de 2022. Mandiant documenta un colapso sostenido del phishing tradicional por correo electrónico: cayó del 22% en 2022 al 17% en 2023, al 14% en 2024 y apenas al 6% global (5% en Américas) en el último ciclo. Los criminales no dejaron de explotar el factor humano; simplemente cambiaron de canal.
+        </p>
+
+        <p class="iso-section-intro">
+          En 2026 la puerta principal se divide en tres frentes letales. Primero, los exploits siguen en el primer lugar por sexto año consecutivo (32% en Mandiant), apuntando a software empresarial de alto valor como SAP NetWeaver (CVE-2025-31324), Oracle E-Business Suite (CVE-2025-61882) y SharePoint (CVE-2025-53770). Segundo, el engaño por voz (vishing) dio un salto histórico al segundo lugar global con el 11% de todas las intrusiones y un 23% en incidentes de nube, coincidiendo con IBM, donde el phishing por voz y SMS ya es el vector inicial más costoso del mercado (USD $5,29 millones), seguido de cerca por la ingeniería social contra mesas de ayuda y la fatiga de MFA (USD $5,23 millones). Tercero, el ecosistema de accesos previos (intrusiones compradas a brókers o robadas mediante infostealers como RedLine, Lumma y Raccoon) se duplicó del 15% al 30% en casos de ransomware según Mandiant, alimentado por un salto del 188% en filtraciones corporativas en Chile registrado por Entel Digital.
+        </p>
+
+        <!-- Gráfico 2 Dual: Caída del email vs Vishing/Exploits + Costo por vector IBM -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-card-title">Gráfico 2: Mutación del Vector de Entrada y su Factura Real</div>
+              <div class="chart-card-sub">Izquierda: desplome del correo tradicional frente a exploits y vishing (Mandiant 2026). Derecha: costo promedio por vector inicial (IBM 2026).</div>
+            </div>
+            <span class="chart-source-pill">Fuentes: Mandiant &amp; IBM 2026</span>
+          </div>
+
+          <div class="p26-dual-grid">
+            <!-- Panel Izquierdo: SVG Evolución Email vs Vishing & Exploits -->
+            <div class="p26-dual-panel">
+              <div class="p26-panel-title">El desplome del email phishing frente al vishing</div>
+              <div class="p26-panel-sub">Participación porcentual en investigaciones forenses de Mandiant (2022–2025).</div>
+              <div class="p26-svg-wrap" style="padding: 0.75rem;">
+                <svg class="p26-svg-compact" viewBox="0 0 420 250" role="img" aria-label="Caída del phishing por correo de 22% a 6% frente a 32% de exploits y 11% de vishing global / 23% nube">
+                  <!-- Guías -->
+                  <line x1="46" y1="35" x2="395" y2="35" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 4" />
+                  <line x1="46" y1="92" x2="395" y2="92" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 4" />
+                  <line x1="46" y1="148" x2="395" y2="148" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 4" />
+                  <line x1="46" y1="205" x2="395" y2="205" stroke="rgba(255,255,255,0.16)" />
+
+                  <text x="38" y="39" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">36%</text>
+                  <text x="38" y="96" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">24%</text>
+                  <text x="38" y="152" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">12%</text>
+                  <text x="38" y="209" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">0%</text>
+
+                  <!-- Referencia Exploits 2025 (32% -> y=54) -->
+                  <line x1="46" y1="54" x2="395" y2="54" stroke="#60A5FA" stroke-width="1.3" stroke-dasharray="5 4" />
+                  <text x="54" y="49" fill="#60A5FA" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">Exploits #1 (32% en 2025)</text>
+
+                  <!-- Línea caída Email Phishing: 22% (101), 17% (125), 14% (139), 6% (177) -->
+                  <polyline points="72,101 164,125 256,139 348,177" fill="none" stroke="#94A3B8" stroke-width="3" stroke-linecap="round" />
+
+                  <circle cx="72" cy="101" r="4.5" fill="#090B10" stroke="#94A3B8" stroke-width="2.5" />
+                  <text x="72" y="91" text-anchor="middle" fill="#D5CFC2" font-family="JetBrains Mono, monospace" font-size="10.5">22%</text>
+                  <text x="72" y="226" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10.5">2022</text>
+
+                  <circle cx="164" cy="125" r="4.5" fill="#090B10" stroke="#94A3B8" stroke-width="2.5" />
+                  <text x="164" y="115" text-anchor="middle" fill="#D5CFC2" font-family="JetBrains Mono, monospace" font-size="10.5">17%</text>
+                  <text x="164" y="226" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10.5">2023</text>
+
+                  <circle cx="256" cy="139" r="4.5" fill="#090B10" stroke="#94A3B8" stroke-width="2.5" />
+                  <text x="256" y="129" text-anchor="middle" fill="#D5CFC2" font-family="JetBrains Mono, monospace" font-size="10.5">14%</text>
+                  <text x="256" y="226" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10.5">2024</text>
+
+                  <circle cx="348" cy="177" r="5" fill="#94A3B8" stroke="#090B10" stroke-width="2" />
+                  <text x="348" y="196" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">Email: 6%</text>
+                  <text x="348" y="226" text-anchor="middle" fill="#FBF6EB" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">2025</text>
+
+                  <!-- Saltos Vishing en 2025: Global 11% (y=153), Nube 23% (y=96) -->
+                  <circle cx="348" cy="153" r="5.5" fill="#D91E36" stroke="#FBF6EB" stroke-width="1.8" />
+                  <rect x="234" y="144" width="104" height="18" rx="4" fill="rgba(217,30,54,0.22)" stroke="#D91E36" />
+                  <text x="286" y="156" text-anchor="middle" fill="#FBF6EB" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">Vishing: 11%</text>
+
+                  <circle cx="348" cy="96" r="5.5" fill="#FBBF24" stroke="#090B10" stroke-width="1.8" />
+                  <rect x="210" y="86" width="128" height="19" rx="4" fill="rgba(251,191,36,0.18)" stroke="#FBBF24" />
+                  <text x="274" y="99" text-anchor="middle" fill="#FBBF24" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">Vishing Nube: 23%</text>
+                </svg>
+              </div>
+              <p style="font-size: 0.78rem; color: var(--slate-text); line-height: 1.5;">
+                Dato adicional de Mandiant: las amenazas internas (6% del total) están lideradas por trabajadores TI fraudulentos vinculados a Corea del Norte (UNC5267) que se postulan a empleos remotos legítimos.
+              </p>
+            </div>
+
+            <!-- Panel Derecho: Costo por vector inicial (IBM 2026) -->
+            <div class="p26-dual-panel">
+              <div class="p26-panel-title">Costo promedio por vector inicial (IBM 2026)</div>
+              <div class="p26-panel-sub">Los ataques maliciosos ya representan el 55% de todas las causas raíz (frente a 51% en 2025).</div>
+              <div class="p26-mini-bars">
+                <div class="p26-mini-row">
+                  <div class="p26-mini-top"><span>Phishing de voz / SMS (17% de casos)</span><span class="p26-mini-val" style="color: var(--crimson-bright);">USD $5,29M</span></div>
+                  <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-crimson" style="width: 100%;"></div></div>
+                </div>
+                <div class="p26-mini-row">
+                  <div class="p26-mini-top"><span>Ingeniería social a helpdesk / fatiga MFA (13%)</span><span class="p26-mini-val" style="color: var(--crimson-bright);">USD $5,23M</span></div>
+                  <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-crimson" style="width: 98.8%;"></div></div>
+                </div>
+                <div class="p26-mini-row">
+                  <div class="p26-mini-top"><span>Servicios remotos externos comprometidos</span><span class="p26-mini-val">USD $5,11M</span></div>
+                  <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-amber" style="width: 96.6%;"></div></div>
+                </div>
+                <div class="p26-mini-row">
+                  <div class="p26-mini-top"><span>Abuso de cuentas válidas (~12%)</span><span class="p26-mini-val">USD $5,07M</span></div>
+                  <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-amber" style="width: 95.8%;"></div></div>
+                </div>
+                <div class="p26-mini-row">
+                  <div class="p26-mini-top"><span>Compromiso de cadena de suministro (~15% · 258d)</span><span class="p26-mini-val">USD $4,96M</span></div>
+                  <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-blue" style="width: 93.7%;"></div></div>
+                </div>
+                <div class="p26-mini-row">
+                  <div class="p26-mini-top"><span>Medios removibles (~9–10% · 258 días)</span><span class="p26-mini-val">USD $4,73M</span></div>
+                  <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-slate" style="width: 89.4%;"></div></div>
+                </div>
+                <div class="p26-mini-row">
+                  <div class="p26-mini-top"><span>Explotación de aplicaciones públicas</span><span class="p26-mini-val">USD $4,68M</span></div>
+                  <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-slate" style="width: 88.4%;"></div></div>
+                </div>
+              </div>
+              <p style="font-size: 0.78rem; color: var(--slate-text); line-height: 1.5; margin-top: auto;">
+                En Chile, Sophos confirma el mismo peso del usuario: el 52% de los incidentes entra por dispositivos de usuario, 32% por aplicaciones expuestas y 13% por firewalls.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="perspectives-grid">
+          <div class="perspective-box box-specialist">
+            <div class="perspective-label">Perspectiva Especialista (Identidad / Hardening)</div>
+            <p class="perspective-text">
+              El vishing funciona porque el MFA basado en notificaciones push o códigos SMS se rompe con una llamada convincente a la mesa de ayuda. Las medidas que cortan este vector de raíz son claras: pasar a autenticación resistente al phishing (FIDO2 / WebAuthn / Passkeys), exigir verificación fuera de banda con identidad reforzada para restablecer factores MFA en mesa de ayuda, retirar de internet las consolas administrativas de firewalls, VPN y herramientas RMM (tal como recomienda el CCI de Entel Digital) y priorizar parches con catálogo CISA KEV y probabilidad real de explotación (EPSS) en lugar de perseguir puntajes CVSS teóricos.
+            </p>
+          </div>
+          <div class="perspective-box box-executive">
+            <div class="perspective-label">Perspectiva Ejecutiva (Operaciones / Riesgo de Terceros)</div>
+            <p class="perspective-text">
+              El fraude ciberhabilitado ya superó al ransomware en la mente de las gerencias generales: el WEF registra que el 73% de los encuestados globales (y el 77% en Latinoamérica) experimentó phishing, vishing, fraude de facturas (37%) o robo de identidad (32%) en su entorno cercano. Además, los ataques vía cadena de suministro son ya el segundo vector más frecuente en IBM y tardan 258 días en cerrarse, mientras el 65% de las grandes empresas citadas por el WEF señala a sus terceros como su mayor barrera de resiliencia. Proteger los procesos de pago, soporte interno y proveedores críticos tiene hoy un retorno inmediato.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SECCIÓN 03: EL PUNTO DE INFLEXIÓN DE LA IA
+           ================================================================ -->
+      <section class="iso-section-block" id="inflexion-ia">
+        <div class="iso-section-header">
+          <span class="iso-section-code">SECCIÓN 03 // ARMA, SUPERFICIE Y ESCUDO</span>
+          <h2 class="iso-section-heading">El Punto de Inflexión de la IA: Tres Carriles en Choque</h2>
+        </div>
+
+        <p class="iso-section-intro">
+          Si hay un hilo conductor que atraviesa los cinco informes de 2026 es que la inteligencia artificial dejó de ser un tema de innovación futura para convertirse en el principal motor de cambio operativo en ciberseguridad (94% según el Foro Económico Mundial, frente a 61% nube y 37% computación cuántica). El 87% de los encuestados del WEF identificó las vulnerabilidades de IA como el riesgo de mayor crecimiento en el último año, y la primera preocupación sobre IA generativa dio un vuelco revelador: las fugas internas de datos (34%, frente a 22% el año previo) superaron por primera vez al miedo a las capacidades del adversario (29%, que cayó desde 47%).
+        </p>
+
+        <p class="iso-section-intro">
+          IBM cuantifica con dureza lo que ocurre cuando esa adopción corre sin frenos. Uno de cada cuatro ataques analizados (25%) ya fue impulsado o asistido por IA, un salto interanual del 56% que añade un millón de dólares extra al daño (USD $6,04 millones frente a USD $5,03 millones en ataques maliciosos sin IA). El 45% de esos ataques empleó deepfakes o suplantación de identidad, el 19% malware asistido por IA y el 17% comunicaciones engañosas; el 62% apuntó a infraestructura crítica como servicios financieros y energía. Al mismo tiempo, las empresas abrieron un flanco propio: el Shadow AI (uso de modelos y herramientas sin aprobación) más que se duplicó del 20% al 43% (con un costo de USD $5,39 millones por incidente), el 21% sufrió brechas directas en modelos o aplicaciones de IA (subiendo un 61% desde 13%, a USD $5,33 millones) y el 92% de esas víctimas carecía de controles de acceso adecuados sobre su infraestructura de IA.
+        </p>
+
+        <!-- Gráfico 3: Costos de incidentes IA + Asimetría defensiva y choque de abril 2026 -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-card-title">Gráfico 3: El Precio de Desplegar IA sin Gobierno vs. El Ahorro de Defender con IA</div>
+              <div class="chart-card-sub">Costos por tipo de ataque a sistemas de IA y efecto financiero real de automatizar la defensa (IBM &amp; Ponemon 2026).</div>
+            </div>
+            <span class="chart-source-pill">Fuentes: IBM &amp; WEF 2026</span>
+          </div>
+
+          <div class="p26-dual-grid">
+            <!-- Panel A: Incidentes sobre modelos y apps de IA -->
+            <div class="p26-dual-panel">
+              <div class="p26-panel-title">Costo por tipo de brecha sobre sistemas de IA</div>
+              <div class="p26-panel-sub">El 68% de las empresas aún carece de política de gobierno de IA y solo el 19% coordina gobierno con seguridad.</div>
+              <div class="p26-mini-bars">
+                <div class="p26-mini-row">
+                  <div class="p26-mini-top"><span>Inversión de modelo (extracción de datos · 25%)</span><span class="p26-mini-val" style="color: var(--crimson-bright);">USD $6,07M</span></div>
+                  <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-crimson" style="width: 100%;"></div></div>
+                </div>
+                <div class="p26-mini-row">
+                  <div class="p26-mini-top"><span>Prompt injection (subió de 17% a 25%)</span><span class="p26-mini-val" style="color: var(--crimson-bright);">USD $5,89M</span></div>
+                  <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-crimson" style="width: 97%;"></div></div>
+                </div>
+                <div class="p26-mini-row">
+                  <div class="p26-mini-top"><span>Mala configuración cloud en entornos IA (27%)</span><span class="p26-mini-val">USD $5,25M</span></div>
+                  <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-amber" style="width: 86.5%;"></div></div>
+                </div>
+                <div class="p26-mini-row">
+                  <div class="p26-mini-top"><span>Modelo malicioso o comprometido</span><span class="p26-mini-val">USD $4,94M</span></div>
+                  <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-amber" style="width: 81.4%;"></div></div>
+                </div>
+                <div class="p26-mini-row">
+                  <div class="p26-mini-top"><span>Evasión de modelo</span><span class="p26-mini-val">USD $4,72M</span></div>
+                  <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-blue" style="width: 77.7%;"></div></div>
+                </div>
+                <div class="p26-mini-row">
+                  <div class="p26-mini-top"><span>Vulnerabilidad en app, API o plugin conectado (27%)</span><span class="p26-mini-val">USD $4,37M</span></div>
+                  <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-slate" style="width: 72%;"></div></div>
+                </div>
+                <div class="p26-mini-row">
+                  <div class="p26-mini-top"><span>Envenenamiento de datos (subió de 15% a 26%)</span><span class="p26-mini-val">USD $4,32M</span></div>
+                  <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-slate" style="width: 71.1%;"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel B: Adopción de agentes SOC antes y después de abril 2026 -->
+            <div class="p26-dual-panel">
+              <div class="p26-panel-title">El despertar del SOC agéntico (tras abril 2026)</div>
+              <div class="p26-panel-sub">Luego de que modelos de frontera hallaran miles de fallos críticos en abril de 2026, el 74% replanteó sus agentes SOC y el alza presupuestaria post-brecha saltó del 64% al 85%.</div>
+              <div class="p26-svg-wrap" style="padding: 0.75rem;">
+                <svg class="p26-svg-compact" viewBox="0 0 420 225" role="img" aria-label="Uso de agentes de IA en SOC antes y después de abril de 2026">
+                  <!-- Ejes -->
+                  <line x1="150" y1="22" x2="150" y2="195" stroke="rgba(255,255,255,0.18)" />
+                  <line x1="210" y1="22" x2="210" y2="195" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3" />
+                  <line x1="270" y1="22" x2="270" y2="195" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3" />
+                  <line x1="330" y1="22" x2="330" y2="195" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3" />
+                  <line x1="390" y1="22" x2="390" y2="195" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3" />
+
+                  <text x="150" y="212" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">0%</text>
+                  <text x="210" y="212" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">25%</text>
+                  <text x="270" y="212" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">50%</text>
+                  <text x="330" y="212" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">75%</text>
+                  <text x="390" y="212" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">100%</text>
+
+                  <!-- Escala: 240px = 100% -> 2.4px por % -->
+                  <!-- Fila 1: Triaje alertas (34% -> 60%) -->
+                  <text x="142" y="47" text-anchor="end" fill="#FBF6EB" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Triaje de alertas</text>
+                  <rect x="150" y="31" width="81.6" height="11" rx="3" fill="#475569" />
+                  <text x="237" y="40" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">34%</text>
+                  <rect x="150" y="45" width="144" height="11" rx="3" fill="#34D399" />
+                  <text x="300" y="54" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">60%</text>
+
+                  <!-- Fila 2: Pentesting (33% -> 52%) -->
+                  <text x="142" y="95" text-anchor="end" fill="#FBF6EB" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Pentesting continuo</text>
+                  <rect x="150" y="79" width="79.2" height="11" rx="3" fill="#475569" />
+                  <text x="235" y="88" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">33%</text>
+                  <rect x="150" y="93" width="124.8" height="11" rx="3" fill="#34D399" />
+                  <text x="281" y="102" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">52%</text>
+
+                  <!-- Fila 3: Gestión vulnerabilidades (18% -> 37%) -->
+                  <text x="142" y="143" text-anchor="end" fill="#FBF6EB" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Gestión de vulns.</text>
+                  <rect x="150" y="127" width="43.2" height="11" rx="3" fill="#475569" />
+                  <text x="199" y="136" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">18%</text>
+                  <rect x="150" y="141" width="88.8" height="11" rx="3" fill="#FBBF24" />
+                  <text x="245" y="150" fill="#FBBF24" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">37%</text>
+
+                  <!-- Fila 4: Aumento presupuesto post-brecha (64% -> 85%) -->
+                  <text x="142" y="185" text-anchor="end" fill="#FBF6EB" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Aumenta presupuesto</text>
+                  <rect x="150" y="169" width="153.6" height="11" rx="3" fill="#475569" />
+                  <text x="309" y="178" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">64%</text>
+                  <rect x="150" y="183" width="204" height="11" rx="3" fill="#D91E36" />
+                  <text x="360" y="192" fill="#FBF6EB" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">85%</text>
+                </svg>
+              </div>
+              <div class="p26-chart-legend" style="margin-top: 0.25rem;">
+                <span class="p26-legend-item"><span class="p26-legend-dot" style="background:#475569;"></span>Antes de abril 2026</span>
+                <span class="p26-legend-item"><span class="p26-legend-dot" style="background:#34D399;"></span>Plan tras modelos de frontera (mayo 2026)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contraste de ahorro directo con IA defensiva -->
+          <div class="p26-ai-split">
+            <div class="p26-ai-box is-green">
+              <div class="p26-ai-tag" style="color: #34D399;">USO EXTENSIVO DE IA Y AUTOMATIZACIÓN EN SEGURIDAD (36%)</div>
+              <div class="p26-ai-num" style="color: #34D399;">USD $4,00M</div>
+              <div class="p26-ai-meta">215 días de ciclo de vida · Ahorro neto: USD $1,93M y 65 días</div>
+              <p class="p26-ai-desc">
+                Las organizaciones que integran automatización e IA defensiva en el SOC reducen casi dos millones de dólares por brecha y acortan más de dos meses la ventana de exposición (IBM y Entel Digital 2026).
+              </p>
+            </div>
+            <div class="p26-ai-box is-crimson">
+              <div class="p26-ai-tag" style="color: var(--crimson-bright);">SIN IA NI AUTOMATIZACIÓN DEFENSIVA</div>
+              <div class="p26-ai-num" style="color: var(--crimson-bright);">USD $5,93M</div>
+              <div class="p26-ai-meta">280 días de ciclo de vida · Sobrecosto de +48%</div>
+              <p class="p26-ai-desc">
+                Quienes operan manualmente enfrentan más de nueve meses entre intrusión y contención. En el WEF, el 77% ya adoptó IA defensiva, pero el 54% choca con falta de talento y el 41% con la carga de validación humana.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="perspectives-grid">
+          <div class="perspective-box box-specialist">
+            <div class="perspective-label">Perspectiva Especialista (Seguridad de IA / SOC)</div>
+            <p class="perspective-text">
+              Conviene mantener la cabeza fría frente al ruido comercial. Mandiant documentó malware real que invoca modelos de lenguaje en tiempo de ejecución (como PROMPTFLUX, PROMPTSTEAL y QUIETVAULT) y el WEF recogió el primer caso confirmado de ciberespionaje agéntico de extremo a extremo en noviembre de 2025. Sin embargo, Mandiant también recuerda que la mayoría de las intrusiones exitosas sigue explotando fallos clásicos de higiene. Hoy la prioridad técnica en IA es concreta: inventariar modelos y APIs ocultas (Shadow APIs y Zombie APIs, eje clave en la 6.ª edición de Entel Digital), aplicar IAM estricto y aislamiento de datos antes de conectar agentes a repositorios internos, y cerrar la brecha del 18% en gestión automatizada de vulnerabilidades.
+            </p>
+          </div>
+          <div class="perspective-box box-executive">
+            <div class="perspective-label">Perspectiva Ejecutiva (Gobierno / Cumplimiento)</div>
+            <p class="perspective-text">
+              Las evaluaciones de seguridad previas al despliegue de IA subieron del 37% al 64% según el WEF, pero todavía un 29% lanza soluciones sin ninguna revisión y un 68% en IBM carece de políticas formales de gobierno de IA. Cuando el Shadow AI aparece en una brecha (43% de los casos), el 49% sufre filtración de datos, el 42% disrupción operativa, el 35% daño reputacional y el 21% multas regulatorias. Prohibir la IA por decreto no funciona porque los equipos la usarán igual por fuera; lo rentable es habilitar entornos corporativos aprobados con control de datos y gobierno compartido entre negocio y seguridad.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SECCIÓN 04: IDENTIDAD, REPUTACIÓN Y DESTRUCCIÓN DE RESPALDOS
+           ================================================================ -->
+      <section class="iso-section-block" id="extorsion-nhi">
+        <div class="iso-section-header">
+          <span class="iso-section-code">SECCIÓN 04 // EXTORSIÓN Y PUNTOS CIEGOS</span>
+          <h2 class="iso-section-heading">Cuando Cifrar Ya No Basta: Reputación, Identidades No Humanas y "Recovery Denial"</h2>
+        </div>
+
+        <p class="iso-section-intro">
+          Otro cambio silencioso de 2026 afecta la forma en que los grupos criminales presionan a sus víctimas. El ransomware aumentó su presencia hasta el 39% de las brechas analizadas por IBM (frente a 34% en 2025 y 24% en 2023, un alza del 62,5% en cuatro años), pero el método principal de coacción dejó de ser el bloqueo de pantallas. Hoy la palanca más utilizada es la amenaza a la reputación de marca y la filtración a la prensa (41%), muy por encima del cifrado operacional o de entornos OT (23%).
+        </p>
+
+        <p class="iso-section-intro">
+          Mandiant confirma el mismo fenómeno desde las trincheras de respuesta a incidentes: el cifrado de datos (técnica MITRE T1486) salió del Top 10 de tácticas observadas, mientras el robo de información apareció en el 40% de las investigaciones globales y en el 59% de los incidentes en la nube (con T1074 Data Staged escalando al 39,6% y T1059 liderando con 45,9%). En paralelo, los grupos dominantes en sitios de extorsión (como Qilin y Akira, que concentran más del 55% de la actividad regional según Entel Digital) ejecutan lo que Mandiant denomina "Recovery Denial": en lugar de limitarse a cifrar servidores de archivos, destruyen la Infraestructura de Servicios Confiables (Active Directory, ADCS, Entra ID, hipervisores, discos virtuales .VMDK/.VMEM y catálogos de respaldo) para que la organización no pueda levantarse sin ayuda.
+        </p>
+
+        <!-- Gráfico 4: Palancas de extorsión + 3 Anillos de puntos ciegos estructurales -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-card-title">Gráfico 4: Cómo Presiona el Ransomware Hoy y los Tres Puntos Ciegos Críticos</div>
+              <div class="chart-card-sub">Palancas de extorsión en incidentes de ransomware y brechas de protección en identidad, cifrado y criptografía poscuántica (IBM 2026).</div>
+            </div>
+            <span class="chart-source-pill">Fuentes: IBM &amp; Mandiant 2026</span>
+          </div>
+
+          <!-- Barras de palancas de extorsión -->
+          <div class="bar-chart-list" style="margin-bottom: 1.75rem;">
+            <div class="bar-row">
+              <div class="bar-label-line">
+                <span class="bar-title">1. Daño reputacional, exposición pública y filtración a medios</span>
+                <span class="bar-amount" style="color: var(--crimson-bright);">41%</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill fill-crimson" style="width: 82%;">41% · #1 en 2026</div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label-line">
+                <span class="bar-title">2. Datos personales de empleados (35% · USD $188 por registro)</span>
+                <span class="bar-amount">35%</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill fill-amber" style="width: 70%;">35%</div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label-line">
+                <span class="bar-title">3. Propiedad intelectual y secretos de negocio (31% · USD $196 por registro, el dato más caro)</span>
+                <span class="bar-amount">31%</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill fill-amber" style="width: 62%;">31%</div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label-line">
+                <span class="bar-title">4. Datos personales de clientes (30% · presente en el 52% de todas las brechas, USD $192/reg.)</span>
+                <span class="bar-amount">30%</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill fill-slate" style="width: 60%;">30%</div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label-line">
+                <span class="bar-title">5. Cifrado de sistemas operacionales / OT (caída frente a la extorsión por datos)</span>
+                <span class="bar-amount">23%</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill fill-slate" style="width: 46%;">23%</div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label-line">
+                <span class="bar-title">6. Comunicaciones internas robadas (correo corporativo y canales Slack/Teams)</span>
+                <span class="bar-amount">19%</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill fill-slate" style="width: 38%;">19%</div></div>
+            </div>
+          </div>
+
+          <!-- Anillos SVG de los 3 puntos ciegos estructurales -->
+          <div class="donut-grid">
+            <div class="donut-card">
+              <div class="donut-svg-wrap">
+                <svg class="donut-svg" viewBox="0 0 100 100" role="img" aria-label="54% no protege identidades no humanas en flujos de IA">
+                  <circle class="donut-bg" cx="50" cy="50" r="40"></circle>
+                  <!-- 54% de 251.32 = 135.7 -->
+                  <circle class="donut-fg" cx="50" cy="50" r="40" stroke="#D91E36" stroke-dasharray="135.7 251.32"></circle>
+                </svg>
+                <span class="donut-center-text">54%</span>
+              </div>
+              <div class="donut-title">NHIs Sin Protección en IA</div>
+              <p class="donut-desc">
+                Solo el 46% protege sus Identidades No Humanas (tokens OAuth, API keys, cuentas de servicio) en flujos de IA (IBM). Mandiant advierte que el robo de tokens ya es la vía favorita para eludir el MFA en SaaS.
+              </p>
+            </div>
+
+            <div class="donut-card">
+              <div class="donut-svg-wrap">
+                <svg class="donut-svg" viewBox="0 0 100 100" role="img" aria-label="53% no cifra datos sensibles en reposo y tránsito">
+                  <circle class="donut-bg" cx="50" cy="50" r="40"></circle>
+                  <!-- 53% de 251.32 = 133.2 -->
+                  <circle class="donut-fg" cx="50" cy="50" r="40" stroke="#FBBF24" stroke-dasharray="133.2 251.32"></circle>
+                </svg>
+                <span class="donut-center-text">53%</span>
+              </div>
+              <div class="donut-title">Sin Cifrado Completo</div>
+              <p class="donut-desc">
+                Más de la mitad de las organizaciones vulneradas no cifraba sus datos sensibles en reposo y tránsito (solo 37% sí lo hacía; 10% no lo sabía), regalando munición directa para la extorsión reputacional.
+              </p>
+            </div>
+
+            <div class="donut-card">
+              <div class="donut-svg-wrap">
+                <svg class="donut-svg" viewBox="0 0 100 100" role="img" aria-label="74% carece de proyecto poscuántico">
+                  <circle class="donut-bg" cx="50" cy="50" r="40"></circle>
+                  <!-- 74% de 251.32 = 186.0 -->
+                  <circle class="donut-fg" cx="50" cy="50" r="40" stroke="#60A5FA" stroke-dasharray="186.0 251.32"></circle>
+                </svg>
+                <span class="donut-center-text">74%</span>
+              </div>
+              <div class="donut-title">Rezagados en Poscuántica</div>
+              <p class="donut-desc">
+                Apenas el 26% ha iniciado un proyecto de criptografía poscuántica (69% no tiene ninguno) y el 61% carece de inventario de sus activos criptográficos, lo que agrava el riesgo de "robar ahora, descifrar después".
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="perspectives-grid">
+          <div class="perspective-box box-specialist">
+            <div class="perspective-label">Perspectiva Especialista (Arquitectura / Respaldos)</div>
+            <p class="perspective-text">
+              Hoy las identidades de máquina (tokens de actualización OAuth, PATs, cuentas de integración SaaS y llaves API) superan ampliamente en volumen a los usuarios humanos y rara vez tienen expiración corta o monitoreo de comportamiento (solo el 36% monitorea conducta en NHIs y el 39% usa bóvedas de secretos según IBM). En paralelo, grupos como UNC6395, UNC6040 y UNC3944 explotaron integraciones SaaS sin necesidad de malware tradicional (Cobalt Strike cayó al cuarto lugar con apenas 1,9% en Mandiant frente al 28% de 2021). Blindar la recuperación exige separar el plano de administración de respaldos e hipervisores del Active Directory principal y probar restauraciones completas desde cero.
+            </p>
+          </div>
+          <div class="perspective-box box-executive">
+            <div class="perspective-label">Perspectiva Ejecutiva (Continuidad / Marca)</div>
+            <p class="perspective-text">
+              Incluso si una empresa logra restaurar sus servidores en 48 horas sin pagar rescate, la extorsión reputacional sigue sobre la mesa si los datos salieron en texto claro. Al mismo tiempo, la seguridad industrial (OT) sigue prácticamente invisible para la alta dirección: el WEF revela que apenas el 16% de las empresas reporta la ciberseguridad OT al directorio y solo el 36% tiene un CISO con mandato conjunto sobre TI y OT. Un plan de crisis en 2026 necesita unir tecnología, comunicaciones, área legal y continuidad operativa antes de que el atacante llame a la prensa.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SECCIÓN 05: RADIOGRAFÍA DE CHILE Y LATINOAMÉRICA
+           ================================================================ -->
+      <section class="iso-section-block" id="chile-latam">
+        <div class="iso-section-header">
+          <span class="iso-section-code">SECCIÓN 05 // CHILE Y AMÉRICA LATINA</span>
+          <h2 class="iso-section-heading">Radiografía Local: La Brecha Dentro de la Brecha</h2>
+        </div>
+
+        <p class="iso-section-intro">
+          Cuando bajamos estos hallazgos globales a Chile y Latinoamérica, la brecha se vuelve aún más evidente. En el plano regional, el Foro Económico Mundial dibuja una fragilidad estructural preocupante: Latinoamérica exhibe la confianza más baja del mundo en la capacidad nacional para responder a un ataque contra infraestructura crítica (solo el 13% confía, frente a un 49% que desconfía y un 37% de confianza a nivel mundial), un 25% de las organizaciones declara resiliencia insuficiente (casi el doble que Europa con 13% o Norteamérica con 14%) y el 65% reporta una escasez crítica de talento especializado (69% entre CEOs regionales). Todo esto ocurre en el mismo año en que IBM registró un salto del 22% en el costo promedio de una brecha latinoamericana hasta USD $4,65 millones.
+        </p>
+
+        <p class="iso-section-intro">
+          En Chile, el cruce de los informes 2026 de Entel Digital y Sophos muestra una tormenta muy concreta. Entel ubica a Chile en el quinto lugar regional de equipos comprometidos con 169.310 dispositivos (+34%), detrás de Brasil, México, Argentina y Colombia, y documenta que las víctimas chilenas de ransomware publicadas en sitios de filtración casi se duplicaron en nueve meses: pasaron de 19 en todo 2025 a 37 entre enero y septiembre de 2026, con Qilin (16 casos) y The Gentlemen (9 casos) a la cabeza. Lo más delicado es dónde están golpeando: el 32,7% de las víctimas chilenas pertenece a infraestructura crítica y servicios esenciales (transporte y logística 27,8%, energía y agua 22,2%, salud y gobierno 16,7% cada uno), una proporción superior al promedio mundial (26,3%) y latinoamericano (31,3%).
+        </p>
+
+        <!-- Franja de 3 indicadores críticos de Chile -->
+        <div class="p26-chile-stats">
+          <div class="p26-chile-pill">
+            <div class="p26-chile-num">84%</div>
+            <div class="p26-chile-lbl">de las empresas chilenas atacadas con ransomware confirmó que el evento coincidió con su mayor ataque de identidad (Sophos Chile 2026).</div>
+          </div>
+          <div class="p26-chile-pill">
+            <div class="p26-chile-num is-amber">+188%</div>
+            <div class="p26-chile-lbl">crecimiento interanual en filtraciones de datos corporativos en Chile, impulsadas por infostealers y venta de accesos (Entel Digital 2026).</div>
+          </div>
+          <div class="p26-chile-pill">
+            <div class="p26-chile-num">USD $1,04M</div>
+            <div class="p26-chile-lbl">costo promedio de recuperación tras ransomware en Chile sin incluir rescate, mientras el 52% apunta a falta de especialistas (Sophos Chile 2026).</div>
+          </div>
+        </div>
+
+        <!-- Gráfico 5: Dashboard Chile & LATAM -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-card-title">Gráfico 5: Radiografía de Exposición en LATAM y Deterioro de Recuperación en Chile</div>
+              <div class="chart-card-sub">Equipos comprometidos por país (Entel Digital 2026) frente a la caída en velocidad de recuperación en empresas chilenas (Sophos 2025 vs. 2026).</div>
+            </div>
+            <span class="chart-source-pill">Fuentes: Entel, Sophos &amp; WEF 2026</span>
+          </div>
+
+          <div class="p26-dual-grid">
+            <!-- Panel A: Ranking LATAM equipos comprometidos -->
+            <div class="p26-dual-panel">
+              <div class="p26-panel-title">Equipos comprometidos en LATAM (Entel Digital 2026)</div>
+              <div class="p26-panel-sub">Chile ocupa el 5.º lugar regional con un alza del 34%, seguido de cerca por Perú.</div>
+              <div class="p26-mini-bars">
+                <div class="p26-mini-row">
+                  <div class="p26-mini-top"><span>1. Brasil</span><span class="p26-mini-val">1.290.000</span></div>
+                  <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-slate" style="width: 100%;"></div></div>
+                </div>
+                <div class="p26-mini-row">
+                  <div class="p26-mini-top"><span>2. México</span><span class="p26-mini-val">421.000</span></div>
+                  <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-slate" style="width: 32.6%;"></div></div>
+                </div>
+                <div class="p26-mini-row">
+                  <div class="p26-mini-top"><span>3. Argentina</span><span class="p26-mini-val">292.000</span></div>
+                  <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-slate" style="width: 22.6%;"></div></div>
+                </div>
+                <div class="p26-mini-row">
+                  <div class="p26-mini-top"><span>4. Colombia</span><span class="p26-mini-val">248.000</span></div>
+                  <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-slate" style="width: 19.2%;"></div></div>
+                </div>
+                <div class="p26-mini-row">
+                  <div class="p26-mini-top"><span style="color: var(--crimson-bright);">5. Chile (+34% interanual)</span><span class="p26-mini-val" style="color: var(--crimson-bright);">169.310</span></div>
+                  <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-crimson" style="width: 13.1%;"></div></div>
+                </div>
+                <div class="p26-mini-row">
+                  <div class="p26-mini-top"><span>6. Perú</span><span class="p26-mini-val">164.392</span></div>
+                  <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-blue" style="width: 12.7%;"></div></div>
+                </div>
+              </div>
+              <div style="margin-top: 0.7rem; padding-top: 0.7rem; border-top: 1px dashed rgba(255,255,255,0.08); font-size: 0.79rem; color: var(--ivory-muted); line-height: 1.5;">
+                Peso en infraestructura crítica (víctimas ransomware, Entel 2026): Chile 32,7% frente a 31,3% en LATAM y 26,3% a nivel global.
+              </div>
+            </div>
+
+            <!-- Panel B: Recuperación Chile 2025 vs 2026 (Sophos) + Confianza WEF -->
+            <div class="p26-dual-panel">
+              <div class="p26-panel-title">Recuperación más lenta en Chile (Sophos 2025 vs. 2026)</div>
+              <div class="p26-panel-sub">Aunque el cifrado bajó a 48% (frente a 56% global), recuperarse en menos de una semana cayó 21 puntos y las crisis de 1 a 6 meses casi se triplicaron.</div>
+              <div class="p26-svg-wrap" style="padding: 0.75rem;">
+                <svg class="p26-svg-compact" viewBox="0 0 420 205" role="img" aria-label="Comparativa de tiempos de recuperación en Chile entre 2025 y 2026">
+                  <line x1="150" y1="20" x2="150" y2="178" stroke="rgba(255,255,255,0.18)" />
+                  <line x1="230" y1="20" x2="230" y2="178" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3" />
+                  <line x1="310" y1="20" x2="310" y2="178" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3" />
+                  <line x1="390" y1="20" x2="390" y2="178" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3" />
+
+                  <text x="150" y="196" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">0%</text>
+                  <text x="230" y="196" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">33%</text>
+                  <text x="310" y="196" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">66%</text>
+                  <text x="390" y="196" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">100%</text>
+
+                  <!-- Escala: 240px = 100% -> 2.4px por % -->
+                  <!-- < 1 semana: 65% (156px) -> 44% (105.6px) -->
+                  <text x="142" y="45" text-anchor="end" fill="#FBF6EB" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">Recuperación &lt;1 sem.</text>
+                  <rect x="150" y="29" width="156" height="12" rx="3" fill="#475569" />
+                  <text x="312" y="39" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">65% (2025)</text>
+                  <rect x="150" y="44" width="105.6" height="12" rx="3" fill="#FBBF24" />
+                  <text x="262" y="54" fill="#FBBF24" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">44% (2026)</text>
+
+                  <!-- 1 a 6 meses: 8% (19.2px) -> 21% (50.4px) -->
+                  <text x="142" y="100" text-anchor="end" fill="#FBF6EB" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">Recuperación 1–6 m.</text>
+                  <rect x="150" y="84" width="19.2" height="12" rx="3" fill="#475569" />
+                  <text x="175" y="94" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">8% (2025)</text>
+                  <rect x="150" y="99" width="50.4" height="12" rx="3" fill="#D91E36" />
+                  <text x="206" y="109" fill="#FBF6EB" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">21% (2026)</text>
+
+                  <!-- Confianza nacional crítica WEF (Global 37% vs LATAM 13%) -->
+                  <text x="142" y="155" text-anchor="end" fill="#FBF6EB" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">Confianza país (WEF)</text>
+                  <rect x="150" y="139" width="88.8" height="12" rx="3" fill="#60A5FA" />
+                  <text x="245" y="149" fill="#60A5FA" font-family="JetBrains Mono, monospace" font-size="9.5">37% Global</text>
+                  <rect x="150" y="154" width="31.2" height="12" rx="3" fill="#D91E36" />
+                  <text x="187" y="164" fill="#D91E36" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">13% LATAM</text>
+                </svg>
+              </div>
+              <p style="font-size: 0.78rem; color: var(--slate-text); line-height: 1.5;">
+                Causas operacionales citadas en Chile (Sophos 2026): falta de habilidades especializadas (52%), brechas de seguridad desconocidas (48%) y falta de dotación (48%).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="perspectives-grid">
+          <div class="perspective-box box-specialist">
+            <div class="perspective-label">Perspectiva Especialista (Realidad Técnica en Chile)</div>
+            <p class="perspective-text">
+              En Chile las causas técnicas de entrada según Sophos (vulnerabilidades explotadas 33%, correos maliciosos 31% y credenciales comprometidas 21%) coinciden casi milimétricamente con el auge de infostealers detectado por Entel Digital. Lo más revelador del salto de recuperaciones de 1 a 6 meses (del 8% al 21%) es que las empresas chilenas están sufriendo exactamente el escenario de Recovery Denial descrito por Mandiant: cuando los equipos son pequeños (48% reporta falta de dotación) y no existen respaldos verdaderamente inmutables ni cacería proactiva sobre grupos activos en el país como Qilin, la reconstrucción se paraliza durante trimestres completos.
+            </p>
+          </div>
+          <div class="perspective-box box-executive">
+            <div class="perspective-label">Perspectiva Ejecutiva (Regulación en Chile 2026–2027)</div>
+            <p class="perspective-text">
+              A diferencia de otros mercados donde la regulación se percibe como burocracia, el WEF muestra que el 78% de las organizaciones en Latinoamérica (frente a 74% global) valora positivamente el impulso regulatorio. En Chile el calendario ya es ineludible: la Ley N° 21.663 (Ley Marco de Ciberseguridad y ANCI) exige reporte temprano en 3 horas y estándares verificables para Servicios Esenciales y OIV, mientras la Ley N° 21.719 de Protección de Datos Personales fija su entrada en vigencia para el 15 de octubre de 2027. Dejar el cumplimiento para último minuto eleva la exposición a multas justo cuando los incidentes sobre infraestructura crítica chilena superan el promedio mundial.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SECCIÓN 06: DE LA PREVENCIÓN FRÁGIL A LA RESILIENCIA ACTIVA
+           ================================================================ -->
+      <section class="iso-section-block" id="resiliencia-activa">
+        <div class="iso-section-header">
+          <span class="iso-section-code">SECCIÓN 06 // HOJA DE RUTA 2026</span>
+          <h2 class="iso-section-heading">De la Prevención Frágil a la Resiliencia Activa</h2>
+        </div>
+
+        <p class="iso-section-intro">
+          Si la velocidad de los atacantes ya superó la capacidad de reacción humana y los presupuestos no son infinitos, ¿dónde conviene concentrar el esfuerzo durante 2026? Al cruzar las prioridades ejecutivas del WEF, los factores financieros de IBM y la matriz de madurez de Mandiant, aparece una hoja de ruta muy pragmática que alinea por fin a la mesa directiva con el equipo técnico.
+        </p>
+
+        <!-- Divergencia CEO vs CISO (WEF 2026) -->
+        <div class="p26-agenda-grid">
+          <div class="p26-agenda-card is-ceo">
+            <div class="p26-agenda-title">Top 3 preocupaciones de los CEOs en 2026</div>
+            <div class="p26-agenda-sub">WEF GLOBAL CYBERSECURITY OUTLOOK 2026 (n = 105 CEOs)</div>
+            <ul class="p26-rank-list">
+              <li class="p26-rank-item">
+                <span class="p26-rank-num">#1</span>
+                <span>Fraude ciberhabilitado y phishing/vishing (desplazó por primera vez al ransomware del primer lugar)</span>
+              </li>
+              <li class="p26-rank-item">
+                <span class="p26-rank-num">#2</span>
+                <span>Vulnerabilidades y riesgos derivados de la inteligencia artificial</span>
+              </li>
+              <li class="p26-rank-item">
+                <span class="p26-rank-num">#3</span>
+                <span>Explotación de vulnerabilidades de software</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="p26-agenda-card is-ciso">
+            <div class="p26-agenda-title">Top 3 preocupaciones de los CISOs en 2026</div>
+            <div class="p26-agenda-sub">WEF GLOBAL CYBERSECURITY OUTLOOK 2026 (n = 316 CISOs)</div>
+            <ul class="p26-rank-list">
+              <li class="p26-rank-item">
+                <span class="p26-rank-num">#1</span>
+                <span>Ransomware y destrucción de la capacidad de recuperación</span>
+              </li>
+              <li class="p26-rank-item">
+                <span class="p26-rank-num">#2</span>
+                <span>Disrupción de la cadena de suministro y proveedores críticos</span>
+              </li>
+              <li class="p26-rank-item">
+                <span class="p26-rank-num">#3</span>
+                <span>Explotación de vulnerabilidades de software (punto de convergencia directa con el CEO)</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Gráfico 6: Mitigadores vs Amplificadores de costo (IBM 2026) -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-card-title">Gráfico 6: Qué Controles Bajan la Factura y Qué Factores la Disparan (IBM 2026)</div>
+              <div class="chart-card-sub">Impacto económico directo promedio por factor sobre el costo total de una brecha de datos (en miles de USD).</div>
+            </div>
+            <span class="chart-source-pill">Fuente: IBM &amp; Ponemon 2026</span>
+          </div>
+
+          <div class="p26-butterfly-grid">
+            <div class="p26-butterfly-panel">
+              <div class="p26-butterfly-head" style="color: #34D399;">MITIGADORES // REDUCEN EL COSTO</div>
+              <div class="p26-mini-bars">
+                <div class="p26-mini-row">
+                  <div class="p26-mini-top"><span>Enfoque DevSecOps integrado</span><span class="p26-mini-val" style="color: #34D399;">-$253,8K</span></div>
+                  <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-green" style="width: 100%;"></div></div>
+                </div>
+                <div class="p26-mini-row">
+                  <div class="p26-mini-top"><span>Gestión de Identidad y Acceso (IAM)</span><span class="p26-mini-val" style="color: #34D399;">-$225,6K</span></div>
+                  <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-green" style="width: 88.9%;"></div></div>
+                </div>
+                <div class="p26-mini-row">
+                  <div class="p26-mini-top"><span>Gestión del ciclo de vida de llaves criptográficas</span><span class="p26-mini-val" style="color: #34D399;">-$214,9K</span></div>
+                  <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-green" style="width: 84.7%;"></div></div>
+                </div>
+                <div class="p26-mini-row">
+                  <div class="p26-mini-top"><span>Cifrado robusto en reposo y tránsito</span><span class="p26-mini-val" style="color: #34D399;">-$213,5K</span></div>
+                  <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-green" style="width: 84.1%;"></div></div>
+                </div>
+                <div class="p26-mini-row">
+                  <div class="p26-mini-top"><span>Ejercicios de Red Teaming</span><span class="p26-mini-val" style="color: #34D399;">-$211,3K</span></div>
+                  <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-green" style="width: 83.2%;"></div></div>
+                </div>
+                <div class="p26-mini-row">
+                  <div class="p26-mini-top"><span>Orquestación y respuesta automatizada (SOAR)</span><span class="p26-mini-val" style="color: #34D399;">-$210,8K</span></div>
+                  <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-green" style="width: 83%;"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p26-butterfly-panel">
+              <div class="p26-butterfly-head" style="color: var(--crimson-bright);">AMPLIFICADORES // ENCARECEN LA BRECHA</div>
+              <div class="p26-mini-bars">
+                <div class="p26-mini-row">
+                  <div class="p26-mini-top"><span>Falla o brecha en cadena de suministro</span><span class="p26-mini-val" style="color: var(--crimson-bright);">+$227,3K</span></div>
+                  <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-crimson" style="width: 100%;"></div></div>
+                </div>
+                <div class="p26-mini-row">
+                  <div class="p26-mini-top"><span>Complejidad excesiva de herramientas de seguridad</span><span class="p26-mini-val" style="color: var(--crimson-bright);">+$208,3K</span></div>
+                  <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-crimson" style="width: 91.6%;"></div></div>
+                </div>
+                <div class="p26-mini-row">
+                  <div class="p26-mini-top"><span>Shadow IT / infraestructura no inventariada</span><span class="p26-mini-val" style="color: var(--crimson-bright);">+$201,2K</span></div>
+                  <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-crimson" style="width: 88.5%;"></div></div>
+                </div>
+                <div class="p26-mini-row">
+                  <div class="p26-mini-top"><span>Fallas de cumplimiento normativo</span><span class="p26-mini-val" style="color: var(--crimson-bright);">+$201,1K</span></div>
+                  <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-crimson" style="width: 88.4%;"></div></div>
+                </div>
+                <div class="p26-mini-row">
+                  <div class="p26-mini-top"><span>Mala gestión de secretos y llaves de acceso</span><span class="p26-mini-val" style="color: var(--crimson-bright);">+$198,9K</span></div>
+                  <div class="p26-mini-track"><div class="p26-mini-fill p26-fill-crimson" style="width: 87.5%;"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Widget Interactivo: Matriz de Madurez de Resiliencia (Mandiant 2026) -->
+        <div class="chart-card" id="matriz-resiliencia">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-card-title">Diagnóstico Interactivo: Matriz de Resiliencia Activa (Mandiant 2026)</div>
+              <div class="chart-card-sub">Mueve los dos ejes o selecciona un cuadrante para evaluar en qué punto se encuentra tu organización y qué tres acciones desbloquean el salto de madurez.</div>
+            </div>
+            <span class="chart-source-pill">Modelo: Mandiant M-Trends 2026</span>
+          </div>
+
+          <div class="p26-matrix-wrap">
+            <div class="p26-matrix-sliders">
+              <div class="p26-slider-group">
+                <div class="p26-slider-head">
+                  <label for="sliderMvs" class="p26-slider-label">Eje 1: Seguridad Mínima Viable (Prevención y Detección)</label>
+                  <span class="p26-slider-val" id="valMvs">Nivel 2 / 4</span>
+                </div>
+                <input type="range" id="sliderMvs" class="p26-range" min="1" max="4" step="1" value="2" />
+                <div class="p26-slider-hint">MFA resistente al phishing, parches KEV/EPSS, control de NHIs/IA y visibilidad en borde y nube.</div>
+              </div>
+
+              <div class="p26-slider-group">
+                <div class="p26-slider-head">
+                  <label for="sliderRec" class="p26-slider-label">Eje 2: Confiabilidad de Recuperación</label>
+                  <span class="p26-slider-val" id="valRec">Nivel 2 / 4</span>
+                </div>
+                <input type="range" id="sliderRec" class="p26-range" min="1" max="4" step="1" value="2" />
+                <div class="p26-slider-hint">Respaldos inmutables segregados, reconstrucción probada de AD/Entra ID y simulacros contra Recovery Denial.</div>
+              </div>
+            </div>
+
+            <div class="p26-matrix-body">
+              <div class="p26-quad-grid" role="group" aria-label="Cuadrantes de la Matriz de Resiliencia">
+                <button type="button" class="p26-quad-btn" data-quad="fragile">
+                  <span class="p26-quad-code">PREV. ALTA · RECUP. BAJA</span>
+                  <span class="p26-quad-name">Prevención Frágil</span>
+                  <span class="p26-quad-axes">Mucho foco en bloquear, pero sin plan probado si cae el directorio o los backups.</span>
+                </button>
+                <button type="button" class="p26-quad-btn is-target" data-quad="active">
+                  <span class="p26-quad-code">PREV. ALTA · RECUP. ALTA</span>
+                  <span class="p26-quad-name">Resiliencia Activa</span>
+                  <span class="p26-quad-axes">Defensa automatizada, gobierno de IA/NHI y recuperación verificada bajo presión.</span>
+                </button>
+                <button type="button" class="p26-quad-btn active" data-quad="existential">
+                  <span class="p26-quad-code">PREV. BAJA · RECUP. BAJA</span>
+                  <span class="p26-quad-name">Exposición Existencial</span>
+                  <span class="p26-quad-axes">Brechas rápidas y recuperaciones de meses; riesgo directo a la continuidad del negocio.</span>
+                </button>
+                <button type="button" class="p26-quad-btn" data-quad="repetitive">
+                  <span class="p26-quad-code">PREV. BAJA · RECUP. ALTA</span>
+                  <span class="p26-quad-name">Recuperación Repetitiva</span>
+                  <span class="p26-quad-axes">Los respaldos salvan la operación, pero las mismas puertas abiertas invitan a reincidir.</span>
+                </button>
+              </div>
+
+              <div class="p26-matrix-detail" id="matrixDetailBox">
+                <div class="p26-detail-badge" id="quadBadge">CUADRANTE ACTUAL // EXPOSICIÓN EXISTENCIAL</div>
+                <div class="p26-detail-title" id="quadTitle">Exposición Existencial</div>
+                <p class="p26-detail-summary" id="quadSummary">
+                  Sin controles básicos de identidad ni respaldos segregados, un hand-off de 22 segundos o un ataque de Recovery Denial puede paralizar la empresa entre 1 y 6 meses y multiplicar el costo total por encima de los USD $5 millones.
+                </p>
+                <ul class="p26-detail-actions" id="quadActions">
+                  <li>Aislar de internet todas las consolas administrativas (VPN, firewalls, RMM) y activar MFA resistente al phishing.</li>
+                  <li>Separar físicamente y lógicamente los respaldos inmutables fuera del dominio principal de Active Directory.</li>
+                  <li>Aplicar parcheo priorizado por explotación real (CISA KEV) y contratar monitoreo 24x7 (MSSP/MDR) si falta dotación interna.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SECCIÓN 07: METODOLOGÍA Y FUENTES VERIFICABLES
+           ================================================================ -->
+      <section class="iso-section-block" id="fuentes-2026">
+        <div class="iso-section-header">
+          <span class="iso-section-code">SECCIÓN 07 // TRAZABILIDAD</span>
+          <h2 class="iso-section-heading">Metodología y Fuentes Oficiales de 2026</h2>
+        </div>
+
+        <p class="iso-section-intro">
+          Cada cifra publicada en este análisis proviene directamente de las ediciones 2026 de cinco informes técnicos y estratégicos de referencia. Al cruzar telemetría forense, estudios financieros, encuestas a directorios y medición local en Chile, evitamos sesgos de un único fabricante y obtenemos una foto mucho más fiel del momento que vive el sector.
+        </p>
+
+        <div class="iso-table-wrap">
+          <table class="iso-table">
+            <thead>
+              <tr>
+                <th>Organización</th>
+                <th>Documento Analizado (2026)</th>
+                <th>Muestra y Alcance</th>
+                <th>Aporte Clave a Esta Síntesis</th>
+                <th>Verificación</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>IBM Security &amp; Ponemon Institute</td>
+                <td>Cost of a Data Breach Report 2026: El punto de inflexión de la IA</td>
+                <td>602 organizaciones vulneradas, 17 industrias, 16 regiones (incl. Chile en LATAM) + seguimiento de mayo 2026 a 456 organizaciones.</td>
+                <td>Costo global récord ($4,99M), salto +22% en LATAM ($4,65M), ciclo de 247 días, Shadow AI (43%), NHIs, poscuántica y ahorro defensivo de $1,93M.</td>
+                <td>
+                  <a href="https://www.ibm.com/reports/data-breach" target="_blank" rel="noopener noreferrer" class="btn-contact" style="display: inline-block; font-size: 0.74rem; padding: 0.35rem 0.65rem;">IBM ↗</a>
+                </td>
+              </tr>
+              <tr>
+                <td>Mandiant / Google Cloud Security</td>
+                <td>M-Trends 2026 Report</td>
+                <td>Más de 500.000 horas de investigación y respuesta a incidentes ejecutadas en el ciclo 2025.</td>
+                <td>TTE negativo (-7 días), hand-off en 22 segundos, caída del email phishing (6%) frente al vishing (11% global / 23% nube), Recovery Denial y Matriz de Resiliencia.</td>
+                <td>
+                  <a href="https://cloud.google.com/security/resources/m-trends" target="_blank" rel="noopener noreferrer" class="btn-contact" style="display: inline-block; font-size: 0.74rem; padding: 0.35rem 0.65rem;">Mandiant ↗</a>
+                </td>
+              </tr>
+              <tr>
+                <td>World Economic Forum &amp; Accenture</td>
+                <td>Global Cybersecurity Outlook 2026</td>
+                <td>804 líderes calificados en 92 países (316 CISOs, 105 CEOs y 123 ejecutivos C-suite; enero 2026).</td>
+                <td>94% IA como motor de cambio, divergencia CEO vs. CISO, 77% fraude en LATAM, 13% confianza en respuesta nacional regional y 65% brecha de talento.</td>
+                <td>
+                  <a href="https://www.weforum.org/publications/global-cybersecurity-outlook-2026/" target="_blank" rel="noopener noreferrer" class="btn-contact" style="display: inline-block; font-size: 0.74rem; padding: 0.35rem 0.65rem;">WEF ↗</a>
+                </td>
+              </tr>
+              <tr>
+                <td>Sophos</td>
+                <td>El Estado del Ransomware en Chile 2026</td>
+                <td>48 organizaciones chilenas afectadas (100 a 5.000 empleados) dentro de una muestra global de 2.158 organizaciones (julio 2026).</td>
+                <td>84% vínculo con identidad, USD $1,04M costo medio de recuperación sin rescate, caída de recuperación &lt;1 semana (65% a 44%) y alza de 1–6 meses (8% a 21%).</td>
+                <td>
+                  <a href="https://www.sophos.com/es-es/content/state-of-ransomware" target="_blank" rel="noopener noreferrer" class="btn-contact" style="display: inline-block; font-size: 0.74rem; padding: 0.35rem 0.65rem;">Sophos ↗</a>
+                </td>
+              </tr>
+              <tr>
+                <td>Entel Digital (Centro de Ciberinteligencia)</td>
+                <td>Reporte de Ciberseguridad 2026 (6.ª Edición) e Informes de Amenazas 2026</td>
+                <td>Monitoreo regional de amenazas y ciberinteligencia en Latinoamérica, con foco operativo en Chile y Perú.</td>
+                <td>169.310 equipos comprometidos en Chile (+34%, #5 LATAM), +188% filtraciones por infostealers, 37 víctimas ransomware en 9 meses (Qilin y The Gentlemen) y 32,7% en infraestructura crítica.</td>
+                <td>
+                  <a href="https://www.entel.cl/empresas/entel-digital/ciberseguridad/" target="_blank" rel="noopener noreferrer" class="btn-contact" style="display: inline-block; font-size: 0.74rem; padding: 0.35rem 0.65rem;">Entel ↗</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Pie de Página Unificado -->
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-left">
+        <img src="./assets/logo.png" alt="Logo Brecha Informada" class="footer-logo" loading="lazy" decoding="async" />
+        <div>
+          <div class="footer-brand-name">Brecha Informada · Lic. Camilo Vásquez</div>
+          <div class="footer-brand-sub">Ingeniero y Licenciado en Ciberseguridad · Santiago de Chile</div>
+        </div>
+      </div>
+      <ul class="footer-links">
+        <li><a href="./index.html">Inicio</a></li>
+        <li><a href="./sobre-mi.html">Sobre mí</a></li>
+        <li><a href="./iso-27001.html">Normativas</a></li>
+        <li><a href="./recursos.html">Recursos</a></li>
+        <li><a href="./contacto.html">Contacto</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Script local: Modo de lectura, Pestañas de Gráfico 1 y Matriz de Resiliencia Activa -->
+  <script>
+    (function () {
+      // 1. Selector de modo de lectura (Especialista / Ejecutivo / Ambos)
+      const guideContainer = document.getElementById('guideContainer');
+      const modeBtns = document.querySelectorAll('.mode-btn');
+
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-set-mode');
+          guideContainer.setAttribute('data-mode', mode);
+          modeBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
+      });
+
+      // 2. Pestañas interactivas del Gráfico 1
+      const chartTabs = document.querySelectorAll('.p26-tab-btn');
+      chartTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const group = tab.getAttribute('data-chart-group');
+          const targetId = tab.getAttribute('data-chart-target');
+
+          document.querySelectorAll('.p26-tab-btn[data-chart-group="' + group + '"]').forEach((t) => {
+            t.classList.remove('active');
+          });
+          tab.classList.add('active');
+
+          const parentCard = tab.closest('.chart-card');
+          if (!parentCard) return;
+          parentCard.querySelectorAll('.p26-chart-pane').forEach((pane) => {
+            pane.classList.toggle('active', pane.id === targetId);
+          });
+        });
+      });
+
+      // 3. Matriz interactiva de Resiliencia Activa (Mandiant 2026)
+      const sliderMvs = document.getElementById('sliderMvs');
+      const sliderRec = document.getElementById('sliderRec');
+      const valMvs = document.getElementById('valMvs');
+      const valRec = document.getElementById('valRec');
+      const quadBtns = document.querySelectorAll('.p26-quad-btn');
+      const detailBox = document.getElementById('matrixDetailBox');
+      const quadBadge = document.getElementById('quadBadge');
+      const quadTitle = document.getElementById('quadTitle');
+      const quadSummary = document.getElementById('quadSummary');
+      const quadActions = document.getElementById('quadActions');
+
+      const quadData = {
+        existential: {
+          badge: 'CUADRANTE ACTUAL // EXPOSICIÓN EXISTENCIAL',
+          title: 'Exposición Existencial',
+          summary:
+            'Sin controles básicos de identidad ni respaldos segregados, un hand-off de 22 segundos o un ataque de Recovery Denial puede paralizar la empresa entre 1 y 6 meses y multiplicar el costo total por encima de los USD $5 millones.',
+          actions: [
+            'Aislar de internet todas las consolas administrativas (VPN, firewalls, RMM) y activar MFA resistente al phishing.',
+            'Separar física y lógicamente respaldos inmutables fuera del dominio principal de Active Directory.',
+            'Priorizar parches por explotación real (CISA KEV) y evaluar monitoreo 24x7 gestionado (MSSP/MDR) ante falta de dotación.'
+          ],
+          mvs: 1,
+          rec: 1,
+          isTarget: false
+        },
+        fragile: {
+          badge: 'CUADRANTE ACTUAL // PREVENCIÓN FRÁGIL',
+          title: 'Prevención Frágil',
+          summary:
+            'Tu organización bloquea el ruido cotidiano con herramientas modernas, pero una sola vulnerabilidad de día cero (-7 días TTE) o una llamada de vishing a la mesa de ayuda puede derribar la operación si la recuperación nunca se ha probado bajo fuego real.',
+          actions: [
+            'Ejecutar simulacros semestrales de reconstrucción completa de Active Directory, Entra ID e hipervisores desde cero.',
+            'Blindar la mesa de ayuda con validación de identidad reforzada contra vishing y fatiga de notificaciones MFA.',
+            'Alinear al comité de crisis (TI, legal, comunicaciones y negocio) para responder a extorsión reputacional y plazos de 3 horas de la Ley N° 21.663.'
+          ],
+          mvs: 4,
+          rec: 1,
+          isTarget: false
+        },
+        repetitive: {
+          badge: 'CUADRANTE ACTUAL // RECUPERACIÓN REPETITIVA',
+          title: 'Recuperación Repetitiva',
+          summary:
+            'Los respaldos limpios te permiten volver a operar sin pagar rescates, pero la falta de gobierno sobre identidades no humanas, Shadow AI y dispositivos de borde provoca reincidencias costosas y desgaste crónico del equipo.',
+          actions: [
+            'Inventariar y rotar Identidades No Humanas (tokens OAuth, API keys y cuentas de servicio) aplicando mínimo privilegio y bóvedas de secretos.',
+            'Habilitar herramientas corporativas de IA aprobadas con IAM y prevención de fuga de datos para eliminar el Shadow AI.',
+            'Extender telemetría y cacería proactiva hacia appliances perimetrales y servicios SaaS donde el EDR tradicional no llega.'
+          ],
+          mvs: 1,
+          rec: 4,
+          isTarget: false
+        },
+        active: {
+          badge: 'CUADRANTE OBJETIVO // RESILIENCIA ACTIVA',
+          title: 'Resiliencia Activa',
+          summary:
+            'Combina prevención automatizada a velocidad de máquina con recuperación confiable y verificada. Es el perfil que logra capturar ahorros cercanos a USD $1,93M y acortar 65 días el ciclo de vida frente a incidentes complejos.',
+          actions: [
+            'Expandir agentes de IA en el SOC hacia triaje, pruebas continuas y gestión automatizada de vulnerabilidades con supervisión humana.',
+            'Iniciar inventario criptográfico y hoja de ruta poscuántica junto con requisitos contractuales de resiliencia para proveedores críticos (SBOM).',
+            'Integrar métricas conjuntas de TI, OT y riesgo financiero en los reportes periódicos al directorio.'
+          ],
+          mvs: 4,
+          rec: 4,
+          isTarget: true
+        }
+      };
+
+      function renderQuad(key, syncSliders) {
+        const info = quadData[key];
+        if (!info) return;
+
+        if (syncSliders) {
+          sliderMvs.value = String(info.mvs);
+          sliderRec.value = String(info.rec);
+          valMvs.textContent = 'Nivel ' + info.mvs + ' / 4';
+          valRec.textContent = 'Nivel ' + info.rec + ' / 4';
+        }
+
+        quadBtns.forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-quad') === key);
+        });
+
+        detailBox.classList.toggle('is-active-resilience', info.isTarget);
+        quadBadge.textContent = info.badge;
+        quadTitle.textContent = info.title;
+        quadSummary.textContent = info.summary;
+
+        quadActions.innerHTML = '';
+        info.actions.forEach((item) => {
+          const li = document.createElement('li');
+          li.textContent = item;
+          quadActions.appendChild(li);
+        });
+      }
+
+      function updateFromSliders() {
+        const mvs = Number(sliderMvs.value);
+        const rec = Number(sliderRec.value);
+        valMvs.textContent = 'Nivel ' + mvs + ' / 4';
+        valRec.textContent = 'Nivel ' + rec + ' / 4';
+
+        let key = 'existential';
+        if (mvs >= 3 && rec >= 3) key = 'active';
+        else if (mvs >= 3 && rec <= 2) key = 'fragile';
+        else if (mvs <= 2 && rec >= 3) key = 'repetitive';
+
+        renderQuad(key, false);
+      }
+
+      sliderMvs.addEventListener('input', updateFromSliders);
+      sliderRec.addEventListener('input', updateFromSliders);
+
+      quadBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          renderQuad(btn.getAttribute('data-quad'), true);
+        });
+      });
+
+      updateFromSliders();
+    })();
+  </script>
+
+  <script src="./src/site.js" defer></script>
+</body>
+</html>

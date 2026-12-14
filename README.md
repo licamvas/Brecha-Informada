@@ -33,7 +33,7 @@ Todo el sitio está pensado para leerse sin distracciones, sin rastreadores y co
 | :--- | :--- | :--- |
 | **Inicio y Perfil** | `index.html`, `sobre-mi.html`, `ensayos.html` | Carta de presentación, trayectoria profesional, columnas de opinión y análisis publicados. |
 | **Guías Normativas** | `iso-27001.html`, `ley-21663.html`, `ley-21719.html`, `cis-controls.html`, `nist-csf.html` | Guías completas con cambio de enfoque (**Especialista** y **Ejecutivo**), buscador de los 93 controles de ISO 27001, rueda interactiva y autoevaluación de perfil para **NIST CSF 2.0**, y legislación chilena al día (incluyendo la prórroga de la Ley N° 21.719 al 15 de octubre de 2027 por la Ley N° 21.855). |
-| **Recursos y Stack** | `recursos.html`, `herramientas.html`, `costo-ciberseguridad.html` | Directorio curado de 25 sitios clave en Chile y el mundo, 36 herramientas de trabajo diario (incluyendo cifrado y DFIR) con buscador en vivo, y un análisis económico interactivo sobre inversión preventiva frente a ransomware. |
+| **Recursos y Stack** | `recursos.html`, `herramientas.html`, `costo-ciberseguridad.html`, `panorama-2026.html` | Directorio curado de 25 sitios clave en Chile y el mundo, 36 herramientas de trabajo diario (incluyendo cifrado y DFIR) con buscador en vivo, un análisis económico interactivo sobre prevención frente a ransomware y el Panorama de Ciberseguridad 2026 (síntesis de IBM, Mandiant, WEF, Sophos Chile y Entel Digital). |
 | **Inversiones (Bonus)** | `interes-compuesto.html`, `bitcoin.html` | Educación financiera con calculadora de interés compuesto (CLP/USD) y un recorrido técnico sobre Bitcoin (SHA-256, UTXO, Lightning Network y autocustodia). |
 | **Contacto y Errores** | `contacto.html`, `404.html` | Canales directos de contacto y página de error 404 preparada para cualquier subruta. |
 
@@ -77,6 +77,7 @@ El sitio está hecho a propósito de forma simple, rápida y transparente:
 ├── recursos.html
 ├── herramientas.html
 ├── costo-ciberseguridad.html
+├── panorama-2026.html
 ├── interes-compuesto.html
 ├── bitcoin.html
 ├── contacto.html

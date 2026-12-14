@@ -56,6 +56,11 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://brechainformada.com/panorama-2026.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://brechainformada.com/interes-compuesto.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
