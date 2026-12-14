@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/36302018/README.md)
 <p align="center">
   <img src="./assets/logo.png" alt="Emblema de Brecha Informada" width="110" />
 </p>
